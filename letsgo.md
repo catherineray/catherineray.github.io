@@ -57,7 +57,7 @@ All due **1 December**:
 - <span class="fl-done">**UCLA, Math Fellow**: through UC Recruit, a separate application with the same documents as the Hedrick.</span> <span class="fl-sent">sent ★</span>
 - <span class="fl-done">**UC Davis, Krener Fellow**: through UC Recruit. Melissa Zhang, Eugene Gorsky, Elena Fuchs, Dan Romik and Motohico Mulase.</span> <span class="fl-sent">sent ★</span>
 - <span class="fl-done">**USC, Assistant Professor (RTPC)**: through MathJobs. Aravind Asok, Peter Haine and Biman Roy.</span> <span class="fl-sent">sent ★</span>
-- **IAS, School of Mathematics, Member**
+- <span class="fl-done">**IAS, School of Mathematics, Member**</span> <span class="fl-sent">sent ★</span>
 
 Due **16 December**:
 
