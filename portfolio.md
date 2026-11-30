@@ -62,6 +62,7 @@ music:
   albums:
     - tracks:
       - { title: "ｂｌｏｏｍｐｓ", soundcloud: "https://soundcloud.com/semistable/bloomps", duration: "3:07" }
+      - { title: "Best Friend", subtitle: "Rex Orange County cover", file: "/images/bestfriend.m4a" }
       - { title: "Čech Covers", file: "/images/Cech cover.m4a" }
       - { title: "Beilinson–Drin(fel'd)", file: /images/wp-content/uploads/2018/06/Lecture-8-BeilinsonDrin.m4a }
       - { title: "ｌｏｏｐ░ｐｅｄａｌ░００", soundcloud: "https://soundcloud.com/semistable/loop-pedal-00", duration: "3:20" }

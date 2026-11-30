@@ -364,6 +364,7 @@ music:
       tracks:
         - { title: "ｌｏｏｐ░ｐｅｄａｌ░００", soundcloud: "https://soundcloud.com/semistable/loop-pedal-00", duration: "3:20" }
         - { title: "ｂｌｏｏｍｐｓ", soundcloud: "https://soundcloud.com/semistable/bloomps", duration: "3:07" }
+        - { title: "Best Friend", subtitle: "Rex Orange County cover", file: "/images/bestfriend.m4a" }
     - slug: tamagawhat
       title: "The TamagaWHAT Seminar"
       note: "Ukulele. One song per lecture of a seminar on the Tamagawa number conjecture, spring 2018. They get better; start from Lecture 8."
