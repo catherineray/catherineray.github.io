@@ -362,8 +362,8 @@ music:
     - url: https://soundcloud.com/semistable
       # no title: the card shows just the tracklist
       tracks:
-        - { title: "ｌｏｏｐ░ｐｅｄａｌ░００", soundcloud: "https://soundcloud.com/semistable/loop-pedal-00", duration: "3:20" }
-        - { title: "ｂｌｏｏｍｐｓ", soundcloud: "https://soundcloud.com/semistable/bloomps", duration: "3:07" }
+        - { title: "ｌｏｏｐ░ｐｅｄａｌ░００", art: /images/music/loop-pedal-00.jpg, soundcloud: "https://soundcloud.com/semistable/loop-pedal-00", duration: "3:20" }
+        - { title: "ｂｌｏｏｍｐｓ", art: /images/music/bloomps.jpg, subtitle: "ambient polyrhythm synth, bathtub space explorer", soundcloud: "https://soundcloud.com/semistable/bloomps", duration: "3:07" }
         - { title: "Best Friend", subtitle: "Rex Orange County cover", file: "/images/bestfriend.m4a" }
     - slug: tamagawhat
       title: "The TamagaWHAT Seminar"
