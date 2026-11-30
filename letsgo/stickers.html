@@ -96,6 +96,7 @@ h2 .left { font: 700 13px var(--mono); text-transform: none; letter-spacing: 0; 
     <button class="tbtn" id="t-bio" data-t="bio" type="button" style="--tc:var(--green)">Bio <span class="n"></span></button>
     <button class="tbtn" id="t-math" data-t="math" type="button" style="--tc:var(--lilac)">Pure math <span class="n"></span></button>
     <button class="tbtn" id="t-art" data-t="art" type="button" style="--tc:var(--orange)">Art <span class="n"></span></button>
+    <button class="tbtn" id="t-book" data-t="book" type="button" style="--tc:var(--pink)">Book <span class="n"></span></button>
   </div>
 
   <div class="meter" aria-live="polite">
@@ -122,7 +123,7 @@ h2 .left { font: 700 13px var(--mono); text-transform: none; letter-spacing: 0; 
 </div>
 
 <script>
-// t: bio | math | art.  due: 'YYYY-MM-DD', 'monthly' (end of each month until 30 Apr 2027), or null.
+// t: bio | math | art | book.  due: 'YYYY-MM-DD', 'monthly' (end of each month until 30 Apr 2027), or null.
 // approx: the date is a rough guess. later: goes in the drawer.
 const APPS = [
   // ---------- Already sent (faded) ----------
@@ -228,6 +229,20 @@ const APPS = [
     ['Find the call date', 'vatmh.org', 0], ['Submitted', '', 0] ] },
   { id:'zku', t:'art', due:null, c:'var(--yellow)', name:'ZK/U', city:'Berlin', meta:'open calls, date unknown', slots:[
     ['Find the call', 'zku-berlin.org', 0], ['Submitted', '', 0] ] },
+
+  // ---------- Book (first novel) ----------
+  { id:'disquiet', t:'book', due:'2026-12-15', c:'var(--cyan)', name:'Disquiet', city:'Lisbon', href:'https://disquietinternational.org/apply-now/',
+    meta:'International Literary Program · 27 June to 9 July 2027 · general applications close 15 December · a workshop, you pay travel and stay', slots:[
+    ['Check the real deadline + cost', 'on the official page', 0], ['Writing sample', '', 0], ['Submitted', 'by 15 December', 0] ] },
+  { id:'steinbeck', t:'book', due:'2027-01-04', c:'var(--yellow)', name:'Steinbeck Fellowship', city:'San José, California', href:'https://www.sjsu.edu/steinbeck/awards-fellowships/steinbeck-fellowship/',
+    meta:'emerging writers finishing a book project, fiction counts · stipend $10k or $15k · live in the San José area for the year · deadline usually early January (2027 date unconfirmed)', slots:[
+    ['Confirm the 2027 deadline', '', 0], ['Proposal (1 to 3 pages with a timeline)', '', 0], ['Writing sample', '', 0], ['Letters', 'who?', 0], ['Submitted', '', 0] ] },
+  { id:'penev', t:'book', due:null, c:'var(--pink)', name:'PEN Emerging Voices', city:'Los Angeles (virtual)', href:'https://pen.org/emerging-voices-fellowship/',
+    meta:'5-month mentorship for early-career writers · opens 1 January 2027 · must live in the US during the fellowship', slots:[
+    ['Check the 2027 rules when it opens', '', 0], ['Submitted', '', 0] ] },
+  { id:'meyer', t:'book', due:null, c:'var(--lilac)', name:'Fondation Meyer', city:'Marseille', href:'https://admin.mucem.org/wp-content/uploads/2026/02/20260209meyer_appel.pdf',
+    meta:'research-writing residency · 3,500 euros a month + housing, 2 to 4 months · deadline and eligibility unknown', slots:[
+    ['Read the call: does a first book count?', '', 0], ['Find the next deadline', '', 0], ['Submitted', '', 0] ] },
 ];
 
 const KEY = 'rin-sticker-page-v2';
@@ -239,7 +254,7 @@ const finished = a => a.slots.every((_, i) => isDone(a, i));
 
 const STICKERS = ['✿', '★', '♥', '✦', '☺', '✌'];
 const CHEERS = ['let\'s go', 'warming up', 'ooh look at you', 'halfway, babe', 'so close', 'unstoppable', 'ALL DONE, legend'];
-const TRACKS = { bio: 'Bio', math: 'Pure math', art: 'Art' };
+const TRACKS = { bio: 'Bio', math: 'Pure math', art: 'Art', book: 'Book' };
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 const today = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
