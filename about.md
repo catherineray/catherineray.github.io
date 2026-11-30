@@ -756,6 +756,33 @@ rail_sections:   # listed in the sidebar under "About Rin"
   .pub .spot { margin: .7em 0 0; padding: .55em .8em; background: var(--yellow); border: 2px solid var(--ink); border-radius: 8px; font-size: .84rem; line-height: 1.55; color: var(--ink); }
   #main .pub .spot a { color: var(--ink); font-weight: 400; }
   .pub .chips { margin-top: .7em; }
+  /* expository: same cards as THE PROOFS */
+  #main #expository .pub h4 a { color: var(--ink); text-decoration-color: var(--accent, var(--orange)); text-decoration-thickness: 3px; }
+  #expository .pub .who { margin: 0 0 .5em; }
+  #expository .pub .pitch + .chips, #expository .pub .pub-line + .chips { margin-top: .5em; }
+  .scroll > section .pubs + .sub { margin-top: 2.6rem; }
+  .pub .pitch + .pitch, .pub .spot + .pitch { margin-top: .7em; }
+  .thesis-pic { float: right; width: 230px; margin: 0 0 .4em 1.2rem; }
+  #main a.thesis-pic:hover { background: none; }
+  .thesis-pic img { display: block; width: 100%; height: auto; border: 0; box-shadow: none; border-radius: 0; }
+  .pub:has(.thesis-pic)::after { content: ""; display: block; clear: both; }
+  @media (max-width: 520px) { .thesis-pic { width: 130px; } }
+  /* little Lubin animation strip (from the p^k page) */
+  .lt-strip { display: flex; gap: 1rem; margin: .6em 0 .2em; }
+  .lt-strip figure { margin: 0; flex: 1 1 0; max-width: 120px; text-align: center; }
+  .lt-strip svg { width: 100%; max-width: 90px; height: auto; display: block; margin: 0 auto .3em; }
+  .lt-strip .ex-spin circle { fill: var(--pink); stroke: var(--ink); stroke-width: 1.2; }
+  .lt-strip figcaption { font-family: var(--mono); font-size: .6rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.3; }
+  .ex-spin { transform-origin: 60px 60px; animation: ex-spin 2.4s ease-in-out infinite alternate; }
+  @keyframes ex-spin { to { transform: rotate(40deg); } }
+  .ex-bar { transform-box: fill-box; transform-origin: bottom; animation: ex-grow 2.4s ease-in-out infinite alternate; }
+  @keyframes ex-grow { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+  @keyframes gs-turn { to { transform: rotate(360deg); } }
+.gs-graph { opacity: .15; animation: gs-show 3.2s ease-in-out infinite alternate; }
+@keyframes gs-show { to { opacity: 1; } }
+.gs-frob { stroke-dasharray: 400; stroke-dashoffset: 400; animation: gs-draw 3.2s ease-in-out infinite alternate; }
+@keyframes gs-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .ex-spin, .ex-bar, .gs-graph, .gs-frob { animation: none; opacity: 1; stroke-dashoffset: 0; } }
 
   .band-img.band-end {
     margin-top: 3rem;
@@ -1615,67 +1642,103 @@ rail_sections:   # listed in the sidebar under "About Rin"
 
     <img class="band-img" src="{{ site.baseurl }}/images/lubin-tate.jpg" alt="Lubin-Tate illustration">
 
-    <section>
+    <section id="expository">
       <h2 class="sec-head" style="--shadow: var(--orange); --tilt: -2deg;" data-text="EXPOSITORY" id="about-expository">EXPOSITORY</h2>
 
-      <div class="papers" style="--accent: var(--orange);">
-
-        <article class="paper">
-          <h3><a href="/pdfs/Zeta_Functions_and_THH_Talk3.pdf">Zeta Functions and THH</a></h3>
-          <p class="meta">16 July 2025</p>
+      <div class="pubs">
+        <article class="pub" style="--accent: var(--orange);">
+          <h4><a href="/pdfs/Zeta_Functions_and_THH_Talk3.pdf">Zeta Functions and THH</a></h4>
+          <p class="pub-line"><span class="yr">16 July 2025</span></p>
+          <div class="spot"><b>Main goal.</b>
+            \[ |\zeta^*(n)|_p = \chi(X,\mathbb Z_p^{\mathrm{syn}}(n),e)\,\chi(X,\mathcal N^{<n}W\Omega_X)\,(1-p^{s-n})^{\rho_n} \]
+            The pieces on the right are the graded pieces of \(\mathrm{TC}\) and its friend \(\mathrm{TC}^+\), defined later in the talk, where we discuss them with historical context.</div>
+          <p class="pitch">It will turn out that the essence of this comparison is a lemma in linear algebra. We will show that the Grothendieck-Lefschetz form of the zeta function is comparable to the Lichtenbaum one.</p>
+          <p class="chips"><a class="chip" href="/pdfs/Zeta_Functions_and_THH_Talk3.pdf">PDF</a></p>
         </article>
 
-        <article class="paper">
-          <h3><a href="/gausssums/">Using Automorphism Groups of Curves to Control the Slopes of their Jacobians</a></h3>
+        <article class="pub" style="--accent: var(--orange);">
+          <h4><a href="/gausssums/">Using Automorphism Groups of Curves to Control the Slopes of their Jacobians</a></h4>
+          <p class="pitch">We construct the Gauss sum \(G=-\sum_b \chi(b)\psi(b)\) as a correspondence, building it in the group ring of the automorphisms of the curve. We show that \(G\) and Frobenius are equivalent as correspondences, which implies they are equivalent as operators on \(H^1\), the divisor class group. We can describe Frobenius eigenvalues, and thus finely control the slopes of the <i>p</i>-divisible groups of their Jacobians, entirely from the automorphism group.</p>
+          <div class="lt-strip" aria-hidden="true">
+            <figure><svg viewBox="0 0 120 120"><ellipse cx="60" cy="60" rx="46" ry="34" fill="none" stroke="var(--ink)" stroke-width="2"/><g class="ex-spin" style="animation-name: gs-turn; animation-duration: 6s; animation-timing-function: linear; animation-direction: normal;"><circle cx="60" cy="14" r="5"/><circle cx="106" cy="60" r="5"/><circle cx="60" cy="106" r="5"/><circle cx="14" cy="60" r="5"/></g><path d="M78 30 A40 40 0 0 1 96 46" fill="none" stroke="var(--pink)" stroke-width="2.5" marker-end="url(#gs-arr)"/><defs><marker id="gs-arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--pink)"/></marker></defs></svg><figcaption>Automorphisms of the curve</figcaption></figure>
+            <figure><svg viewBox="0 0 120 120"><rect x="12" y="12" width="96" height="96" fill="none" stroke="var(--ink)" stroke-width="2"/><g fill="none" stroke-width="2.5" stroke-linecap="round"><path class="gs-graph" d="M12 108 L108 12" stroke="var(--pink)"/><path class="gs-graph" style="animation-delay: .4s" d="M12 76 L76 12 M76 108 L108 76" stroke="var(--orange)"/><path class="gs-graph" style="animation-delay: .8s" d="M12 44 L44 12 M44 108 L108 44" stroke="var(--violet)"/><path class="gs-graph" style="animation-delay: 1.2s" d="M12 12 L108 108" stroke="var(--cyan)"/></g><text x="60" y="8" fill="var(--ink)" font-size="9" font-style="italic" text-anchor="middle">C × C</text></svg><figcaption>Their graphs, summed: the Gauss sum G</figcaption></figure>
+            <figure><svg viewBox="0 0 120 120"><rect x="12" y="12" width="96" height="96" fill="none" stroke="var(--ink)" stroke-width="2"/><path class="gs-frob" d="M12 108 C30 108 34 12 44 12 M44 108 C62 108 66 12 76 12 M76 108 C94 108 98 12 108 12" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linecap="round"/><text x="60" y="8" fill="var(--ink)" font-size="9" font-style="italic" text-anchor="middle">G ∼ Frob on H¹</text></svg><figcaption>Equivalent to Frobenius</figcaption></figure>
+          </div>
+          <p class="pitch">For the integral version of this control, see <a href="#models-every-height">Models of Formal Group Laws of Every Height</a>.</p>
           <p class="chips"><a class="chip" href="/pdfs/Gauss_sums.pdf">PDF</a> <a class="chip code" href="https://github.com/catherineray/newton">code: newton</a></p>
         </article>
 
-        <article class="paper">
-          <h3>K-theoretic Tate–Poitou Duality Seminar<span class="status">coming soon</span></h3>
-          <p class="meta">March 2025</p>
+        <article class="pub" style="--accent: var(--orange);">
+          <h4>K-theoretic Tate–Poitou Duality Seminar</h4>
+          <p class="pub-line"><span class="yr">March 2025</span><span class="status st-preprint">coming soon</span></p>
+          <p class="pitch">My notes from a seminar in Münster on Tate-Poitou duality in algebraic K-theory.</p>
         </article>
 
-        <article class="paper">
-          <h3><a href="/pdfs/application_general_audience.pdf">A 4-page summary of my graduate work for a general audience</a></h3>
-          <p class="meta">including original illustrations</p>
+        <article class="pub" style="--accent: var(--orange);">
+          <a class="thesis-pic" href="/pdfs/application_general_audience.pdf"><img src="/images/theses/general-audience-bubbles.png" alt="Hand drawing of bubbles on stems with orange curves, from the general audience summary" loading="lazy"></a>
+          <h4><a href="/pdfs/application_general_audience.pdf">A 4-page summary of my graduate work for a general audience</a></h4>
+          <p class="pitch">My graduate work told for everyone: spaces are built from spheres the way molecules are built from atoms, spheres turn out to have “prime” parts, and chromatic homotopy theory reads them the way spectroscopy reads light. Including original illustrations.</p>
+          <p class="chips"><a class="chip" href="/pdfs/application_general_audience.pdf">PDF</a></p>
         </article>
 
-        <article class="paper">
-          <h3><a href="https://rin.io/images/wp-content/uploads/2018/04/padicgeometry-1.pdf">Geometry for Prime Addicts</a></h3>
-          <p class="meta">background on <i>p</i>-adic geometry toward proving the monodromy weight conjecture</p>
+        <article class="pub" style="--accent: var(--orange);">
+          <a class="thesis-pic" href="https://rin.io/images/wp-content/uploads/2018/04/padicgeometry-1.pdf"><img src="/images/theses/padic-tree-disk.png" alt="Hand drawing of a p-adic disk as a branching tree, with orange and red arrows flowing toward a green region" loading="lazy"></a>
+          <h4><a href="https://rin.io/images/wp-content/uploads/2018/04/padicgeometry-1.pdf">Geometry for Prime Addicts</a></h4>
+          <p class="who">my talks in a seminar run together with G. Kondyrev and J. Belousov</p>
+          <p class="pitch">My lectures of background on <i>p</i>-adic geometry toward proving the monodromy weight conjecture: rigid analytic spaces, the Berkovich line, the Hodge-Tate decomposition, tilting, and a <i>p</i>-adic version of Riemann’s classification of complex abelian varieties.</p>
+          <p class="pitch">It includes my email correspondence with Huber, whom I asked (in German) how he found <i>f</i>-adic rings, now called Huber rings, and his kind reply.</p>
+          <p class="chips"><a class="chip" href="https://rin.io/images/wp-content/uploads/2018/04/padicgeometry-1.pdf">PDF</a></p>
         </article>
 
-        <article class="paper">
-          <h3><a href="https://github.com/catherineray/catherineray.github.io/blob/master/pdfs/heckeorbitshomotopy_.pdf">The Hecke Orbit Conjecture and Homotopy Theory</a></h3>
-          <p class="meta">explaining that the stabilizer of the Hecke action is the Morava stabilizer group</p>
+        <article class="pub" style="--accent: var(--orange);">
+          <h4><a href="https://github.com/catherineray/catherineray.github.io/blob/master/pdfs/heckeorbitshomotopy_.pdf">The Hecke Orbit Conjecture and Homotopy Theory</a></h4>
+          <p class="pitch">An intuitive introduction to the Hecke orbit conjecture, which so far has mostly been passed on by word of mouth. Explaining that the stabilizer of the Hecke action is the Morava stabilizer group, and why curves whose Jacobians split off a one-dimensional formal group of height <i>h</i> matter for modeling the Lubin-Tate action.</p>
+          <p class="chips"><a class="chip" href="https://github.com/catherineray/catherineray.github.io/blob/master/pdfs/heckeorbitshomotopy_.pdf">PDF</a></p>
         </article>
 
-        <article class="paper">
-          <h3><a href="/pdfs/officialober.pdf">An Overview of the Classic Theory of <i>p</i>-Divisible Groups</a></h3>
-          <p class="meta">published in Oberwolfach Proceedings</p>
+        <article class="pub" style="--accent: var(--orange);">
+          <h4><a href="/pdfs/officialober.pdf">An Overview of the Classic Theory of <i>p</i>-Divisible Groups</a></h4>
+          <p class="pub-line"><span class="status st-published">Oberwolfach Proceedings</span></p>
+          <p class="pitch">A victory of the 1950s and 60s: Lie theory for abelian schemes over perfect fields of characteristic <i>p</i>. From finite group schemes and <i>p</i>-divisible groups to Dieudonné theory.</p>
+          <div class="spot"><b>Gabriel’s theorem.</b> Let \(\mathcal C\) be a locally finite abelian category, \(I\) the direct sum of the injective hulls of its simple objects, and \(E=\mathrm{End}_{\mathcal C}(I)\). Then \(X\mapsto \mathrm{Hom}(X,I)\) is an antiequivalence from \(\mathcal C\) to complete topological left \(E\)-modules. Dieudonné theory comes out of this because we know the generator \(\alpha_p\) and its injective hull, a colimit of truncated Witt schemes.</div>
+          <p class="chips"><a class="chip" href="/pdfs/officialober.pdf">PDF</a></p>
         </article>
 
-        <article class="paper">
-          <h3><a href="/pdfs/formalgroup-1.pdf">Fiber Bundles of Formal Disks</a></h3>
-          <p class="meta">with A. Holeman</p>
+        <article class="pub" style="--accent: var(--orange);">
+          <h4><a href="/pdfs/formalgroup-1.pdf">Fiber Bundles of Formal Disks</a></h4>
+          <p class="who">with A. Holeman</p>
+          <p class="pitch">Why a smooth variety in characteristic 0 is a bundle of formal disks over its de Rham stack. We prove that each fiber is a formal disk when the variety is affine; the étale descent step is still to be done, so the proof is honestly incomplete.</p>
+          <p class="chips"><a class="chip" href="/pdfs/formalgroup-1.pdf">PDF</a></p>
         </article>
 
-        <article class="paper">
-          <h3><a href="/pdfs/gromovprooffill.pdf">A Complete Proof of the Polynomial Ham Sandwich Theorem</a></h3>
-          <p class="meta">based on Gromov’s proof</p>
+        <article class="pub" style="--accent: var(--orange);">
+          <h4><a href="/pdfs/gromovprooffill.pdf">A Complete Proof of the Polynomial Ham Sandwich Theorem</a></h4>
+          <p class="pitch">Based on Gromov’s proof, with the steps that are usually skipped filled in: given at most \(\binom{d+n}{n}-1\) finite-volume sets in \(\mathbb R^n\), some nontrivial hypersurface of degree <i>d</i> cuts every one of them in half.</p>
+          <p class="chips"><a class="chip" href="/pdfs/gromovprooffill.pdf">PDF</a></p>
         </article>
-
       </div>
 
       <h3 class="sub" style="--accent: var(--yellow);">My two Master’s theses</h3>
 
-      <div class="papers" style="--accent: var(--yellow);">
-        <article class="paper">
-          <h3><a href="https://rin.io/images/wp-content/uploads/2017/05/a1-2.pdf">Calculating \(\pi_*(\mathrm{tmf})\) at the prime 2</a></h3>
-          <p class="meta">an illustrated guide to the May spectral sequence</p>
+      <div class="pubs">
+        <article class="pub" style="--accent: var(--yellow);">
+          <a class="thesis-pic" href="https://rin.io/images/wp-content/uploads/2017/05/a1-2.pdf"><img src="/images/theses/tmf-may-ss.png" alt="A hand-highlighted page of the May spectral sequence chart, with yellow highlighted lines and orange arrows marking the classes b21 h1 cubed and b30 h1 squared" loading="lazy"></a>
+          <h4><a href="https://rin.io/images/wp-content/uploads/2017/05/a1-2.pdf">Calculating \(\pi_*(\mathrm{tmf})\) at the prime 2</a></h4>
+          <p class="pitch">An illustrated guide to the May spectral sequence.</p>
+          <p class="pitch">The May spectral sequence is the systematic destruction of regularity. We find any relations, propagate them, and remove them from the picture. We will be like Michelangelo: starting from the very regular block of marble, and chipping away carefully until our beast emerges.</p>
+          <p class="chips"><a class="chip" href="https://rin.io/images/wp-content/uploads/2017/05/a1-2.pdf">PDF</a></p>
         </article>
-        <article class="paper">
-          <h3><a href="https://rin.io/images/wp-content/uploads/2017/08/lubintatemodels-2.pdf">Models of Formal Group Laws of Every Height</a></h3>
+
+        <article class="pub" id="models-every-height" style="--accent: var(--yellow);">
+          <h4><a href="https://rin.io/images/wp-content/uploads/2017/08/lubintatemodels-2.pdf">Models of Formal Group Laws of Every Height</a></h4>
+          <p class="pitch">We are trying to understand formal groups of dimension one, at every height. An elliptic curve only reaches height two, so for height three and up we build an abelian variety over a finite field with a big endomorphism ring: complex multiplication by a cyclotomic field \(\mathbb Q(\zeta_N)\), whose CM type we use to construct its periods. Then we split the prime \(p\) in that endomorphism ring. The Galois orbits of the primes above \(p\), counted against the CM type by the Shimura-Taniyama formula, break the formal group into pieces and give the dimension and height of each. We choose \(N\), \(p\) and the CM type so that one piece is one-dimensional of the height we want; the height 3 case is worked out in full.</p>
+          <div class="lt-strip" aria-hidden="true">
+            <figure><svg viewBox="0 0 120 120"><circle cx="60" cy="60" fill="none" r="44" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2"/><g class="ex-spin"><circle cx="104.0" cy="60.0" r="5"/><circle cx="93.7" cy="88.3" r="5"/><circle cx="67.6" cy="103.3" r="5"/><circle cx="38.0" cy="98.1" r="5"/><circle cx="18.7" cy="75.0" r="5"/><circle cx="18.7" cy="45.0" r="5"/><circle cx="38.0" cy="21.9" r="5"/><circle cx="67.6" cy="16.7" r="5"/><circle cx="93.7" cy="31.7" r="5"/></g><path d="M60 8 a52 52 0 0 1 45 26" fill="none" marker-end="url(#ex-ah)" stroke="var(--pink)" stroke-width="2.5"/><defs><marker id="ex-ah" markerheight="6" markerwidth="6" orient="auto" refx="6" refy="5" viewBox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="var(--pink)"/></marker></defs></svg><figcaption>Big automorphisms</figcaption></figure>
+            <figure><svg viewBox="0 0 120 120"><text fill="var(--ink)" font-size="10" font-style="italic" text-anchor="middle" x="60" y="13">End(H<tspan dy="2" font-size="7">h</tspan><tspan dy="-2">) = 𝒪</tspan><tspan dy="2" font-size="7">D</tspan></text><ellipse cx="60" cy="68" fill="var(--lilac)" rx="56" ry="46" stroke="var(--ink)" stroke-width="2"/><ellipse cx="60" cy="74" fill="var(--cream)" rx="40" ry="28" stroke="var(--ink)" stroke-width="1.8"/><text fill="var(--ink)" font-size="10" font-style="italic" text-anchor="middle" x="60" y="70">ℤ<tspan dy="2" font-size="7">p</tspan><tspan dy="-2">[σ] ≅ ℤ</tspan><tspan dy="2" font-size="7">p</tspan><tspan dy="-2">[ζ]</tspan></text><circle cx="56" cy="88" fill="var(--pink)" r="4"/><text fill="var(--ink)" font-size="10" font-style="italic" x="63" y="91.5">σ</text></svg><figcaption>Big endomorphisms</figcaption></figure>
+            <figure><svg viewBox="0 0 120 120"><line x1="8" y1="100" x2="112" y2="100" stroke="var(--ink)" stroke-width="2"/><rect class="ex-bar" style="animation-delay:0.00s" x="14" y="82" width="18" height="18" rx="2" fill="var(--cyan)" stroke="var(--ink)" stroke-width="1.8"/><text fill="var(--ink)" font-size="10" font-style="italic" text-anchor="middle" x="23" y="113">0</text><rect class="ex-bar" style="animation-delay:0.25s" x="39" y="62" width="18" height="38" rx="2" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.8"/><text fill="var(--ink)" font-size="10" font-style="italic" text-anchor="middle" x="48" y="113">1</text><rect class="ex-bar" style="animation-delay:0.50s" x="64" y="42" width="18" height="58" rx="2" fill="var(--orange)" stroke="var(--ink)" stroke-width="1.8"/><text fill="var(--ink)" font-size="10" font-style="italic" text-anchor="middle" x="73" y="113">2</text><rect class="ex-bar" style="animation-delay:0.75s" x="89" y="22" width="18" height="78" rx="2" fill="var(--pink)" stroke="var(--ink)" stroke-width="1.8"/><text fill="var(--ink)" font-size="10" font-style="italic" text-anchor="middle" x="98" y="113">h</text><path d="M20 30 Q60 6 104 8" fill="none" marker-end="url(#ex-ah)" stroke="var(--pink)" stroke-dasharray="3 4" stroke-width="2"/></svg><figcaption>Higher height</figcaption></figure>
+          </div>
+          <p class="pitch"><b>After Lubin.</b> Lubin found the formal groups of local class field theory by asking about endomorphism rings: he noticed that supersingular elliptic curves and formal groups of height above one look alike, and that a formal group with the most endomorphisms possible can take the form \([\pi](x)=\pi x+x^q\). These notes walk his road the other way. Start from an abelian variety with complex multiplication by a cyclotomic field, split the prime to split the variety, and the endomorphisms decide the height of each piece. Big automorphisms give big endomorphisms, which give higher height: the three pictures above.</p>
+          <p class="chips"><a class="chip" href="https://rin.io/images/wp-content/uploads/2017/08/lubintatemodels-2.pdf">PDF</a> <a class="chip" href="/height-is-symmetry/">blog: height from symmetry</a></p>
         </article>
       </div>
     </section>
