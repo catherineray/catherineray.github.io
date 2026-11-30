@@ -324,7 +324,7 @@ function drawPop(resample){
 }
 
 /* 4: cohort x channel matrix */
-var bridge=false;
+var bridge=(new URLSearchParams(location.search).get('bridge'))==='1';
 var channels=[['QST','skin'],['temporal','summation'],['CPM',''],['barostat',''],['evoked','responses'],['sensory','profile']];
 var groups=[{name:'pain system',from:0,to:2},{name:'gut',from:3,to:3},{name:'cortex',from:4,to:4},{name:'report',from:5,to:5}];
 // 1 = measured, 2 = parent-reported items not yet checked
@@ -461,6 +461,7 @@ if(act==='3'){
   });
 }
 if(act==='4'){
+  document.getElementById('bridgeBtn').setAttribute('aria-pressed',String(bridge));
   document.getElementById('bridgeBtn').addEventListener('click',function(){
     bridge=!bridge; this.setAttribute('aria-pressed',String(bridge)); drawMat(); tellHeight();
   });

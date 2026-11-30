@@ -115,5 +115,16 @@ th{color:var(--muted);font-weight:400}
   draw();
 })();
 </script>
+<script>
+(function(){
+  if(window.parent===window) return;
+  document.documentElement.style.overflow='hidden';
+  var name=location.pathname.split('/').pop().replace('.html','');
+  function tell(){ window.parent.postMessage({embed:name,height:Math.ceil(document.body.getBoundingClientRect().bottom+4)},'*'); }
+  tell(); window.addEventListener('load',tell); window.addEventListener('resize',tell);
+  if('ResizeObserver' in window) new ResizeObserver(tell).observe(document.body);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(tell);
+})();
+</script>
 </body>
 </html>

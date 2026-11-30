@@ -87,6 +87,7 @@ comments: false
   @media (max-width: 640px) { .fm-eqtable td { display: block; width: auto !important; white-space: normal !important; } }
   .fm-fold { display: block; width: 100%; max-width: 560px; height: auto; margin: 8px auto 6px; background: rgba(255,255,255,.55); border: 2px solid #1b1b1b; border-radius: 12px; }
   .fm-mathline { background: rgba(255,255,255,.7); border: 2px dashed #1b1b1b; border-radius: 10px; padding: 8px 12px; margin: 10px 0 12px; }
+  .fm-qh { font: 400 15px 'Archivo Black', sans-serif; text-transform: none; color: #b8551c; margin: 26px 0 6px; }
 </style>
 
 <p class="fm-lead">Chronic pain, irritable bowel syndrome, autoimmune disease, anxiety disorders and sensory over-responsivity are comorbid far beyond chance, yet each is diagnosed and treated as a separate condition. The hypothesis, which Luca Estinto and I developed together in our essay <a href="/biome/">Biome of Overstimulation</a>, is <b>one latent mechanism with many phenotypes</b>: a deficit in habituation, the nervous system’s failure to attenuate its response to a repeated stimulus. The project builds a latent-variable model of this comorbidity around two questions:</p>
@@ -98,10 +99,10 @@ comments: false
 
 <p>The model should be predictive: from a small set of measurements, estimate each person’s latent severity and its organ-system loading, and forecast which diagnoses they will accrue. <b>If it holds, clinical trials can stratify patients by mechanism rather than by diagnosis.</b></p>
 
-<div class="fm-evidence">
+<div class="fm-evidence" id="why-one" style="scroll-margin-top:80px">
 <h3>Why I think it is one thing</h3>
 <p><b>The evidence so far is pairwise.</b> Each known link connects two conditions at a time, and each pair was found in a different population: autoimmune disease before mood disorders in 3.56 million Danes; stress-related disorders before autoimmune disease in 106,464 Swedes; sensory over-responsivity and anxiety before gut problems in autistic children. Putting the pairs together cannot distinguish one shared cause from several overlapping ones. That needs every condition measured in the same people, which is what this project builds toward.</p>
-<iframe class="biome-embed" src="/embeds/one-fault.html?act=0" title="Six conditions, with each known link coloured by the group of people it was found in" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:580px;border:0;margin:1rem 0 1.2rem;"></iframe>
+<iframe id="pairs-figure" class="biome-embed" src="/embeds/one-fault.html?act=0" title="Six conditions, with each known link coloured by the group of people it was found in" loading="lazy" allowtransparency="true" style="scroll-margin-top:80px;display:block;background:transparent;width:100%;height:580px;border:0;margin:1rem 0 1.2rem;"></iframe>
 <p><b>The strongest mechanistic clue.</b> In mice, keeping gut enterochromaffin cells active made the gut hypersensitive to stretch, and the hypersensitivity <i>outlasted the stimulus</i>; the same cells drove anxiety-like behaviour, which went away when serotonin signalling was blocked (Bayrer et al., 2023). A sensitivity that persists after the stimulus is gone is exactly what this project proposes to measure, and it is measurable over time rather than asked about once in a questionnaire.</p>
 </div>
 
@@ -146,9 +147,9 @@ comments: false
 <details class="fm-part" style="--neon:#fbe919;--pastel:#fff6b0">
 <summary><span class="pill">Measure</span> <b>Re-analyze data that already exists.</b> Studies have already given people the same stimulus many times in a row and recorded every response. From those recordings I estimate, for each person and each test, how much their response <i>fails to fade</i>, with an error bar. The current score (the change between two blocks of trials) is too crude to settle the question; a slope fitted to every trial is not. <span class="more"></span></summary>
 <div class="fm-part-body">
-<p class="fm-mathline"><b>The math here:</b> Bayesian measurement models, one per test, fitted to every trial.</p>
+<p class="fm-mathline"><b>The math here:</b> Bayesian measurement models fitted to every trial: an ordinal model for pain ratings, a single-trial amplitude model for evoked potentials, and an event-rate model for skin responses.</p>
 <iframe class="biome-embed" src="/embeds/one-fault.html?act=1" title="Response amplitude over ten identical stimuli, healthy versus non-habituating" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:360px;border:0;margin:1rem 0 1.2rem;"></iframe>
-<p>The first step needs no new experiment. A group in Zurich has already recorded pain ratings, evoked potentials and skin responses to every one of a series of identical heat pulses, in patients and healthy people. Michèle Hubli’s group at Balgrist retains the single-trial data and is interested in a more detailed analysis. Because clinical data cannot leave Balgrist, I would build and validate the model at CCM on simulated data, and run it on their recordings with her group. They scored it with a two-point measure: the percent change between the averages of two blocks of 15 to 20 identical stimuli. Noisy single responses are set to zero, non-responders are dropped, and the index is capped. A null from an estimator like that is weak evidence, and three such scores failing to correlate cannot tell three phenomena from one hidden decrement seen through three noisy instruments.</p>
+<p>Reduced habituation is well replicated in chronic headache, but findings in other chronic pain conditions are mixed (van der Miesen et al., 2023). The first step needs no new experiment. A group in Zurich has already recorded pain ratings, evoked potentials and skin responses to every one of a series of identical heat pulses, in patients and healthy people. Michèle Hubli’s group at Balgrist retains the single-trial data and is interested in a more detailed analysis. Because clinical data cannot leave Balgrist, I would build and validate the model at CCM on simulated data, and run it on their recordings with her group. They scored it with a two-point measure: the percent change between the averages of two blocks of 15 to 20 identical stimuli, which the authors note may not capture the full curve. In patients, habituation was preserved, even with clinical signs of central sensitization; in healthy participants it varied widely, and the three readouts did not correlate (De Schoenmacker et al., 2024). Both results cut against the simple version of this idea, but neither settles it. Noisy single responses are set to zero, non-responders are dropped, and the index is capped. A null from an estimator like that is weak evidence, and three such scores failing to correlate cannot tell three phenomena from one hidden decrement seen through three noisy instruments.</p>
 <p>Instead, one measurement model per channel, fitted to every trial, with the decrement as a latent quantity:</p>
 <ul>
 <li><b>Pain rating:</b> an ordinal response, with a person-specific scale and drift in where people anchor.</li>
@@ -161,7 +162,7 @@ comments: false
 <details class="fm-part" style="--neon:#ee5fd4;--pastel:#fbd3f2">
 <summary><span class="pill">Model</span> <b>Turn those numbers into a severity and a pattern.</b> Severity is how much of the deficit a person has; pattern is which systems it hits (gut, skin, mood). The model groups people by pattern and answers both questions: is it one shared state, and what decides the phenotype? <span class="more"></span></summary>
 <div class="fm-part-body">
-<p class="fm-mathline"><b>The math here:</b> a latent-variable mixture model on the sphere, and model comparison. <b>Lawrence Saul’s methods enter here</b>, to fit it without losing the correlations.</p>
+<p class="fm-mathline"><b>The math here:</b> a mixture of von Mises–Fisher distributions on the sphere, Bayesian model comparison (one shared severity against one unrelated deficit per test), and the shrinkage-delinkage analysis of mean-field variational inference from <b>Lawrence Saul’s group</b>.</p>
 <p><b>What we measure.</b> For each person, Measure gives one number per test: how much that person’s response <i>fails</i> to fade. The tests: a skin heat test, pain build-up with repetition, pain inhibition, a gut balloon test, brain responses, and a sensory questionnaire. Together these numbers form the person’s <b>profile</b>, <i>h</i>.</p>
 <p><b>How the model reads a profile.</b> It splits it into two parts:</p>
 <p class="eq"><i>h</i> = <i>s</i> × <i>u</i></p>
@@ -169,6 +170,7 @@ comments: false
 <li><b><i>s</i>, severity:</b> how big the profile is, that is, how much of the deficit the person has.</li>
 <li><b><i>u</i>, pattern:</b> the shape of the profile, which systems it hits most: gut, skin or mood.</li>
 </ul>
+<p>A person with the same <i>s</i> but <i>u</i> pointing toward the visceral channel presents as IBS, and one pointing toward the cutaneous channel presents as chronic pain. <b>The claim is that <i>s</i> separates people with these conditions from people without them, and <i>u</i> predicts which diagnoses they collect.</b></p>
 <p>Drag the point to move one person around: the corners are skin, gut and brain, and where the point sits is that person’s pattern.</p>
 <iframe class="biome-embed" src="/embeds/one-fault.html?act=2" title="Direction simplex with draggable patient point" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:520px;border:0;margin:1rem 0 1.2rem;"></iframe>
 <p><b>How people are grouped.</b> The model assumes people fall into a few groups. Each group has a typical pattern (a phenotype, like “mostly gut”), and its members cluster tightly around it. Written out, with vMF a bell curve on a sphere:</p>
@@ -179,17 +181,18 @@ comments: false
 <li><b>Is it one shared state?</b> Compare two models: one where a single severity <i>s</i> drives every test, and one where each test has its own unrelated problem. Then check whether the patterns form a few tight groups (3 to 6) or are scattered.</li>
 <li><b>What decides the phenotype?</b> The group a person’s pattern falls into. Two tests: a pattern measured once should predict that person’s future diagnoses better than any single test; and it should stay the same across visits, while severity rises and falls with flares.</li>
 </ul>
+<p>On the biological side, the natural question is which genetic variants shift <i>u</i> and which shift <i>s</i>; a variant that moves gut symptoms without moving <i>s</i> is evidence for a separate cause.</p>
 <p>What the population of patterns should look like under each hypothesis, and what one person looks like over a year (severity moves, pattern stays):</p>
 <iframe class="biome-embed" src="/embeds/one-fault.html?act=3" title="Population of direction points on the simplex under three hypotheses" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:520px;border:0;margin:1rem 0 1.2rem;"></iframe>
 <iframe class="biome-embed" src="/embeds/one-fault.html?act=5" title="One person over twelve months: severity rises and falls while direction stays put, or drifts" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:420px;border:0;margin:1rem 0 1.2rem;"></iframe>
-<p>There is precedent: neuropathic pain patients fall into three sensory groups that cut across causes, and autistic children into four sensory subtypes, nine in ten still in the same one a year later. Neither study measured habituation.</p>
+<p>There is precedent. In neuropathic pain from different causes (diabetes, shingles, nerve injury), quantitative sensory testing (QST) profiles of around a thousand patients fall into three clusters (sensory loss, thermal hyperalgesia, mechanical hyperalgesia), and <b>every cluster occurs across every cause of pain</b>: the clusters follow mechanism, not diagnosis (Baron et al., 2017). The authors propose using these clusters to select patients for drug trials, which is the use I have in mind for <i>u</i>. In autism, sensory profiles of over a thousand children fall into four subtypes, which differ both in how strong the sensory responses are overall and in which kinds of response dominate, and about nine in ten children are in the same subtype a year later (Ausderau et al., 2014). Neither study measured habituation itself.</p>
 <p><b>The hard part: inference.</b> Both answers depend on whether the tests move <i>together</i> across people, which in a statistical model is the correlation between them in the posterior. With thousands of people, the usual fast method (mean-field variational inference) assumes every hidden quantity is independent, so it reports those correlations as zero. Lawrence Saul’s group has worked out exactly what this loses:</p>
 <div class="fm-card" style="background:#fff">
   <h3>What fast approximations lose</h3>
   <p class="fm-papers">Margossian &amp; Saul 2023 <a href="#m1">[1]</a> · Margossian, Pillaud-Vivien &amp; Saul 2024 <a href="#m2">[2]</a></p>
-  <p>A mean-field fit of a correlated posterior sets the correlations to zero and shrinks the variances, and however it is fitted it gets at most one of three measures of spread right: variances, precisions, or overall spread (the table next to the slider). In my project it would lean toward "several separate conditions" whatever the truth, and report the link between cohorts as absent.</p>
+  <p>A mean-field fit of a correlated posterior sets the correlations to zero and shrinks the variances, and however it is fitted it gets at most one of three measures of spread right: variances, precisions, or overall spread (the table next to the slider). In my project the one-state model has the most strongly coupled posterior, so the approximation fits it worst, and the answer tilts toward “several independent conditions” even when one state is true. It would also report the link between cohorts as absent.</p>
   <p class="fm-label">What I would prove</p>
-  <p>The same analysis for the decision I care about, one shared deficit against several: how strongly skin and gut must really be linked, and how much correlation an approximation must keep, before it gets the answer right.</p>
+  <p>Extending the shrinkage-delinkage analysis from variances to the comparison itself: how far a factorized or low-rank approximation biases one shared state against several, depending on the true correlation and the rank kept. <b>This would tell us, before any fitting, how much structure an approximation needs to keep to get the comparison right.</b></p>
 </div>
 <p>The figure shows the problem on two tests, skin and gut:</p>
 <p class="fm-legend"><span style="color:#d12d88">● pink ellipse and dots</span>: the true posterior, no approximation; tilted because skin and gut share one severity. <span style="color:#2a7fb8">● blue circle</span>: the fast approximation (mean-field, fitted the standard way). <span style="color:#6a4cb0">◌ dashed circle</span>: mean-field fitted another way. Slide to change how strongly skin and gut truly move together: the ellipse stretches, the circles stay round.</p>
@@ -199,66 +202,61 @@ comments: false
 <details class="fm-part" style="--neon:#7fd8e8;--pastel:#d2f2f8">
 <summary><span class="pill">Combine</span> <b>Work out how to join studies that each measured different things.</b> No single study has every test: autism studies have sensory data, health registries have immune and psychiatric data. Joining them is not just pooling: it needs its own model of how each study’s partial view relates to the full picture. Combine builds that model, works out what the studies together can and cannot determine, and from that, which overlap would join them best: which test to add to which study, or a small group of people measured on everything. <span class="more"></span></summary>
 <div class="fm-part-body">
-<p class="fm-mathline"><b>The math here:</b> identifiability (what the studies together can determine) and information gain. <b>Lawrence Saul’s methods enter here too</b>, to fit one model across all the studies.</p>
-<p><b>The problem.</b> No single study measures all the tests. SPARK, a large autism study, has sensory questionnaires and genomes but almost no immune data; national health registries have immune and psychiatric diagnoses but no sensory tests. A study that only saw skin tests cannot, on its own, say how skin relates to gut.</p>
-<p><b>Combining is itself a modeling problem.</b> Each study sees only part of each person’s profile, measured with its own instruments (a parent questionnaire here, a diagnosis code there). So before the studies can be joined, we need a model of how each partial view relates to the full profile, and a way to work out which parts of the full picture the studies, taken together, actually determine.</p>
+<p class="fm-mathline"><b>The math here:</b> identifiability under the statistical matching problem, measurement models for data missing not at random, ranking by expected information gain, and batch-and-match variational inference from <b>Lawrence Saul’s group</b>, extended to a hierarchical form and to the sphere (projected normal, von Mises–Fisher).</p>
+<p><b>The problem.</b> No single study measures all the tests. SPARK, a large autism study, has sensory questionnaires and genomes but almost no immune data; national health registries have immune and psychiatric diagnoses but no sensory tests. A study that only saw skin tests cannot, on its own, say how skin relates to gut. When two variables are never measured in the same people, the data allow many possible relationships between them (the statistical matching problem), so fitting one larger model to the pairwise findings (<a href="#pairs-figure">the pairs figure above</a>) does not settle the question on its own.</p>
+<p><b>Combining is itself a modeling problem.</b> Each study sees only part of each person’s profile, measured with its own instruments (a parent questionnaire here, a diagnosis code there). A diagnostic code is missing not at random, because it requires someone to have sought care. So before the studies can be joined, we need a model of how each partial view relates to the full profile, and a way to work out which parts of the full picture the studies, taken together, actually determine.</p>
 <p><b>What makes joining possible: overlap.</b> If some people are measured on tests from both sides, those shared tests anchor everything. For example, a few hundred SPARK participants could do the full set of tests: a <i>bridge</i>. The model then places everyone, from every study, on the same map of severity and pattern.</p>
 <p>Which study measures which test, and what a small bridge group adds:</p>
-<iframe class="biome-embed" src="/embeds/one-fault.html?act=4" title="Cohorts by channels observation grid with optional bridging sample" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:400px;border:0;margin:1rem 0 1.2rem;"></iframe>
-<p><b>When it works.</b> Three conditions:</p>
+<iframe class="biome-embed" src="/embeds/one-fault.html?act=4&amp;bridge=1" title="Cohorts by channels observation grid with optional bridging sample" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:400px;border:0;margin:1rem 0 1.2rem;"></iframe>
+<p>Joining the studies works when three things hold:</p>
 <ul>
-<li><b>Coverage:</b> every test is measured in at least one study.</li>
-<li><b>Distinguishable groups:</b> the phenotype groups look different to at least one study.</li>
-<li><b>A chain of overlaps:</b> studies share enough tests that you can tell it is the same group as you move from one study to the next.</li>
+<li>every test is measured in at least one study;</li>
+<li>the phenotype groups look different to at least one study;</li>
+<li>and the studies overlap in a chain, sharing enough tests that the same group can be followed from one study to the next.</li>
 </ul>
-<p><b>What the math gives.</b> Exactly which parts of the model the existing studies pin down, and a ranking of which new overlap (which test, added to which study) would help most.</p>
-<p><b>The hard part: inference.</b> The overlap works only through correlations, in one shared posterior over a few population parameters and thousands of people. The usual fast method sets those correlations to zero, so it would report the studies as unrelated (see Model). Lawrence Saul’s group has methods that keep them:</p>
+<p>I will work out which features of <i>s</i> and <i>u</i> can be recovered from studies that each measured only some systems, and how this improves as studies share measurements. <b>The output is a ranking of new measurements by expected information gain: which measurement, added to which study, would most sharpen the estimate of the pattern <i>u</i>.</b></p>
+<p>The hard part is inference. Measure, Model and Combine all come down to the same computation: a posterior over population parameters θ (channel loadings, cluster parameters, measurement-model parameters) and, for each of <i>N</i> people, latent variables <i>z<sub>i</sub></i> = (<i>s<sub>i</sub></i>, <i>u<sub>i</sub></i>) together with their per-channel habituation rates. Both questions are answered by correlations in that posterior: between channels, between <i>s</i> and <i>u</i>, and between each <i>z<sub>i</sub></i> and θ. The last kind is what links the studies: a person in SPARK and a person in a registry share no measurements, so what one study says about another passes only through θ.</p>
+<p>At cohort scale the default is mean-field variational inference, which treats θ and every <i>z<sub>i</sub></i> as independent in the posterior. It still estimates θ, but it loses the links between each person and the population (see Model for what that costs).</p>
 <div class="fm-card" style="background:#fff">
   <h3>Methods that keep the correlations</h3>
   <p class="fm-papers">Cai, Modi, Pillaud-Vivien, Margossian, Gower, Blei &amp; Saul 2024 <a href="#m3">[3]</a></p>
-  <p>Batch and match fits Gaussian approximations with full or structured covariance, fast, using a score-based divergence.</p>
-  <p class="fm-label">What I would build</p>
-  <ul>
-    <li><b>A family shaped like the model:</b> full covariance for the few population parameters (how strongly each channel shows the deficit, where the clusters sit), low-rank-plus-diagonal for each of thousands of people. It keeps the person-to-population correlations at a cost linear in the number of people.</li>
-    <li><b>The same on the sphere:</b> a person's pattern <i>u</i> lives on a sphere, where a Gaussian is the wrong shape, so I would extend these methods to projected normal and von Mises–Fisher families.</li>
-  </ul>
+  <p><b>The core of what I propose to do at CCM is an approximation that keeps these correlations, shaped like the model.</b> It has a full-covariance factor for θ, which is low-dimensional, and for each person a Gaussian over <i>s<sub>i</sub></i> and the per-channel habituation rates given θ, with low-rank-plus-diagonal covariance. <b>The approximation keeps the coupling between each person and the population, which is how one study informs another, at a cost linear in the number of people.</b></p>
+  <p>Lawrence Saul’s group developed batch-and-match, a score-based method for fitting full-covariance Gaussian approximations <a href="#m3">[3]</a>. I would extend batch-and-match to this hierarchical form. A Gaussian is the wrong shape for the pattern <i>u<sub>i</sub></i>: it is a unit vector, so it lives on the sphere <i>S</i><sup><i>k</i>−1</sup>, where <i>k</i> is the number of tests. The next step is to carry these methods over to distributions on the sphere, such as the projected normal and the von Mises–Fisher distribution.</p>
 </div>
+<p><b>How I would test it.</b> I would test the methods on data simulated from the mechanism of Explain and passed through the measurement models of Measure, where the truth is known, and compare them with long MCMC runs on subsets of the data, checking for four things:</p>
+<ul>
+<li>that the correlations between channels are recovered;</li>
+<li>that each person’s uncertainty for <i>s</i> and <i>u</i> is calibrated;</li>
+<li>that the one-versus-several decision is right;</li>
+<li>and that the information-gain ranking is stable.</li>
+</ul>
+<p>The code will be open source.</p>
 </div>
 </details>
 <details class="fm-part" style="--neon:#ffa86b;--pastel:#ffe0c8">
 <summary><span class="pill">Explain</span> <b>Model the mechanism.</b> A dynamical model of how the nervous system turns its own gain up and down: why the deficit persists once triggered, why flares come, and which system tips first, which is what sets a person’s pattern. <span class="more"></span></summary>
 <div class="fm-part-body">
-<div class="fm-mathline"><p><b>The math here:</b> dynamical systems, real algebraic geometry, and manifold learning.</p>
-<ul>
-<li><b>Reduction and folds.</b> Separating fast and slow timescales (geometric singular perturbation theory) reduces the model to one equation on a <i>slow manifold</i>. Its repeated roots are the folds, and cylindrical algebraic decomposition finds them exactly.</li>
-<li><b>Lawrence Saul’s manifold learning.</b> His methods (locally linear embedding, with Roweis; maximum variance unfolding, with Weinberger) recover a low-dimensional manifold from high-dimensional samples. Here the samples are people’s repeated measurements over months, across all their tests. If the model is right, those points lie near the slow manifold, and unfolding them recovers it, folds included, from the data alone. That is a direct test of the mechanism: the folds the data show should match the folds the equations predict.</li>
-</ul></div>
-<p><b>The idea.</b> Picture each body system (skin, gut, mood) as having a <b>volume knob</b>, its gain. When the same signal keeps arriving, a healthy system turns the knob down: that is habituation. But the knob also turns itself <i>up</i> slowly when strong signals keep coming. Past a tipping point it can no longer turn back down, and the response stays loud even after the stimulus is gone. That stuck-high state is the deficit.</p>
-<p><b>Try it.</b> Slide the resting gain right and back: the ball follows the normal branch, jumps up at one tipping point, and only comes down at the other.</p>
+<p class="fm-mathline"><b>The math here:</b> geometric singular perturbation theory (Fenichel) with blow-up at the folds (Krupa and Szmolyan), cylindrical algebraic decomposition, and early-warning signals near tipping points.</p>
+<p>Each body system has a gain, a volume knob on its response. When the same signal keeps arriving, a healthy system turns the gain down: that is habituation. But the gain also creeps up when strong signals persist, and past a tipping point it can no longer come back down, so the response stays loud after the stimulus is gone. I propose that this stuck-high state is the habituation deficit.</p>
+<p>Slide right slowly, then back left. The dot jumps up at one tipping point (a fold) and only comes down at the other. Watch the measurements in the strip below get noisier and stickier just before the jump: the early warning of a flare.</p>
 <iframe class="biome-embed" src="/embeds/fold.html" title="Interactive tipping point: settled response against resting gain, with repeated measurements below" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:470px;border:0;margin:.8rem 0 1rem;"></iframe>
-<p>The gap between the two jumps is why the deficit outlasts its trigger: once stuck high, removing the stimulus is not enough to come back down.</p>
-
-
-<p><b>Three parts, three speeds.</b> Each τ is the timescale of its part: small τ means fast.</p>
+<h4 class="fm-qh">How does the gain get stuck?</h4>
+<p>I model this on three timescales, with time constants τ<sub><i>r</i></sub>, τ<sub><i>a</i></sub> and τ<sub><i>g</i></sub>, a small τ meaning fast.</p>
 <table class="fm-eqtable">
-<tr><td class="eqc">τ<sub><i>r</i></sub> <i>ṙ</i> = −<i>r</i> + <i>g</i>·<i>I</i> ⁄ (σ + β<i>a</i>)</td><td><b>Response <i>r</i></b> (fast, seconds): how strongly the system fires right now, to a stimulus of strength <i>I</i>, amplified by the knob <i>g</i> and damped by the brake <i>a</i>. Here σ is the baseline damping and β how strongly the brake acts.</td></tr>
-<tr><td class="eqc">τ<sub><i>a</i></sub> <i>ȧ</i> = −<i>a</i> + <i>r</i></td><td><b>Brake <i>a</i></b> (slower, minutes): builds up while the response stays on. This is ordinary habituation, the response fading over repeated trials.</td></tr>
-<tr><td class="eqc">τ<sub><i>g</i></sub> <i>ġ</i> = −(<i>g</i> − <i>g</i><sub>0</sub>(<i>M</i>)) + <i>k</i>·<i>H</i>(<i>r</i>)</td><td><b>Knob <i>g</i></b> (very slow, weeks): drifts back toward a resting level <i>g</i><sub>0</sub>, set by the gut microbiome <i>M</i>, but is pushed up by sustained strong responses. <i>H</i>(<i>r</i>) = <i>r<sup>n</sup></i> ⁄ (<i>K<sup>n</sup></i> + <i>r<sup>n</sup></i>) is a switch-like curve that turns on once <i>r</i> passes the threshold <i>K</i>, more sharply the larger <i>n</i> is, and <i>k</i> is how hard it pushes.</td></tr>
+<tr><td class="eqc">τ<sub><i>r</i></sub> <i>ṙ</i> = −<i>r</i> + <i>g</i>·<i>I</i> ⁄ (σ + β<i>a</i>)</td><td>A fast response <i>r</i> to a stimulus of strength <i>I</i>, amplified by the gain <i>g</i> and damped by a brake <i>a</i>, where σ is the baseline damping and β the strength of the brake.</td></tr>
+<tr><td class="eqc">τ<sub><i>a</i></sub> <i>ȧ</i> = −<i>a</i> + <i>r</i></td><td>The brake <i>a</i>, which builds while the response stays on.</td></tr>
+<tr><td class="eqc">τ<sub><i>g</i></sub> <i>ġ</i> = −(<i>g</i> − <i>g</i><sub>0</sub>(<i>M</i>)) + <i>k</i>·<i>H</i>(<i>r</i>)</td><td>A slow gain that relaxes toward a resting level <i>g</i><sub>0</sub>(<i>M</i>) set by the microbiome state <i>M</i>, but is pushed up by sustained strong responses with strength <i>k</i>, through a switch <i>H</i>(<i>r</i>) = <i>r<sup>n</sup></i> ⁄ (<i>K<sup>n</sup></i> + <i>r<sup>n</sup></i>) that turns on once <i>r</i> passes the threshold <i>K</i>.</td></tr>
 </table>
-
-<p><b>Why it can get stuck.</b> Because the three speeds are so different, the fast parts settle first and the whole system reduces to one question: where can the slow knob come to rest? The answer is the positive roots of a single polynomial,</p>
+<p>Over months, the resting level <i>g</i><sub>0</sub> can itself rise through a vicious circle: a loud response causes stress, stress alters mucosal IgA, the antibody that shapes the gut microbiome <i>M</i>, and the altered microbiome raises <i>g</i><sub>0</sub>.</p>
+<p>Because the three parts move at very different speeds (τ<sub><i>r</i></sub> ≪ τ<sub><i>a</i></sub> ≪ τ<sub><i>g</i></sub>), the fast ones settle first, and the resting states are the positive roots of</p>
 <p class="eq"><i>P</i>(<i>x</i>) = (σ<i>x</i> + β<i>x</i>² − <i>I g</i><sub>0</sub>)(<i>K<sup>n</sup></i> + <i>x<sup>n</sup></i>) − <i>I k x<sup>n</sup></i>,</p>
-<p>where <i>x</i> is the settled response. One root means the system always recovers. Three roots mean two stable states, normal and stuck-high, separated by a tipping point (a <b>fold</b>), as in the picture above.</p>
-
-
-
-<p><b>What the math gives.</b></p>
-<ul>
-<li><b>Exact tipping points.</b> The coefficients of <i>P</i> are polynomials in the parameters, so cylindrical algebraic decomposition gives the exact regions of parameter space with one or two stable states, rather than a parameter sweep in simulation.</li>
-<li><b>Where the deficit lands.</b> Each system has its own knob. Whichever crosses its tipping point first decides a person’s pattern <i>u</i>, which is a mechanistic account of the groups in Model.</li>
-<li><b>An early warning of flares.</b> Near a tipping point, the system recovers more slowly from small disturbances, so repeated measurements become noisier and more correlated over time. That predicts a flare before it happens.</li>
-</ul>
-<p><b>Evidence for the pieces.</b> In mice, keeping gut enterochromaffin cells active left the gut hypersensitive after the trigger stopped, with anxiety-like behaviour reversed by blocking serotonin: a knob held on the high branch (Bayrer et al., 2023). In a Swedish national cohort, stress-related disorders raised the later risk of autoimmune disease, the slow loop through stress, immunity and the gut back to the resting gain (Song et al., 2018).</p>
+<p>where <i>x</i> is the settled response. One root means the system always recovers. Three roots mean two stable states, normal and stuck high. A fold, the tipping point, is where two of these roots merge. Away from folds, geometric singular perturbation theory makes this reduction rigorous (Fenichel, 1979), and passing through a fold needs blow-up methods (Krupa and Szmolyan, 2001).</p>
+<h4 class="fm-qh">Which system tips first?</h4>
+<p>The resting states are the roots of a polynomial, so cylindrical algebraic decomposition maps which parameter values allow a person to get stuck and which always recover, with exact boundaries rather than a simulation grid. Each body system has its own gain, so these regions also say which system tips first. That gives a mechanistic account of the pattern <i>u</i>.</p>
+<h4 class="fm-qh">Can a flare be seen coming?</h4>
+<p>As a parameter drifts toward a fold, the system recovers more slowly from small disturbances, so repeated measurements become noisier and more correlated before the jump (Scheffer et al., 2009). The warning works only for a slow drift. A single large shock, such as an infection or an injury, can push a person over with no warning (Ditlevsen and Johnsen, 2010).</p>
+<h4 class="fm-qh">What supports it?</h4>
+<p>In mice, prolonged activation of gut enterochromaffin cells left the gut hypersensitive with no inflammatory trigger, and the anxiety-like behaviour that came with it was reversed by blocking serotonin (Bayrer et al., 2023). In the model, this is the gain stuck high after its trigger is gone. In a Swedish national cohort, stress-related disorders raised the later risk of autoimmune disease (Song et al., 2018), which supports the immune side of the vicious circle.</p>
 </div>
 </details>
 <p>Together they give what a trial needs: who has the state, how much, and in which form.</p>
@@ -279,12 +277,22 @@ comments: false
 <div class="fm-goal" id="impact">
   <h3>Potential broader impact</h3>
   <p class="fm-label">Mechanism-based trial stratification</p>
-  <p>A new measure changes care when it changes how treatments are developed and tested. Trials of drugs that target central sensitization now enroll by diagnosis, so a true effect in the mechanistically defined subgroup is diluted by everyone else. With <i>s</i> and <i>u</i> estimated, a trial can enrich for the mechanism and use the habituation slope as an early pharmacodynamic endpoint. <b>The same drug can then be tested once against the shared mechanism, rather than five times against five diagnoses.</b></p>
+  <p>A new measure changes care when it changes how treatments are developed and tested. Trials of drugs that target central sensitization now enroll by diagnosis, so a true effect in the mechanistically defined subgroup is diluted by everyone else. For example, if half of the people enrolled cannot respond, the average effect is cut in half and a trial needs about four times as many patients. With <i>s</i> and <i>u</i> estimated, a trial can enrich for the mechanism and use the habituation slope as an early pharmacodynamic endpoint. <b>The same drug can then be tested once against the shared mechanism, rather than five times against five diagnoses.</b></p>
   <p>What measuring a person would look like, if it all works. A short, non-invasive session: a few series of identical, repeated stimuli (heat or pressure on the skin, for example), each rated as it comes, plus a questionnaire, in a clinic or with a home kit. The model turns that into a severity and a pattern, each with its uncertainty. Which few tests are enough is exactly what the information-gain ranking in Combine decides, so the session can be as short as the data allow.</p>
 <p>That is also the most realistic route to actually improving the daily lives of patients. <b>Smaller, better-powered trials with a clear biological rationale are what make industry partners willing to invest</b>, and regulatory and clinical uptake follows a successful trial. And where no company has an incentive, as with cheap off-patent drugs like <a href="/memantine/">memantine</a>, <b>the same smaller trials become affordable</b> for public funders.</p>
 </div>
 
 The full plan is in my research statement.
+
+<script>
+// Each embed reports its own height; size its iframe to fit so nothing is cut off.
+window.addEventListener('message', function (e) {
+  if (!e.data || !e.data.embed || !e.data.height) return;
+  document.querySelectorAll('iframe.biome-embed').forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = Math.ceil(e.data.height) + 'px';
+  });
+});
+</script>
 
 <ol class="sources" style="font-size:.85em;margin-top:2rem">
 <li id="m1">C. C. Margossian, L. K. Saul, <a href="https://arxiv.org/abs/2302.09163">The shrinkage-delinkage trade-off: an analysis of factorized Gaussian approximations for variational inference</a>, 2023.</li>
