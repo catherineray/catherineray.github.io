@@ -96,7 +96,7 @@ h2 .left { font: 700 13px var(--mono); text-transform: none; letter-spacing: 0; 
 
 <div class="wrap">
   <h1>Rin's <span class="hl">sticker</span> page</h1>
-  <p class="sub">Everything due from Monday 30 November on. Pick a track, tap a slot when it's done and it gets a sticker. Finish every slot on a card and the whole card gets a gold star.</p>
+  <p class="sub">Everything due from Monday 30 November on. Pick a track, tap a slot when it's done and it gets a sticker. Finish every slot on a card and the whole card gets a gold star and hops into the finished pile.</p>
 
   <div class="tracks" role="toolbar" aria-label="Show one track">
     <button class="tbtn" id="t-all" data-t="all" type="button" style="--tc:var(--yellow)">Everything <span class="n"></span></button>
@@ -113,7 +113,7 @@ h2 .left { font: 700 13px var(--mono); text-transform: none; letter-spacing: 0; 
   </div>
 
   <details class="drawer sentdrawer" id="sentdrawer">
-    <summary id="sentsum">Already sent</summary>
+    <summary id="sentsum">Finished pile</summary>
     <div id="sentbox"></div>
   </details>
 
@@ -271,6 +271,8 @@ try { const s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; saved = s.s
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ saved, track, sentOpen, deleted })); } catch (e) {} };
 const isDone = (a, i) => (a.id + ':' + i) in saved ? saved[a.id + ':' + i] : !!a.slots[i][2];
 const finished = a => a.slots.every((_, i) => isDone(a, i));
+let hold = null;  // a card that was just finished stays in place a moment so its gold star can pop
+const inPile = a => (a.sent || finished(a)) && a.id !== hold;
 
 const STICKERS = ['✿', '★', '♥', '✦', '☺', '✌'];
 const CHEERS = ['let\'s go', 'warming up', 'ooh look at you', 'halfway, babe', 'so close', 'unstoppable', 'ALL DONE, legend'];
@@ -303,7 +305,7 @@ function section(a) {
 
 function cardEl(a) {
   const card = document.createElement('section');
-  card.className = 'card' + (a.sent ? ' sent' : ''); card.style.setProperty('--c', a.c);
+  card.className = 'card' + (inPile(a) ? ' sent' : ''); card.style.setProperty('--c', a.c);
   card.innerHTML = '<div class="burst">all<br>done!</div><h3></h3><div class="pills"><span class="pill"></span><span class="pill track"></span></div><p class="meta"></p><ul class="slots"></ul>';
   const h3 = card.querySelector('h3');
   if (a.href) { const l = document.createElement('a'); l.href = a.href; l.target = '_blank'; l.rel = 'noopener'; l.textContent = a.name + ' ↗'; h3.appendChild(l); }
@@ -324,7 +326,12 @@ function cardEl(a) {
     b.querySelector('.dot').textContent = d ? STICKERS[(i + a.id.length) % STICKERS.length] : '';
     b.querySelector('.lbl').textContent = s[0];
     if (s[1]) b.querySelector('.note').textContent = s[1]; else b.querySelector('.note').remove();
-    b.addEventListener('click', () => { saved[a.id + ':' + i] = !d; save(); render(); document.getElementById(b.id)?.focus(); });
+    b.addEventListener('click', () => {
+      const was = finished(a);
+      saved[a.id + ':' + i] = !d; save();
+      if (!was && finished(a) && !a.sent) { hold = a.id; setTimeout(() => { if (hold === a.id) { hold = null; render(); } }, 1200); }
+      render(); document.getElementById(b.id)?.focus();
+    });
     li.appendChild(b); ul.appendChild(li);
   });
   if (finished(a)) card.classList.add('complete');
@@ -347,12 +354,12 @@ function render() {
   db.innerHTML = ''; dd.hidden = !delApps.length;
   document.getElementById('delsum').textContent = 'Deleted: ' + delApps.length;
   if (delApps.length) { const grid = document.createElement('div'); grid.className = 'grid'; delApps.forEach(a => grid.appendChild(cardEl(a))); db.append(grid); }
-  const sentApps = inTrack.filter(a => a.sent);
-  const shown = inTrack.filter(a => !a.sent).filter(a => { const d = dueDate(a); return !d || days(d) >= 0; });
+  const sentApps = inTrack.filter(inPile);
+  const shown = inTrack.filter(a => !inPile(a)).filter(a => { const d = dueDate(a); return !d || days(d) >= 0; });
   const sb = document.getElementById('sentbox'); sb.innerHTML = '';
   const sd = document.getElementById('sentdrawer');
   sd.hidden = !sentApps.length; sd.open = sentOpen;
-  document.getElementById('sentsum').textContent = 'Already sent: ' + sentApps.length + ' ✿';
+  document.getElementById('sentsum').textContent = 'Finished pile: ' + sentApps.length + ' ✿';
   if (sentApps.length) {
     const grid = document.createElement('div'); grid.className = 'grid';
     sentApps.forEach(a => grid.appendChild(cardEl(a)));
@@ -370,7 +377,7 @@ function render() {
   const soon = document.getElementById('soon'), later = document.getElementById('later');
   soon.innerHTML = ''; later.innerHTML = '';
   let total = 0, done = 0;
-  total += sentApps.length; done += sentApps.length;  // count applications; sent ones always count, even when collapsed
+  total += sentApps.length; done += sentApps.length;  // count applications; sent and finished ones always count, even when collapsed
   for (const [title, g] of groups) {
     const h = document.createElement('h2'); h.textContent = title;
     if (g.left) { const l = document.createElement('span'); l.className = 'left'; l.textContent = g.left; h.appendChild(l); }
