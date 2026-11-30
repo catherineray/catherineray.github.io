@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which correlations an approximation keeps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{ --panel:rgba(255,255,255,.55); --ink:#1b1b1b; --muted:#4a3a63; --line:rgba(74,58,99,.22); --pink:#d12d88; --blue:#2a7fb8; --violet:#6a4cb0; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{padding:2px;color:var(--ink);font-family:var(--mono)}
+.wrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color-scheme:light}
+.lead{margin:0 0 10px;font-size:.85rem;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.row>*{min-width:0}
+.fig{flex:1 1 300px}
+.side{flex:1 1 230px;display:flex;flex-direction:column;gap:10px;font-size:.8rem;line-height:1.45}
+svg{display:block;width:100%;height:auto}
+.modes{display:flex;flex-wrap:wrap;gap:6px}
+button{font-family:var(--mono);font-size:.75rem;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:3px 10px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:#fff}
+label{display:block;font-size:.76rem;color:var(--muted);margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.keeps div{margin:2px 0}
+.yes{color:var(--pink);font-weight:600}.no{color:var(--muted)}
+.bars div{display:flex;align-items:center;gap:8px;margin:4px 0}
+.bars span.n{flex:0 0 112px}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--line)}
+.bars i.on{background:var(--pink)}
+.bars b{font-weight:600;white-space:nowrap}
+.note{border-left:3px solid var(--pink);padding-left:10px}
+.key{font-size:.76rem;margin-top:8px}
+.key span{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--sw)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="lead">This is the posterior correlation matrix: one row and one column for every unknown. First the population parameters θ (how strongly each test shows the deficit, where the pattern groups sit, and each test’s measurement settings), then each person’s four unknowns: their severity <i>s</i> and their habituation rates for skin, gut and brain. It shows which cells each approximation is allowed to fill in. <b>Gray cells are forced to 0.</b></p>
+<div class="row">
+  <div class="fig">
+    <svg id="grid" viewBox="0 0 330 330" role="img" aria-label="Covariance grid: theta block, one block per person, coloured where the approximation keeps the correlation"></svg>
+    <div class="key"><span style="--sw:var(--pink)"></span>kept &nbsp;&nbsp;<span style="--sw:rgba(74,58,99,.18)"></span>forced to 0 &nbsp;&nbsp;<span style="color:var(--muted)">P1, P2, P3 = person 1, 2, 3</span></div>
+  </div>
+  <div class="side">
+    <div class="modes" id="modes">
+      <button data-m="mf" aria-pressed="false">mean-field</button>
+      <button data-m="mine" aria-pressed="true">shaped like the model</button>
+      <button data-m="full" aria-pressed="false">full covariance</button>
+    </div>
+    <div class="keeps" id="keeps"></div>
+    <div>
+      <label for="np">Number of people: <b id="nv"></b></label>
+      <input id="np" type="range" min="2" max="5" step="0.05" value="3">
+    </div>
+    <div class="bars" id="bars"></div>
+  </div>
+</div>
+<div class="note" id="msg" style="margin-top:12px;font-size:.82rem;line-height:1.45"></div>
+</div>
+<script>
+(function(){
+  var D=6, M=4, R=2, SHOW=3; // theta dims, dims per person, rank kept, people drawn
+  var mode='mine';
+  var NS='http://www.w3.org/2000/svg', svg=document.getElementById('grid');
+  var COL={th:'#d12d88', own:'#d12d88', cross:'#d12d88', pp:'#d12d88', off:'rgba(74,58,99,.13)'};
+  function dimOf(i){ return i<D ? {g:-1} : {g:Math.floor((i-D)/M)}; }
+  function kept(i,j){
+    var a=dimOf(i), b=dimOf(j);
+    if(i===j) return a.g<0?'th':'own';
+    if(mode==='mf') return null;
+    if(a.g<0&&b.g<0) return 'th';
+    if(a.g===b.g) return 'own';
+    if(a.g<0||b.g<0) return 'cross';
+    return mode==='full' ? 'pp' : null;
+  }
+  function drawGrid(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var n=D+M*SHOW, pad=30, c=(330-pad-4)/n;
+    for(var i=0;i<n;i++) for(var j=0;j<n;j++){
+      var k=kept(i,j), r=document.createElementNS(NS,'rect');
+      r.setAttribute('x',(pad+j*c).toFixed(2)); r.setAttribute('y',(pad+i*c).toFixed(2));
+      r.setAttribute('width',(c-0.8).toFixed(2)); r.setAttribute('height',(c-0.8).toFixed(2));
+      r.setAttribute('rx',1.2);
+      r.setAttribute('fill', k ? COL[k] : COL.off);
+      svg.appendChild(r);
+    }
+    // block outlines
+    var bounds=[0,D]; for(var g=1;g<=SHOW;g++) bounds.push(D+g*M);
+    for(var b=0;b<bounds.length-1;b++){
+      var o=document.createElementNS(NS,'rect'), x=pad+bounds[b]*c, w=(bounds[b+1]-bounds[b])*c;
+      o.setAttribute('x',x-0.4); o.setAttribute('y',x-0.4); o.setAttribute('width',w); o.setAttribute('height',w);
+      o.setAttribute('fill','none'); o.setAttribute('stroke','#1b1b1b'); o.setAttribute('stroke-width',1.2); o.setAttribute('rx',2);
+      svg.appendChild(o);
+      var name = b===0 ? 'θ' : 'P'+b, mid=x+w/2;
+      [[mid,pad-8,0],[pad-8,mid+4,0]].forEach(function(q){ var t=document.createElementNS(NS,'text'); t.setAttribute('x',q[0]); t.setAttribute('y',q[1]); t.setAttribute('text-anchor','middle'); t.setAttribute('font-size',b===0?13:11); t.setAttribute('font-family','IBM Plex Mono, monospace'); t.setAttribute('fill','#1b1b1b'); t.textContent=name; svg.appendChild(t); });
+    }
+  }
+  function cost(m,N){
+    if(m==='mf') return D+N*M;
+    if(m==='mine') return D*(D+1)/2 + N*(M*R + M + M*D);
+    var T=D+N*M; return T*(T+1)/2;
+  }
+  function fmt(x){ if(x>=1e9) return (x/1e9).toFixed(1)+' billion'; if(x>=1e6) return (x/1e6).toFixed(1)+' million'; if(x>=1e4) return Math.round(x/1e3)+' thousand'; return Math.round(x).toLocaleString('en-US'); }
+  function draw(){
+    var N=Math.round(Math.pow(10,parseFloat(document.getElementById('np').value)));
+    document.getElementById('nv').textContent=N.toLocaleString('en-US');
+    drawGrid();
+    var K={
+      mf:  [0,0,0],
+      mine:[1,1,1],
+      full:[1,1,1]
+    }[mode];
+    var rows=['links between θ and θ (the top-left square)','links within each person (the squares along the diagonal)','links between each person and θ (the strips along the top and left edges): how one study informs another','direct links between two people (everything else)'];
+    var have=[mode==='mf'?0:1, mode==='mf'?0:1, mode==='mf'?0:1, mode==='full'?1:0];
+    document.getElementById('keeps').innerHTML=rows.map(function(t,i){ return '<div class="'+(have[i]?'yes':'no')+'">'+(have[i]?'✓ keeps ':'✗ drops ')+t+'</div>'; }).join('');
+    var mx=Math.log10(cost('full',100000));
+    document.getElementById('bars').innerHTML='<div style="color:var(--muted);font-size:.74rem">numbers to fit, for '+N.toLocaleString('en-US')+' people</div>'+
+      [['mf','mean-field'],['mine','shaped like the model'],['full','full covariance']].map(function(p){
+        var v=cost(p[0],N), w=Math.max(4,100*Math.log10(v)/mx);
+        return '<div><span class="n">'+p[1]+'</span><i class="'+(p[0]===mode?'on':'')+'" style="width:'+w.toFixed(0)+'px"></i><b>'+fmt(v)+'</b></div>';
+      }).join('')+'<div style="color:var(--muted);font-size:.7rem">bar length on a log scale</div>';
+    var msgEl=document.getElementById('msg'); msgEl.style.color = mode==='mine' ? 'var(--pink)' : ''; msgEl.style.fontWeight = mode==='mine' ? '600' : '';
+    msgEl.textContent={
+      mf:'Only the diagonal survives. Every correlation is set to zero, so the studies look unrelated and the answer tilts toward several separate conditions.',
+      mine:'People are linked to each other only through θ, so the person-to-person blocks are not needed. Keeping θ, each person, and each person’s link to θ costs a fixed amount per person: linear in the number of people.',
+      full:'Everything is kept, but the number of entries grows with the square of the number of people. At cohort scale this is out of reach.'
+    }[mode];
+  }
+  document.getElementById('modes').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    b.setAttribute('aria-pressed','true'); mode=b.dataset.m; draw();
+  });
+  document.getElementById('np').addEventListener('input',draw);
+  draw();
+})();
+</script>
+<script>
+(function(){
+  if(window.parent===window) return;
+  document.documentElement.style.overflow='hidden';
+  var name=location.pathname.split('/').pop().replace('.html','');
+  function tell(){ window.parent.postMessage({embed:name,height:Math.ceil(document.body.getBoundingClientRect().bottom+4)},'*'); }
+  tell(); window.addEventListener('load',tell); window.addEventListener('resize',tell);
+  if('ResizeObserver' in window) new ResizeObserver(tell).observe(document.body);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(tell);
+})();
+</script>
+</body>
+</html>

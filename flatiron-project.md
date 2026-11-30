@@ -103,48 +103,64 @@ comments: false
 <h3>Why I think it is one thing</h3>
 <p><b>The evidence so far is pairwise.</b> Each known link connects two conditions at a time, and each pair was found in a different population: autoimmune disease before mood disorders in 3.56 million Danes; stress-related disorders before autoimmune disease in 106,464 Swedes; sensory over-responsivity and anxiety before gut problems in autistic children. Putting the pairs together cannot distinguish one shared cause from several overlapping ones. That needs every condition measured in the same people, which is what this project builds toward.</p>
 <iframe id="pairs-figure" class="biome-embed" src="/embeds/one-fault.html?act=0" title="Six conditions, with each known link coloured by the group of people it was found in" loading="lazy" allowtransparency="true" style="scroll-margin-top:80px;display:block;background:transparent;width:100%;height:580px;border:0;margin:1rem 0 1.2rem;"></iframe>
-<p><b>The strongest mechanistic clue.</b> In mice, keeping gut enterochromaffin cells active made the gut hypersensitive to stretch, and the hypersensitivity <i>outlasted the stimulus</i>; the same cells drove anxiety-like behaviour, which went away when serotonin signalling was blocked (Bayrer et al., 2023). A sensitivity that persists after the stimulus is gone is exactly what this project proposes to measure, and it is measurable over time rather than asked about once in a questionnaire.</p>
+<p><b>The strongest mechanistic clue.</b> In mice, keeping gut enterochromaffin cells active made the gut hypersensitive to stretch, and the hypersensitivity <i>outlasted the stimulus</i>; the same cells drove anxiety-like behavior, which went away when serotonin signalling was blocked (Bayrer et al., 2023). A sensitivity that persists after the stimulus is gone is exactly what this project proposes to measure, and it is measurable over time rather than asked about once in a questionnaire.</p>
 </div>
 
-<p class="fm-hint">How the four parts connect:</p>
-<svg class="fm-flow" viewBox="0 0 760 330" role="img" aria-label="Measure feeds each person's profile into Model; Combine joins studies through their overlapping tests; Explain gives the mechanism behind Model; Model's output is trials by mechanism">
+<p class="fm-hint">How the parts connect:</p>
+<svg class="fm-flow" viewBox="0 0 760 380" role="img" aria-label="Fit computes Model while keeping the correlations; Measure feeds each person's profile into Model; Combine joins studies through their overlapping tests; Explain gives the mechanism behind Model; Model's output is trials by mechanism">
   <defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b1b1b"/></marker></defs>
   <g font-family="Space Mono, monospace" fill="#1b1b1b">
     <!-- Explain (top) -->
+    <a href="#explain" style="cursor:pointer">
     <rect x="283" y="8" width="194" height="58" rx="12" fill="#1b1b1b"/><rect x="279" y="4" width="194" height="58" rx="12" fill="#ffa86b" stroke="#1b1b1b" stroke-width="3"/>
     <text x="376" y="28" text-anchor="middle" font-weight="700" font-size="15">EXPLAIN</text>
     <text x="376" y="48" text-anchor="middle" font-size="12.5">the mechanism behind it</text>
+    </a>
     <!-- Measure (left) -->
+    <a href="#measure" style="cursor:pointer">
     <rect x="13" y="136" width="170" height="70" rx="12" fill="#1b1b1b"/><rect x="9" y="132" width="170" height="70" rx="12" fill="#fbe919" stroke="#1b1b1b" stroke-width="3"/>
     <text x="94" y="156" text-anchor="middle" font-weight="700" font-size="15">MEASURE</text>
     <text x="94" y="176" text-anchor="middle" font-size="12.5">one slope per test,</text><text x="94" y="191" text-anchor="middle" font-size="12.5">per person</text>
+    </a>
     <!-- Model (center) -->
+    <a href="#model" style="cursor:pointer">
     <rect x="283" y="126" width="194" height="90" rx="14" fill="#1b1b1b"/><rect x="279" y="122" width="194" height="90" rx="14" fill="#ee5fd4" stroke="#1b1b1b" stroke-width="3"/>
     <text x="376" y="146" text-anchor="middle" font-weight="700" font-size="15">MODEL</text>
     <text x="376" y="167" text-anchor="middle" font-size="13.5">h = s × u, in groups</text>
     <text x="376" y="186" text-anchor="middle" font-size="12.5">answers both</text><text x="376" y="200" text-anchor="middle" font-size="12.5">questions</text>
-    <!-- Combine (bottom) -->
-    <rect x="283" y="268" width="194" height="58" rx="12" fill="#1b1b1b"/><rect x="279" y="264" width="194" height="58" rx="12" fill="#7fd8e8" stroke="#1b1b1b" stroke-width="3"/>
-    <text x="376" y="284" text-anchor="middle" font-weight="700" font-size="15">COMBINE</text>
-    <text x="376" y="304" text-anchor="middle" font-size="12.5">model how to</text><text x="376" y="317" text-anchor="middle" font-size="12.5">join the studies</text>
+    </a>
+    <!-- Combine (bottom left) -->
+    <a href="#combine" style="cursor:pointer">
+    <rect x="13" y="312" width="170" height="58" rx="12" fill="#1b1b1b"/><rect x="9" y="308" width="170" height="58" rx="12" fill="#c9a7ff" stroke="#1b1b1b" stroke-width="3"/>
+    <text x="94" y="328" text-anchor="middle" font-weight="700" font-size="15">COMBINE</text>
+    <text x="94" y="348" text-anchor="middle" font-size="12.5">model how to</text><text x="94" y="361" text-anchor="middle" font-size="12.5">join the studies</text>
+    </a>
     <!-- Trials (right) -->
     <rect x="585" y="136" width="166" height="70" rx="12" fill="#1b1b1b"/><rect x="581" y="132" width="166" height="70" rx="12" fill="#fff" stroke="#1b1b1b" stroke-width="3"/>
     <text x="664" y="156" text-anchor="middle" font-weight="700" font-size="15">TRIALS</text>
     <text x="664" y="176" text-anchor="middle" font-size="12.5">enroll by</text><text x="664" y="191" text-anchor="middle" font-size="12.5">mechanism</text>
+    <!-- Fit (bottom center, under Model) -->
+    <a href="#fit" style="cursor:pointer">
+    <rect x="265" y="300" width="230" height="76" rx="14" fill="#1b1b1b"/><rect x="259" y="294" width="230" height="76" rx="14" fill="#7fd8e8" stroke="#1b1b1b" stroke-width="3.5"/>
+    <text x="374" y="318" text-anchor="middle" font-weight="700" font-size="17">FIT</text>
+    <text x="374" y="339" text-anchor="middle" font-size="12.5">the computation behind Model,</text><text x="374" y="355" text-anchor="middle" font-size="12.5">the core methods</text>
+    </a>
     <!-- arrows -->
     <line x1="180" y1="167" x2="274" y2="167" stroke="#1b1b1b" stroke-width="2.5" marker-end="url(#fa)"/>
     <text x="227" y="158" text-anchor="middle" font-size="12">profile h</text>
     <line x1="474" y1="167" x2="576" y2="167" stroke="#1b1b1b" stroke-width="2.5" marker-end="url(#fa)"/>
     <text x="525" y="150" text-anchor="middle" font-size="12">severity,</text><text x="525" y="161" text-anchor="middle" font-size="12">phenotype</text>
-    <line x1="376" y1="262" x2="376" y2="218" stroke="#1b1b1b" stroke-width="2.5" marker-end="url(#fa)"/>
-    <text x="384" y="244" font-size="12">more people, more tests</text>
-    <line x1="376" y1="64" x2="376" y2="116" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#fa)"/>
-    <text x="384" y="94" font-size="12">why the groups exist, why flares persist</text>
+    <line x1="376" y1="290" x2="376" y2="218" stroke="#1b1b1b" stroke-width="3" marker-end="url(#fa)"/>
+    <text x="388" y="260" font-size="12">fits Model, keeps the correlations</text>
+    <line x1="186" y1="312" x2="272" y2="218" stroke="#1b1b1b" stroke-width="2.5" marker-end="url(#fa)"/>
+    <g transform="rotate(-47.5 229 265)"><text x="229" y="259" text-anchor="middle" font-size="11">more people,</text><text x="229" y="278" text-anchor="middle" font-size="11">more tests</text></g>
+    <line x1="376" y1="67" x2="376" y2="115" stroke="#1b1b1b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#fa)"/>
+    <text x="388" y="94" font-size="12">why the groups exist, why flares persist</text>
   </g>
 </svg>
 <div class="fm-plain">
-<p>The proposed project has four main parts. Each one opens: press <b>▸ Open</b> on a part to see its details, figures and the math behind it.</p>
-<details class="fm-part" style="--neon:#fbe919;--pastel:#fff6b0">
+<p>The proposed project has five main parts. Each one opens: press <b>▸ Open</b> on a part to see its details, figures and the math behind it.</p>
+<details class="fm-part" id="measure" style="scroll-margin-top:80px;--neon:#fbe919;--pastel:#fff6b0">
 <summary><span class="pill">Measure</span> <b>Re-analyze data that already exists.</b> Studies have already given people the same stimulus many times in a row and recorded every response. From those recordings I estimate, for each person and each test, how much their response <i>fails to fade</i>, with an error bar. The current score (the change between two blocks of trials) is too crude to settle the question; a slope fitted to every trial is not. <span class="more"></span></summary>
 <div class="fm-part-body">
 <p class="fm-mathline"><b>The math here:</b> Bayesian measurement models fitted to every trial: an ordinal model for pain ratings, a single-trial amplitude model for evoked potentials, and an event-rate model for skin responses.</p>
@@ -159,11 +175,11 @@ comments: false
 <p>Each channel then reports the same quantity with a known distortion, and the agreement between channels becomes a parameter with a posterior instead of a correlation coefficient. For person <i>i</i> the output is a profile <i>h<sub>i</sub></i>, one slope per channel (skin, gut, evoked response, questionnaire …), each with an error bar. Run on the existing recordings, this decides early, and cheaply, whether the rest of the project is worth doing.</p>
 </div>
 </details>
-<details class="fm-part" style="--neon:#ee5fd4;--pastel:#fbd3f2">
+<details class="fm-part" id="model" style="scroll-margin-top:80px;--neon:#ee5fd4;--pastel:#fbd3f2">
 <summary><span class="pill">Model</span> <b>Turn those numbers into a severity and a pattern.</b> Severity is how much of the deficit a person has; pattern is which systems it hits (gut, skin, mood). The model groups people by pattern and answers both questions: is it one shared state, and what decides the phenotype? <span class="more"></span></summary>
 <div class="fm-part-body">
-<p class="fm-mathline"><b>The math here:</b> a mixture of von Mises–Fisher distributions on the sphere, Bayesian model comparison (one shared severity against one unrelated deficit per test), and the shrinkage-delinkage analysis of mean-field variational inference from <b>Lawrence Saul’s group</b>.</p>
-<p><b>What we measure.</b> For each person, Measure gives one number per test: how much that person’s response <i>fails</i> to fade. The tests: a skin heat test, pain build-up with repetition, pain inhibition, a gut balloon test, brain responses, and a sensory questionnaire. Together these numbers form the person’s <b>profile</b>, <i>h</i>.</p>
+<p class="fm-mathline"><b>The math here:</b> a mixture of von Mises–Fisher distributions on the sphere, and Bayesian model comparison (one shared severity against one unrelated deficit per test).</p>
+<p><b>What we measure.</b> For each person, <a href="#measure">Measure</a> gives one number per test: how much that person’s response <i>fails</i> to fade. The tests: a skin heat test, pain build-up with repetition, pain inhibition, a gut balloon test, brain responses, and a sensory questionnaire. Together these numbers form the person’s <b>profile</b>, <i>h</i>.</p>
 <p><b>How the model reads a profile.</b> It splits it into two parts:</p>
 <p class="eq"><i>h</i> = <i>s</i> × <i>u</i></p>
 <ul>
@@ -174,7 +190,7 @@ comments: false
 <p>Drag the point to move one person around: the corners are skin, gut and brain, and where the point sits is that person’s pattern.</p>
 <iframe class="biome-embed" src="/embeds/one-fault.html?act=2" title="Direction simplex with draggable patient point" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:520px;border:0;margin:1rem 0 1.2rem;"></iframe>
 <p><b>How people are grouped.</b> The model assumes people fall into a few groups. Each group has a typical pattern (a phenotype, like “mostly gut”), and its members cluster tightly around it. Written out, with vMF a bell curve on a sphere:</p>
-<p class="eq"><i>s<sub>i</sub></i> ∼ <i>p<sub>s</sub></i>, &nbsp; group <i>z<sub>i</sub></i> ∼ Cat(π), &nbsp; <i>u<sub>i</sub></i> | <i>z<sub>i</sub></i> = <i>j</i> ∼ vMF(μ<sub><i>j</i></sub>, κ<sub><i>j</i></sub>)</p>
+<p class="eq"><i>s<sub>i</sub></i> ∼ <i>p<sub>s</sub></i>, &nbsp; group <i>c<sub>i</sub></i> ∼ Cat(π), &nbsp; <i>u<sub>i</sub></i> | <i>c<sub>i</sub></i> = <i>j</i> ∼ vMF(μ<sub><i>j</i></sub>, κ<sub><i>j</i></sub>)</p>
 <p>Here μ<sub><i>j</i></sub> is group <i>j</i>’s typical pattern, κ<sub><i>j</i></sub> how tightly its members stick to it, and π<sub><i>j</i></sub> how common it is.</p>
 <p><b>How this answers the two questions.</b></p>
 <ul>
@@ -186,24 +202,48 @@ comments: false
 <iframe class="biome-embed" src="/embeds/one-fault.html?act=3" title="Population of direction points on the simplex under three hypotheses" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:520px;border:0;margin:1rem 0 1.2rem;"></iframe>
 <iframe class="biome-embed" src="/embeds/one-fault.html?act=5" title="One person over twelve months: severity rises and falls while direction stays put, or drifts" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:420px;border:0;margin:1rem 0 1.2rem;"></iframe>
 <p>There is precedent. In neuropathic pain from different causes (diabetes, shingles, nerve injury), quantitative sensory testing (QST) profiles of around a thousand patients fall into three clusters (sensory loss, thermal hyperalgesia, mechanical hyperalgesia), and <b>every cluster occurs across every cause of pain</b>: the clusters follow mechanism, not diagnosis (Baron et al., 2017). The authors propose using these clusters to select patients for drug trials, which is the use I have in mind for <i>u</i>. In autism, sensory profiles of over a thousand children fall into four subtypes, which differ both in how strong the sensory responses are overall and in which kinds of response dominate, and about nine in ten children are in the same subtype a year later (Ausderau et al., 2014). Neither study measured habituation itself.</p>
-<p><b>The hard part: inference.</b> Both answers depend on whether the tests move <i>together</i> across people, which in a statistical model is the correlation between them in the posterior. With thousands of people, the usual fast method (mean-field variational inference) assumes every hidden quantity is independent, so it reports those correlations as zero. Lawrence Saul’s group has worked out exactly what this loses:</p>
+<p>Both answers depend on whether the tests move <i>together</i> across people, which in a statistical model is the correlation between them in the posterior. Fitting the model at cohort scale without losing those correlations is the inference problem in <a href="#fit">Fit</a>.</p>
+</div>
+</details>
+<details class="fm-part" id="fit" style="scroll-margin-top:80px;--neon:#7fd8e8;--pastel:#d2f2f8">
+<summary><span class="pill">Fit</span> <b>Fit the model without losing the correlations.</b> Telling one shared state from several depends on correlations between parameters in the posterior, and the fast approximations needed at this scale tend to shrink exactly those correlations. Building approximations that keep them is the work I would do at CCM. <span class="more"></span></summary>
+<div class="fm-part-body">
+<p class="fm-mathline"><b>The math here:</b> mean-field variational inference and the shrinkage-delinkage analysis from <b>Lawrence Saul’s group</b>; batch-and-match variational inference from the same group, extended to a hierarchical form and to the sphere (projected normal, von Mises–Fisher); checks against long MCMC runs.</p>
+<p><a href="#measure">Measure</a>, <a href="#model">Model</a> and <a href="#combine">Combine</a> all come down to the same computation: a posterior over population parameters θ (channel loadings, cluster parameters, measurement-model parameters) and, for each of <i>N</i> people, latent variables <i>z<sub>i</sub></i> = (<i>s<sub>i</sub></i>, <i>u<sub>i</sub></i>) together with their per-channel habituation rates. Both questions are answered by correlations in that posterior: between channels, between <i>s</i> and <i>u</i>, and between each <i>z<sub>i</sub></i> and θ. The last kind is what links the studies: a person in SPARK (a large autism study) and a person in a national health registry share no measurements, so what one study says about another passes only through θ.</p>
+<p>At cohort scale the default is mean-field variational inference, which treats θ and every <i>z<sub>i</sub></i> as independent in the posterior. It still estimates θ, but it loses the links between each person and the population. Lawrence Saul’s group has worked out exactly what this loses:</p>
 <div class="fm-card" style="background:#fff">
   <h3>What fast approximations lose</h3>
   <p class="fm-papers">Margossian &amp; Saul 2023 <a href="#m1">[1]</a> · Margossian, Pillaud-Vivien &amp; Saul 2024 <a href="#m2">[2]</a></p>
   <p>A mean-field fit of a correlated posterior sets the correlations to zero and shrinks the variances, and however it is fitted it gets at most one of three measures of spread right: variances, precisions, or overall spread (the table next to the slider). In my project the one-state model has the most strongly coupled posterior, so the approximation fits it worst, and the answer tilts toward “several independent conditions” even when one state is true. It would also report the link between cohorts as absent.</p>
-  <p class="fm-label">What I would prove</p>
-  <p>Extending the shrinkage-delinkage analysis from variances to the comparison itself: how far a factorized or low-rank approximation biases one shared state against several, depending on the true correlation and the rank kept. <b>This would tell us, before any fitting, how much structure an approximation needs to keep to get the comparison right.</b></p>
 </div>
 <p>The figure shows the problem on two tests, skin and gut:</p>
 <p class="fm-legend"><span style="color:#d12d88">● pink ellipse and dots</span>: the true posterior, no approximation; tilted because skin and gut share one severity. <span style="color:#2a7fb8">● blue circle</span>: the fast approximation (mean-field, fitted the standard way). <span style="color:#6a4cb0">◌ dashed circle</span>: mean-field fitted another way. Slide to change how strongly skin and gut truly move together: the ellipse stretches, the circles stay round.</p>
 <iframe class="biome-embed" src="/embeds/mean-field.html" title="Two channels sharing one severity, and their mean-field approximations" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:540px;border:0;margin:1rem 0 1.2rem;"></iframe>
+<div class="fm-card" style="background:#fff">
+  <h3>Methods that keep the correlations</h3>
+  <p class="fm-papers">Cai, Modi, Pillaud-Vivien, Margossian, Gower, Blei &amp; Saul 2024 <a href="#m3">[3]</a></p>
+  <p><b>The core of what I propose to do at CCM is an approximation that keeps these correlations, shaped like the model.</b> It has a full-covariance factor for θ, which is low-dimensional, and for each person a Gaussian over <i>s<sub>i</sub></i> and the per-channel habituation rates given θ, with low-rank-plus-diagonal covariance. <b>The approximation keeps the coupling between each person and the population, which is how one study informs another, at a cost linear in the number of people.</b></p>
+  <p>Lawrence Saul’s group developed batch-and-match, a score-based method for fitting full-covariance Gaussian approximations <a href="#m3">[3]</a>. I would extend batch-and-match to this hierarchical form. A Gaussian is the wrong shape for the pattern <i>u<sub>i</sub></i>: it is a unit vector, so it lives on the sphere <i>S</i><sup><i>k</i>−1</sup>, where <i>k</i> is the number of tests. The next step is to carry these methods over to distributions on the sphere, such as the projected normal and the von Mises–Fisher distribution.</p>
+  <p class="fm-label">What I would prove</p>
+  <p>Once these methods work, I want to know how much they actually need. This means extending the shrinkage-delinkage analysis from variances to the comparison itself: how far a factorized or low-rank approximation biases one shared state against several, depending on the true correlation and the rank kept. <b>This would tell us, before any fitting, how much structure an approximation needs to keep to get the comparison right.</b></p>
+</div>
+<p>An approximation is a choice of which cells of the posterior correlation matrix to keep. Mine keeps every correlation the two questions depend on, and its cost still grows only linearly with the number of people.</p>
+<iframe class="biome-embed" src="/embeds/covariance.html" title="Covariance grid: which correlations mean-field, the structured approximation and full covariance keep, and their cost" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:560px;border:0;margin:1rem 0 1.2rem;"></iframe>
+<p>I would test the methods on data simulated from the mechanism of <a href="#explain">Explain</a> and passed through the measurement models of <a href="#measure">Measure</a>, where the truth is known, and compare them with long MCMC runs on subsets of the data, checking for four things:</p>
+<ul>
+<li>that the correlations between channels are recovered;</li>
+<li>that each person’s uncertainty for <i>s</i> and <i>u</i> is calibrated;</li>
+<li>that the one-versus-several decision is right;</li>
+<li>and that the information-gain ranking (see <a href="#combine">Combine</a>) is stable.</li>
+</ul>
+<p>The code will be open source.</p>
 </div>
 </details>
-<details class="fm-part" style="--neon:#7fd8e8;--pastel:#d2f2f8">
+<details class="fm-part" id="combine" style="scroll-margin-top:80px;--neon:#c9a7ff;--pastel:#efe6ff">
 <summary><span class="pill">Combine</span> <b>Work out how to join studies that each measured different things.</b> No single study has every test: autism studies have sensory data, health registries have immune and psychiatric data. Joining them is not just pooling: it needs its own model of how each study’s partial view relates to the full picture. Combine builds that model, works out what the studies together can and cannot determine, and from that, which overlap would join them best: which test to add to which study, or a small group of people measured on everything. <span class="more"></span></summary>
 <div class="fm-part-body">
-<p class="fm-mathline"><b>The math here:</b> identifiability under the statistical matching problem, measurement models for data missing not at random, ranking by expected information gain, and batch-and-match variational inference from <b>Lawrence Saul’s group</b>, extended to a hierarchical form and to the sphere (projected normal, von Mises–Fisher).</p>
-<p><b>The problem.</b> No single study measures all the tests. SPARK, a large autism study, has sensory questionnaires and genomes but almost no immune data; national health registries have immune and psychiatric diagnoses but no sensory tests. A study that only saw skin tests cannot, on its own, say how skin relates to gut. When two variables are never measured in the same people, the data allow many possible relationships between them (the statistical matching problem), so fitting one larger model to the pairwise findings (<a href="#pairs-figure">the pairs figure above</a>) does not settle the question on its own.</p>
+<p class="fm-mathline"><b>The math here:</b> identifiability under the statistical matching problem, measurement models for data missing not at random, and ranking by expected information gain.</p>
+<p><a href="#model">Model</a> assumes each person’s whole profile <i>h</i> is measured, but no single study measures all the tests. SPARK has sensory questionnaires and genomes but almost no immune data; national health registries have immune and psychiatric diagnoses but no sensory tests. A study that only saw skin tests cannot, on its own, say how skin relates to gut. When two variables are never measured in the same people, the data allow many possible relationships between them (the statistical matching problem), so fitting one larger model to the pairwise findings (<a href="#pairs-figure">the pairs figure above</a>) does not settle the question on its own.</p>
 <p><b>Combining is itself a modeling problem.</b> Each study sees only part of each person’s profile, measured with its own instruments (a parent questionnaire here, a diagnosis code there). A diagnostic code is missing not at random, because it requires someone to have sought care. So before the studies can be joined, we need a model of how each partial view relates to the full profile, and a way to work out which parts of the full picture the studies, taken together, actually determine.</p>
 <p><b>What makes joining possible: overlap.</b> If some people are measured on tests from both sides, those shared tests anchor everything. For example, a few hundred SPARK participants could do the full set of tests: a <i>bridge</i>. The model then places everyone, from every study, on the same map of severity and pattern.</p>
 <p>Which study measures which test, and what a small bridge group adds:</p>
@@ -215,25 +255,9 @@ comments: false
 <li>and the studies overlap in a chain, sharing enough tests that the same group can be followed from one study to the next.</li>
 </ul>
 <p>I will work out which features of <i>s</i> and <i>u</i> can be recovered from studies that each measured only some systems, and how this improves as studies share measurements. <b>The output is a ranking of new measurements by expected information gain: which measurement, added to which study, would most sharpen the estimate of the pattern <i>u</i>.</b></p>
-<p>The hard part is inference. Measure, Model and Combine all come down to the same computation: a posterior over population parameters θ (channel loadings, cluster parameters, measurement-model parameters) and, for each of <i>N</i> people, latent variables <i>z<sub>i</sub></i> = (<i>s<sub>i</sub></i>, <i>u<sub>i</sub></i>) together with their per-channel habituation rates. Both questions are answered by correlations in that posterior: between channels, between <i>s</i> and <i>u</i>, and between each <i>z<sub>i</sub></i> and θ. The last kind is what links the studies: a person in SPARK and a person in a registry share no measurements, so what one study says about another passes only through θ.</p>
-<p>At cohort scale the default is mean-field variational inference, which treats θ and every <i>z<sub>i</sub></i> as independent in the posterior. It still estimates θ, but it loses the links between each person and the population (see Model for what that costs).</p>
-<div class="fm-card" style="background:#fff">
-  <h3>Methods that keep the correlations</h3>
-  <p class="fm-papers">Cai, Modi, Pillaud-Vivien, Margossian, Gower, Blei &amp; Saul 2024 <a href="#m3">[3]</a></p>
-  <p><b>The core of what I propose to do at CCM is an approximation that keeps these correlations, shaped like the model.</b> It has a full-covariance factor for θ, which is low-dimensional, and for each person a Gaussian over <i>s<sub>i</sub></i> and the per-channel habituation rates given θ, with low-rank-plus-diagonal covariance. <b>The approximation keeps the coupling between each person and the population, which is how one study informs another, at a cost linear in the number of people.</b></p>
-  <p>Lawrence Saul’s group developed batch-and-match, a score-based method for fitting full-covariance Gaussian approximations <a href="#m3">[3]</a>. I would extend batch-and-match to this hierarchical form. A Gaussian is the wrong shape for the pattern <i>u<sub>i</sub></i>: it is a unit vector, so it lives on the sphere <i>S</i><sup><i>k</i>−1</sup>, where <i>k</i> is the number of tests. The next step is to carry these methods over to distributions on the sphere, such as the projected normal and the von Mises–Fisher distribution.</p>
-</div>
-<p><b>How I would test it.</b> I would test the methods on data simulated from the mechanism of Explain and passed through the measurement models of Measure, where the truth is known, and compare them with long MCMC runs on subsets of the data, checking for four things:</p>
-<ul>
-<li>that the correlations between channels are recovered;</li>
-<li>that each person’s uncertainty for <i>s</i> and <i>u</i> is calibrated;</li>
-<li>that the one-versus-several decision is right;</li>
-<li>and that the information-gain ranking is stable.</li>
-</ul>
-<p>The code will be open source.</p>
 </div>
 </details>
-<details class="fm-part" style="--neon:#ffa86b;--pastel:#ffe0c8">
+<details class="fm-part" id="explain" style="scroll-margin-top:80px;--neon:#ffa86b;--pastel:#ffe0c8">
 <summary><span class="pill">Explain</span> <b>Model the mechanism.</b> A dynamical model of how the nervous system turns its own gain up and down: why the deficit persists once triggered, why flares come, and which system tips first, which is what sets a person’s pattern. <span class="more"></span></summary>
 <div class="fm-part-body">
 <p class="fm-mathline"><b>The math here:</b> geometric singular perturbation theory (Fenichel) with blow-up at the folds (Krupa and Szmolyan), cylindrical algebraic decomposition, and early-warning signals near tipping points.</p>
@@ -256,7 +280,7 @@ comments: false
 <h4 class="fm-qh">Can a flare be seen coming?</h4>
 <p>As a parameter drifts toward a fold, the system recovers more slowly from small disturbances, so repeated measurements become noisier and more correlated before the jump (Scheffer et al., 2009). The warning works only for a slow drift. A single large shock, such as an infection or an injury, can push a person over with no warning (Ditlevsen and Johnsen, 2010).</p>
 <h4 class="fm-qh">What supports it?</h4>
-<p>In mice, prolonged activation of gut enterochromaffin cells left the gut hypersensitive with no inflammatory trigger, and the anxiety-like behaviour that came with it was reversed by blocking serotonin (Bayrer et al., 2023). In the model, this is the gain stuck high after its trigger is gone. In a Swedish national cohort, stress-related disorders raised the later risk of autoimmune disease (Song et al., 2018), which supports the immune side of the vicious circle.</p>
+<p>In mice, prolonged activation of gut enterochromaffin cells left the gut hypersensitive with no inflammatory trigger, and the anxiety-like behavior that came with it was reversed by blocking serotonin (Bayrer et al., 2023). In the model, this is the gain stuck high after its trigger is gone. In a Swedish national cohort, stress-related disorders raised the later risk of autoimmune disease (Song et al., 2018), which supports the immune side of the vicious circle.</p>
 </div>
 </details>
 <p>Together they give what a trial needs: who has the state, how much, and in which form.</p>
@@ -278,13 +302,17 @@ comments: false
   <h3>Potential broader impact</h3>
   <p class="fm-label">Mechanism-based trial stratification</p>
   <p>A new measure changes care when it changes how treatments are developed and tested. Trials of drugs that target central sensitization now enroll by diagnosis, so a true effect in the mechanistically defined subgroup is diluted by everyone else. For example, if half of the people enrolled cannot respond, the average effect is cut in half and a trial needs about four times as many patients. With <i>s</i> and <i>u</i> estimated, a trial can enrich for the mechanism and use the habituation slope as an early pharmacodynamic endpoint. <b>The same drug can then be tested once against the shared mechanism, rather than five times against five diagnoses.</b></p>
-  <p>What measuring a person would look like, if it all works. A short, non-invasive session: a few series of identical, repeated stimuli (heat or pressure on the skin, for example), each rated as it comes, plus a questionnaire, in a clinic or with a home kit. The model turns that into a severity and a pattern, each with its uncertainty. Which few tests are enough is exactly what the information-gain ranking in Combine decides, so the session can be as short as the data allow.</p>
+  <p>What measuring a person would look like, if it all works. A short, non-invasive session: a few series of identical, repeated stimuli (heat or pressure on the skin, for example), each rated as it comes, plus a questionnaire, in a clinic or with a home kit. The model turns that into a severity and a pattern, each with its uncertainty. Which few tests are enough is exactly what the information-gain ranking in <a href="#combine">Combine</a> decides, so the session can be as short as the data allow.</p>
 <p>That is also the most realistic route to actually improving the daily lives of patients. <b>Smaller, better-powered trials with a clear biological rationale are what make industry partners willing to invest</b>, and regulatory and clinical uptake follows a successful trial. And where no company has an incentive, as with cheap off-patent drugs like <a href="/memantine/">memantine</a>, <b>the same smaller trials become affordable</b> for public funders.</p>
 </div>
 
 The full plan is in my research statement.
 
 <script>
+// Links to a part (or into one) open it first.
+function openTarget(){ var t=location.hash&&document.getElementById(location.hash.slice(1)); if(!t) return; var d=t.closest('details'); if(d) d.open=true; if(t.tagName==='DETAILS') t.open=true; t.scrollIntoView(); }
+window.addEventListener('hashchange',openTarget); openTarget();
+document.addEventListener('click',function(e){ var a=e.target.closest('a[href^="#"]'); if(!a) return; var t=document.getElementById(a.getAttribute('href').slice(1)); if(!t) return; if(t.tagName==='DETAILS') t.open=true; var d=t.closest('details'); if(d) d.open=true; });
 // Each embed reports its own height; size its iframe to fit so nothing is cut off.
 window.addEventListener('message', function (e) {
   if (!e.data || !e.data.embed || !e.data.height) return;
