@@ -6,11 +6,12 @@ noindex: true
 ---
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="robots" content="noindex, nofollow"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Rin's Sticker Board</title>
+<title>Rin's Sticker Page</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap">
 <style>
-/* layout: one sheet of sticker cards, one card per application; tap a slot to slap a sticker on it */
+/* layout: Rin's sticker board look; track buttons on top, cards grouped by due date, tap a slot to slap a sticker on it */
 :root {
   --paper: #fff8ec;
   --ink: #1b1b1b;
@@ -20,6 +21,7 @@ noindex: true
   --orange: #ffa86b;
   --cyan: #7fd8e8;
   --green: #9be38a;
+  --white: #ffffff;
   --muted: #6b6258;
   --display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
   --mono: 'Space Mono', ui-monospace, Menlo, Consolas, monospace;
@@ -30,25 +32,35 @@ body { background: var(--paper); color: var(--ink); font: 15px/1.5 var(--mono); 
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 h1 { font: 400 clamp(30px, 6vw, 56px)/1 var(--display); letter-spacing: .01em; text-transform: uppercase; margin: 0 0 10px; text-wrap: balance; }
 h1 .hl { background: var(--pink); padding: 0 .15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.sub { margin: 0 0 22px; max-width: 62ch; }
-.meter { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); background: #fff; padding: 12px 16px; margin-bottom: 30px; }
+.sub { margin: 0 0 18px; max-width: 62ch; }
+.tracks { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; }
+.tbtn { font: 400 15px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--ink); background: var(--white);
+  border: 3px solid var(--ink); border-radius: 99px; box-shadow: 4px 4px 0 var(--ink); padding: 8px 16px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; transition: transform .12s, box-shadow .12s; }
+.tbtn .n { font: 700 13px var(--mono); background: var(--ink); color: var(--white); border-radius: 99px; padding: 0 8px; font-variant-numeric: tabular-nums; }
+.tbtn[aria-pressed="true"] { background: var(--tc, var(--yellow)); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.tbtn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.meter { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); background: var(--white); padding: 12px 16px; margin-bottom: 30px; }
 .meter b { font: 400 22px var(--display); font-variant-numeric: tabular-nums; }
 .bar { flex: 1 1 200px; height: 18px; border: 3px solid var(--ink); border-radius: 99px; overflow: hidden; background: var(--paper); min-width: 0; }
 .bar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(45deg, var(--pink) 0 10px, var(--yellow) 10px 20px); transition: width .4s; }
-h2 { font: 400 20px var(--display); text-transform: uppercase; letter-spacing: .04em; margin: 34px 0 14px; }
+h2 { font: 400 20px var(--display); text-transform: uppercase; letter-spacing: .04em; margin: 34px 0 14px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+h2 .left { font: 700 13px var(--mono); text-transform: none; letter-spacing: 0; background: var(--ink); color: var(--yellow); border-radius: 99px; padding: 2px 10px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
 .card { position: relative; border: 3px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); padding: 16px 18px 18px; background: var(--c); min-width: 0; }
 .card h3 a { color: inherit; text-decoration: underline 2px; text-underline-offset: 3px; }
-.card h3 { font: 400 19px/1.15 var(--display); text-transform: uppercase; margin: 0 0 2px; padding-right: 70px; }
-.card .city { display: inline-block; font: 700 12.5px var(--mono); background: var(--ink); color: #fff; border-radius: 99px; padding: 2px 10px; margin: 2px 0 6px; }
+.card h3 { font: 400 19px/1.15 var(--display); text-transform: uppercase; margin: 0 0 4px; padding-right: 70px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
+.pill { display: inline-block; font: 700 12.5px var(--mono); background: var(--ink); color: var(--white); border-radius: 99px; padding: 2px 10px; }
+.pill.track { background: var(--white); color: var(--ink); border: 2px solid var(--ink); padding: 0 8px; }
 .card .meta { font-size: 12.5px; margin: 0 0 12px; color: var(--ink); opacity: .8; }
 .slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .slot { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: 14px/1.3 var(--mono); color: var(--ink);
   background: rgba(255,255,255,.72); border: 2px dashed var(--ink); border-radius: 12px; padding: 7px 10px; cursor: pointer; }
-.slot:hover { background: #fff; }
+.slot:hover { background: var(--white); }
 .slot:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .dot { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px dashed var(--ink); display: grid; place-items: center; font: 700 13px var(--mono); }
-.slot.done { border-style: solid; background: #fff; }
+.slot.done { border-style: solid; background: var(--white); }
 .slot.done .dot { border: none; background: var(--ink); color: var(--yellow); transform: rotate(-12deg); }
 .slot.done .lbl { text-decoration: line-through 2px; text-decoration-color: var(--pink); }
 .slot .note { display: block; font-size: 11.5px; opacity: .75; text-decoration: none; }
@@ -62,14 +74,29 @@ h2 { font: 400 20px var(--display); text-transform: uppercase; letter-spacing: .
 .drawer summary { font: 400 18px var(--display); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; padding: 12px 0; }
 .drawer summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
 .drawer-note { margin: 0; font-size: 12.5px; color: var(--muted); }
-.foot { margin-top: 40px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
-@media (prefers-reduced-motion: reduce) { .burst, .bar i { transition: none; } }
+.sentline { margin-top: 40px; border: 3px solid var(--ink); border-radius: 18px; background: var(--green); box-shadow: 5px 5px 0 var(--ink); padding: 12px 16px; font-size: 13.5px; }
+.sentline b { font: 400 15px var(--display); text-transform: uppercase; }
+.sentdrawer { margin: 0 0 10px; }
+.card.sent { opacity: .5; transition: opacity .2s; }
+.card.sent:hover, .card.sent:focus-within { opacity: 1; }
+.hidesent { font: 700 13px var(--mono); background: none; border: 0; text-decoration: underline 2px; text-underline-offset: 3px; cursor: pointer; color: var(--ink); padding: 8px 4px; margin-left: auto; }
+.hidesent:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.empty { font-size: 13px; color: var(--muted); margin: 0; }
+.foot { margin-top: 30px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+@media (prefers-reduced-motion: reduce) { .burst, .bar i, .tbtn { transition: none; } }
 </style>
 <style>:root{padding:0}*,*::before,*::after{box-sizing:border-box}body{margin:0}</style></head><body>
 
 <div class="wrap">
-  <h1>Rin's <span class="hl">sticker</span> board</h1>
-  <p class="sub">One card per application. Tap a slot when it's done and it gets a sticker. Finish every slot on a card and the whole card gets a gold star.</p>
+  <h1>Rin's <span class="hl">sticker</span> page</h1>
+  <p class="sub">Everything due from Monday 30 November on. Pick a track, tap a slot when it's done and it gets a sticker. Finish every slot on a card and the whole card gets a gold star.</p>
+
+  <div class="tracks" role="toolbar" aria-label="Show one track">
+    <button class="tbtn" id="t-all" data-t="all" type="button" style="--tc:var(--yellow)">Everything <span class="n"></span></button>
+    <button class="tbtn" id="t-bio" data-t="bio" type="button" style="--tc:var(--green)">Bio <span class="n"></span></button>
+    <button class="tbtn" id="t-math" data-t="math" type="button" style="--tc:var(--lilac)">Pure math <span class="n"></span></button>
+    <button class="tbtn" id="t-art" data-t="art" type="button" style="--tc:var(--orange)">Art <span class="n"></span></button>
+  </div>
 
   <div class="meter" aria-live="polite">
     <b id="count">0 / 0</b>
@@ -77,141 +104,239 @@ h2 { font: 400 20px var(--display); text-transform: uppercase; letter-spacing: .
     <span id="cheer">let's go</span>
   </div>
 
-  <h2>Already sent</h2>
-  <div class="grid" id="sent"></div>
-
-  <h2>Due 1 December</h2>
-  <div class="grid" id="dec"></div>
-
-  <h2>Due 10 December</h2>
-  <div class="grid" id="dec10"></div>
-
-  <h2>Due 16 December</h2>
-  <div class="grid" id="dec16"></div>
-
-  <h2>January and February 2027</h2>
-  <div class="grid" id="janfeb"></div>
-
-  <details class="drawer">
-    <summary>Later, not now</summary>
-    <p class="drawer-note">These wait their turn. They are not counted in the bar above.</p>
-
-    <h2>Late but not dead</h2>
-    <div class="grid" id="late"></div>
-
-    <h2>Spring 2027</h2>
-    <div class="grid" id="spring"></div>
-
-    <h2>Summer 2027</h2>
-    <div class="grid" id="summer"></div>
-
-    <h2>Next round</h2>
-    <div class="grid" id="next"></div>
+  <details class="drawer sentdrawer" id="sentdrawer">
+    <summary id="sentsum">Already sent</summary>
+    <div id="sentbox"></div>
   </details>
+
+  <div id="soon"></div>
+
+  <details class="drawer" id="drawer">
+    <summary>Later, not now</summary>
+    <p class="drawer-note">Spring, summer and the ones with no date yet. They wait their turn and are not counted in the bar above.</p>
+    <div id="later"></div>
+  </details>
+
 
   <p class="foot">Stickers you tap are saved in this browser only. Tell Claude when something is done and the page gets updated for good.</p>
 </div>
 
 <script>
+// t: bio | math | art.  due: 'YYYY-MM-DD', 'monthly' (end of each month until 30 Apr 2027), or null.
+// approx: the date is a rough guess. later: goes in the drawer.
 const APPS = [
-  { id: 'hopkins', group: 'sent', c: 'var(--yellow)', name: 'Johns Hopkins', city: 'Baltimore', meta: 'Sylvester Assistant Professor · MathJobs #28749', slots: [
-    ['Cover letter', '', 1], ['CV', '', 1], ['Research statement', '', 1], ['Teaching statement', '', 1],
-    ['Letters (Paul, Mark, Thomas, Aaron)', '', 1], ['Submitted', '', 1] ] },
-  { id: 'usc', group: 'sent', c: 'var(--green)', name: 'USC', city: 'Los Angeles', meta: 'Assistant Professor (RTPC) · MathJobs + USC site', slots: [
+  // ---------- Already sent (faded) ----------
+  { id:'ccm', t:'bio', sent:'15 November', c:'var(--green)', name:'Flatiron CCM', city:'New York', href:'https://rin.io/flatiron/', meta:'Flatiron Research Fellowship, Center for Computational Mathematics · mentor Lawrence Saul', slots:[
+    ['Research statement', '', 1], ['CV', '', 1], ['Letters', '', 1], ['Submitted', '15 November', 1] ] },
+  { id:'hopkins', t:'math', sent:'15 November', c:'var(--yellow)', name:'Johns Hopkins', city:'Baltimore', meta:'Sylvester Assistant Professor · MathJobs #28749', slots:[
+    ['Cover letter', '', 1], ['CV', '', 1], ['Research statement', '', 1], ['Teaching statement', '', 1], ['Letters (Paul, Mark, Thomas, Aaron)', '', 1], ['Submitted', '', 1] ] },
+  { id:'usc', t:'math', sent:'27 November', c:'var(--green)', name:'USC', city:'Los Angeles', meta:'Assistant Professor (RTPC) · MathJobs + USC site', slots:[
     ['Cover letter', '', 1], ['CV', '', 1], ['Publication list', '', 1], ['Research statement', '', 1], ['Teaching statement', '', 1],
     ['Letter + CV combined for the USC site', '', 1], ['Letters linked (Paul, Mark, Thomas, Aaron)', '', 1], ['Submitted', '27 November', 1] ] },
-  { id: 'davis', group: 'sent', c: 'var(--cyan)', name: 'UC Davis', city: 'Davis, California', meta: 'Krener Mathematics Fellow · UC Recruit JPF07771', slots: [
+  { id:'davis', t:'math', sent:'27 November', c:'var(--cyan)', name:'UC Davis', city:'Davis, California', meta:'Krener Mathematics Fellow · UC Recruit JPF07771', slots:[
     ['Cover letter', '', 1], ['CV', '', 1], ['Research statement', '', 1], ['Teaching statement', '', 1],
     ['Authorization to Release Information form', '', 1], ['Letters (one on teaching: Aaron)', '', 1], ['Submitted', '27 November', 1] ] },
-  { id: 'ucla', group: 'sent', c: 'var(--pink)', name: 'UCLA', city: 'Los Angeles', meta: 'Hedrick Math Fellow · UC Recruit JPF11412', slots: [
+  { id:'ucla', t:'math', sent:'29 November', c:'var(--pink)', name:'UCLA', city:'Los Angeles', meta:'Hedrick Math Fellow · UC Recruit JPF11412', slots:[
     ['Mission statement', '', 1], ['Cover letter', '', 1], ['CV', '', 1], ['Research statement', '', 1],
     ['Teaching statement', '', 1], ['Letters', 'check that the letter requests went out', 0], ['Submitted', '29 November', 1] ] },
-  { id: 'uclafellow', group: 'sent', c: 'var(--cyan)', name: 'UCLA Math Fellow', city: 'Los Angeles', meta: 'UC Recruit JPF11411 · same documents as Hedrick · six courses a year', slots: [
+  { id:'uclafellow', t:'math', sent:'29 November', c:'var(--cyan)', name:'UCLA Math Fellow', city:'Los Angeles', meta:'UC Recruit JPF11411 · same documents as Hedrick · six courses a year', slots:[
     ['Separate application at JPF11411', '', 1], ['Submitted', '29 November', 1] ] },
-  { id: 'caltech', group: 'dec', c: 'var(--orange)', name: 'Caltech', city: 'Pasadena', meta: 'Fairchild / Johnson · hard deadline, letters too', slots: [
-    ['Cover letter', '', 0], ['CV', '', 0], ['Research statement', '', 0], ['Letters in by 1 Dec', 'writers need the link early', 0], ['Submitted', '', 0] ] },
-  { id: 'columbia', group: 'dec', c: 'var(--lilac)', name: 'Columbia', city: 'New York', meta: 'Ritt Assistant Professor', slots: [
-    ['Cover letter', '', 0], ['CV', '', 0], ['Research statement', '', 0], ['Teaching statement', '', 0], ['Letters', '', 0], ['Submitted', '', 0] ] },
-  { id: 'ias', group: 'sent', c: 'var(--yellow)', name: 'IAS', city: 'Princeton', meta: 'School of Mathematics, Member', slots: [
-    ['Research plan', '', 1], ['CV', '', 1], ['Letters', 'check that the letter requests went out', 0], ['Submitted', '29 November', 1] ] },
-  { id: 'kcl', group: 'dec10', c: 'var(--green)', name: "King's College London", city: 'London', meta: 'Research Associate in Number Theory · job id 164747 · contact Andrea Dotto · 20 months from 1 Oct 2027', slots: [
-    ['CV with publication list', '', 0], ['Research statement', 'Dotto: p-adic Langlands, mod p representations; lead with Lubin-Tate and height p-1', 0],
-    ['Two referees', 'choose which two', 0], ['Submitted', 'closes 10 December', 0] ] },
-  { id: 'uclatt', group: 'sent', c: 'var(--orange)', name: 'UCLA Tenure Track', city: 'Los Angeles', meta: 'Assistant Professor · UC Recruit JPF11458 · all fields', slots: [
+  { id:'uclatt', t:'math', sent:'29 November', c:'var(--orange)', name:'UCLA Tenure Track', city:'Los Angeles', meta:'Assistant Professor · UC Recruit JPF11458 · all fields', slots:[
     ['Cover letter', '', 1], ['CV', '', 1], ['Research statement', '', 1], ['Teaching statement', '', 1],
     ['Mission statement', '', 1], ['Letters', 'optional here; check that the letter requests went out', 0], ['Submitted', '29 November', 1] ] },
-  { id: 'chch', group: 'janfeb', c: 'var(--cyan)', name: 'Christ Church Oxford', city: 'Oxford', meta: 'Junior Research Fellowship (sciences) · closes 11 January 2027, 12 noon', slots: [
+  { id:'ias', t:'math', sent:'29 November', c:'var(--yellow)', name:'IAS', city:'Princeton', meta:'School of Mathematics, Member', slots:[
+    ['Research plan', '', 1], ['CV', '', 1], ['Letters', 'check that the letter requests went out', 0], ['Submitted', '29 November', 1] ] },
+
+  // ---------- Bio ----------
+  { id:'ccbjoint', t:'bio', due:'2026-11-30', c:'var(--cyan)', name:'Flatiron CCB: Biophysical Modeling + Genomics', city:'New York', href:'https://apply.interfolio.com/194661',
+    meta:'Shelley + Troyanskaya · recommended by 30 November, rolling after', slots:[
+    ['Research statement', 'ccb_joint.pdf: decide length + red sentences', 0], ['Cover letter', 'grad school contributions + career interruption', 0],
+    ['CV', '', 0], ['Letters: Kathryn + Philip', 'add them on Interfolio', 0], ['Submitted', '', 0] ] },
+  { id:'ccbgen', t:'bio', due:'2026-11-30', c:'var(--green)', name:'Flatiron CCB: Genomics', city:'New York', href:'https://apply.interfolio.com/194660',
+    meta:'Troyanskaya group · recommended by 30 November, rolling after', slots:[
+    ['Research statement', 'ccb_genomics.pdf', 0], ['Cover letter', '', 0], ['CV', '', 0], ['Letters: Kathryn + Philip', '', 0], ['Submitted', '', 0] ] },
+  { id:'ccbsb', t:'bio', due:'2026-11-30', c:'var(--pink)', name:'Flatiron CCB: Statistical Biophysics', city:'New York', href:'https://apply.interfolio.com/194656',
+    meta:'adaptation dynamics, why the gain stays stuck high · strongly encouraged by 30 November', slots:[
+    ['Research statement', 'ccb_statbio.pdf, mechanistic side first', 0], ['Cover letter', '', 0], ['CV', '', 0], ['Letters: Kathryn + Philip', '', 0], ['Submitted', '', 0] ] },
+  { id:'shanahan', t:'bio', due:'2026-12-01', c:'var(--lilac)', name:'Allen Institute: Shanahan', city:'Seattle', href:'https://alleninstitute.submittable.com',
+    meta:'Interface of Data and Neuroscience (Allen Institute + UW) · 3 years · closes 1 December, 11:59pm PT · max 7 years after PhD', slots:[
+    ['Check what it asks for', 'alleninstitute.submittable.com', 0], ['Submitted', 'by 1 December', 0] ] },
+  { id:'studiod3', t:'bio', due:'2026-12-01', c:'var(--yellow)', name:'Allen Institute: Studio D3', city:'Seattle',
+    meta:'Studio D3 Fellowship · novel computational research · Fall 2027 · closes 1 December', slots:[
+    ['Check what it asks for', '', 0], ['Submitted', 'by 1 December', 0] ] },
+  { id:'f2f', t:'bio', due:'2027-01-13', c:'var(--lilac)', name:'Simons Fellows-to-Faculty', city:'city of the host lab',
+    meta:'SFARI / SCPAB / SCENE (autism and neuroscience) · due 13 January 2027, 12 noon ET', slots:[
+    ['Check fit', 'asks for a mentored postdoc in a lab', 0], ['Submitted', 'by 13 January', 0] ] },
+  { id:'eipod', t:'bio', due:'2027-02-01', approx:true, c:'var(--yellow)', name:'EMBL EIPOD-LinC', city:'an EMBL site',
+    meta:'about 1 February 2027 (date unconfirmed)', slots:[
+    ['Check the date on embl.org/eipod', '', 0], ['Submitted', '', 0] ] },
+  { id:'ccn', t:'bio', due:'2026-11-30', c:'var(--orange)', name:'Flatiron CCN', city:'New York', href:'https://apply.interfolio.com/193800',
+    meta:'Center for Computational Neuroscience · officially rolling, done on the same Flatiron day · start early September 2027', slots:[
+    ['Research statement', 'ccn.pdf is built', 0], ['Cover letter naming the research group(s)', 'Tu and Williams are the natural ones', 0],
+    ['At least two letters', '', 0], ['Submitted', 'rolling, so sooner is better', 0] ] },
+  { id:'nitmb', t:'bio', due:null, c:'var(--orange)', name:'NITMB', city:'Chicago', meta:'MathJobs #28792 · date was 15 November', slots:[
+    ['Check if still open', '', 0], ['Submitted', '', 0] ] },
+  { id:'ht', t:'bio', due:null, c:'var(--cyan)', name:'Human Technopole', city:'Milan', href:'https://careers.humantechnopole.it', meta:'no dated call found yet', slots:[
+    ['Pick the posting', 'which one do you have in mind?', 0], ['See what it asks for', '', 0], ['Submitted', '', 0] ] },
+
+  // ---------- Pure math ----------
+  { id:'caltech', t:'math', due:'2026-12-01', c:'var(--orange)', name:'Caltech', city:'Pasadena', meta:'Fairchild / Johnson · hard deadline 1 December · letters already on MathJobs', slots:[
+    ['Cover letter', '', 0], ['CV', '', 0], ['Research statement', '', 0], ['Letters', 'already on MathJobs', 1], ['Submitted', '', 0] ] },
+  { id:'columbia', t:'math', due:'2026-12-01', c:'var(--lilac)', name:'Columbia', city:'New York', meta:'Ritt Assistant Professor', slots:[
+    ['Cover letter', '', 0], ['CV', '', 0], ['Research statement', '', 0], ['Teaching statement', '', 0], ['Letters', '', 0], ['Submitted', '', 0] ] },
+  { id:'fmjh', t:'math', due:'2026-12-06', c:'var(--cyan)', name:'FMJH Hadamard Lecturers', city:'Paris-Saclay', meta:'6 December, 23:59 Paris · from the date audit, not on the board · fit: Česnavičius at Orsay', slots:[
+    ['Check the real posting', 'only seen on an aggregator', 0], ['Submitted', '', 0] ] },
+  { id:'kcl', t:'math', due:'2026-12-10', c:'var(--green)', name:"King's College London", city:'London', meta:'Research Associate in Number Theory · job id 164747 · contact Andrea Dotto · 20 months from 1 Oct 2027', slots:[
+    ['CV with publication list', '', 0], ['Research statement', 'Dotto: p-adic Langlands, mod p representations; lead with Lubin-Tate and height p-1', 0],
+    ['Two referees', 'choose which two', 0], ['Submitted', 'closes 10 December', 0] ] },
+  { id:'chch', t:'math', due:'2027-01-11', c:'var(--cyan)', name:'Christ Church Oxford', city:'Oxford', meta:'Junior Research Fellowship (sciences) · closes 11 January 2027, 12 noon', slots:[
     ['Check that mathematics counts', '', 0], ['Submitted', 'by 11 January', 0] ] },
-  { id: 'branco', group: 'janfeb', c: 'var(--pink)', name: 'Branco Weiss', city: 'Lausanne (host EPFL)', meta: 'Society in Science · 5 years, up to CHF 600,000 · final deadline 15 January 2027, 5pm CET (submit 1 to 2 days early)', slots: [
-    ['Invitation letter from host', 'mentor Kathryn Hess (EPFL); ask 14 to 15 December', 0],
-    ['Project (5 pages incl. abstract)', 'must depart from the mainstream', 0],
+  { id:'branco', t:'math', due:'2027-01-15', c:'var(--pink)', name:'Branco Weiss', city:'Lausanne (host EPFL)', meta:'Society in Science · 5 years, up to CHF 600,000 · final deadline 15 January 2027, 5pm CET (submit 1 to 2 days early)', slots:[
+    ['Invitation letter from host', 'mentor Kathryn Hess (EPFL); ask 14 to 15 December', 0], ['Project (5 pages incl. abstract)', 'must depart from the mainstream', 0],
     ['Reference name', 'not the mentor', 0], ['Written reason for Lausanne', 'outside the city list', 0], ['Submitted', 'by 15 January', 0] ] },
-  { id: 'helveticum', group: 'janfeb', c: 'var(--yellow)', name: 'Collegium Helveticum', city: 'Zurich', meta: 'Early-career fellowship, Zurich · 10 months from 1 September 2027 · due 11 February 2027, 5pm CET', slots: [
-    ['Check academic age (5 years max)', 'their platform calculates it', 0],
-    ['Associate fellow at ETH, UZH or ZHdK', 'up to two; artists count', 0], ['Submitted', 'by 11 February', 0] ] },
-  { id: 'leverhulme', group: 'janfeb', c: 'var(--green)', name: 'Leverhulme Early Career', city: 'UK, host to pick', meta: 'UK host university · national deadline 18 February 2027, 4pm · portal opens 1 January', slots: [
-    ['Pick a UK host', 'internal deadlines are earlier, some already in Nov or Dec', 0],
-    ['Host internal deadline met', '', 0], ['Submitted', 'by 18 February', 0] ] },
-  { id: 'ucsd', group: 'late', c: 'var(--orange)', name: 'UC San Diego', city: 'San Diego', meta: 'Warschawski Math Fellowship · UC Recruit JPF04618 · 3 years, all areas · review date was 20 Nov, final date 30 June 2027', slots: [
-    ['Find out which documents it asks for', '', 0], ['Three letters', 'at least one on teaching in depth (Aaron)', 0], ['Submitted', 'read if the position is still open', 0] ] },
-  { id: 'icrea', group: 'spring', c: 'var(--lilac)', name: 'ICREA', city: 'Barcelona', meta: 'Research Professor, Barcelona · opens late Jan, closes early Mar', slots: [
+  { id:'helveticum', t:'math', due:'2027-02-11', c:'var(--yellow)', name:'Collegium Helveticum', city:'Zurich', meta:'Early-career fellowship · 10 months from 1 September 2027 · due 11 February 2027, 5pm CET', slots:[
+    ['Check academic age (5 years max)', 'their platform calculates it', 0], ['Associate fellow at ETH, UZH or ZHdK', 'up to two; artists count', 0], ['Submitted', 'by 11 February', 0] ] },
+  { id:'leverhulme', t:'math', due:'2027-02-18', c:'var(--green)', name:'Leverhulme Early Career', city:'UK, host to pick', meta:'national deadline 18 February 2027, 4pm · portal opens 1 January', slots:[
+    ['Pick a UK host', 'internal deadlines are earlier, some already in Nov or Dec', 0], ['Host internal deadline met', '', 0], ['Submitted', 'by 18 February', 0] ] },
+  { id:'icrea', t:'math', due:'2027-03-05', approx:true, c:'var(--lilac)', name:'ICREA', city:'Barcelona', meta:'Research Professor · opens late Jan, closes early Mar', slots:[
     ['Find out what it asks for', '', 0], ['Submitted', '', 0] ] },
-  { id: 'jsps', group: 'spring', c: 'var(--cyan)', name: 'JSPS at RIMS', city: 'Kyoto', meta: 'Standard fellowship · host files by 23 Apr, materials ~March', slots: [
+  { id:'jsps', t:'math', due:'2027-03-15', approx:true, c:'var(--cyan)', name:'JSPS at RIMS', city:'Kyoto', meta:'Standard fellowship · host files by 23 Apr, materials ~March', slots:[
     ['Materials to Akio Tamagawa', '', 0], ['Submitted by RIMS', '', 0] ] },
-  { id: 'mpim', group: 'spring', c: 'var(--orange)', name: 'MPIM Bonn', city: 'Bonn', meta: 'due 4 June 2027, letters on the same date', slots: [
+  { id:'mpim', t:'math', due:'2027-06-04', c:'var(--orange)', name:'MPIM Bonn', city:'Bonn', meta:'due 4 June 2027, letters on the same date', slots:[
     ['Uploaded', '', 0], ['Letter requests out', '', 0] ] },
-  { id: 'msca', group: 'summer', c: 'var(--lilac)', name: 'Marie Curie (MSCA)', city: 'EU, not Germany (host to pick)', meta: 'Postdoctoral Fellowship 2027 · opens 7 April, closes 8 September 2027 (planned dates) · 8 years max after PhD · any field', slots: [
-    ['Find a host supervisor', 'host must be outside Germany (mobility rule: max 12 months in the host country in the last 36)', 0],
-    ['Proposal written', '', 0], ['Submitted', 'by 8 September 2027', 0] ] },
-  { id: 'ucppfp', group: 'next', c: 'var(--pink)', name: "UC President's Postdoctoral Fellowship", city: 'California, any UC campus', meta: 'covers every UC campus · this round closed 1 November 2026', slots: [
-    ['Find a faculty mentor', 'needed before applying', 0], ['Submitted', 'next round', 0] ] },
+  { id:'ucsd', t:'math', due:'2027-06-30', c:'var(--orange)', name:'UC San Diego', city:'San Diego', meta:'Warschawski Math Fellowship · review date was 20 Nov, final date 30 June 2027', slots:[
+    ['Find out which documents it asks for', '', 0], ['Three letters', 'at least one on teaching in depth (Aaron)', 0], ['Submitted', 'read if the position is still open', 0] ] },
+  { id:'msca', t:'math', due:'2027-09-08', c:'var(--lilac)', name:'Marie Curie (MSCA)', city:'EU, not Germany (host to pick)', meta:'opens 7 April, closes 8 September 2027 (planned) · 8 years max after PhD', slots:[
+    ['Find a host supervisor', 'host must be outside Germany', 0], ['Proposal written', '', 0], ['Submitted', 'by 8 September 2027', 0] ] },
+
+  // ---------- Art ----------
+  { id:'wavefarm', t:'art', due:'2026-12-01', c:'var(--yellow)', name:'Wave Farm', city:'New York State', meta:'transmission and radio art · 1 December, 23:59 EST (6am Münster on 2 December) · decisions late February', slots:[
+    ['Portfolio ready?', 'pitch the sound side of the work', 0], ['The form', 'one form, up to 6 openings', 0], ['Submitted', '', 0] ] },
+  { id:'cme', t:'art', due:'monthly', c:'var(--pink)', name:'Culture Moves Europe', city:'host in another country', meta:'with Petra · a cut at the end of every month until 30 April 2027 · groups up to 5', slots:[
+    ['Find a host abroad', '', 0], ['Plan it with Petra', '', 0], ['Submitted', '', 0] ] },
+  { id:'daad', t:'art', due:'2026-12-15', c:'var(--cyan)', name:'DAAD Artists-in-Berlin', city:'Berlin', href:'https://www.berliner-kuenstlerprogramm.de', meta:'residencies in 2028 · closes 15 December, 23:59 CET', slots:[
+    ['Check the residence rule first', 'living mainly in Germany only counts if registered here less than 15 months before the deadline', 0],
+    ['Pick the field', 'literature, music and sound, or film; visual arts is by nomination', 0], ['See what the form asks for', '', 0], ['Submitted', '', 0] ] },
+  { id:'kala', t:'art', due:'2027-03-01', c:'var(--green)', name:'Kala', city:'Berkeley', meta:'due 1 March 2027 · fee waived before 15 January', slots:[
+    ['Apply before 15 January', 'for the fee waiver', 0], ['Submitted', '', 0] ] },
+  { id:'autodesk', t:'art', due:null, c:'var(--orange)', name:'Autodesk', city:'rolling', meta:'with Petra · needs a team of three', slots:[
+    ['Find a third teammate', 'Petra plus one more', 0], ['Submitted', '', 0] ] },
+  { id:'villa', t:'art', due:null, c:'var(--lilac)', name:'Villa Aurora', city:'Los Angeles', meta:'for artists based in Germany, so you may qualify', slots:[
+    ['Find the call date', 'vatmh.org', 0], ['Submitted', '', 0] ] },
+  { id:'zku', t:'art', due:null, c:'var(--yellow)', name:'ZK/U', city:'Berlin', meta:'open calls, date unknown', slots:[
+    ['Find the call', 'zku-berlin.org', 0], ['Submitted', '', 0] ] },
 ];
 
-const KEY = 'rin-stickers-v1';
-let saved = {};
-try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+const KEY = 'rin-sticker-page-v2';
+let saved = {}, track = 'all', sentOpen = false;
+try { const s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; saved = s.saved || {}; track = s.track || 'all'; sentOpen = !!s.sentOpen; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ saved, track, sentOpen })); } catch (e) {} };
 const isDone = (a, i) => (a.id + ':' + i) in saved ? saved[a.id + ':' + i] : !!a.slots[i][2];
+const finished = a => a.slots.every((_, i) => isDone(a, i));
 
 const STICKERS = ['✿', '★', '♥', '✦', '☺', '✌'];
 const CHEERS = ['let\'s go', 'warming up', 'ooh look at you', 'halfway, babe', 'so close', 'unstoppable', 'ALL DONE, legend'];
+const TRACKS = { bio: 'Bio', math: 'Pure math', art: 'Art' };
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-const LATER = ['late', 'spring', 'summer', 'next'];
+const today = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
+const days = d => Math.round((d - today) / 86400000);
+function dueDate(a) {
+  if (a.due === 'monthly') { const d = new Date(today.getFullYear(), today.getMonth() + 1, 0); return d <= new Date(2027, 3, 30) ? d : null; }
+  if (!a.due) return null;
+  const [y, m, d] = a.due.split('-').map(Number); return new Date(y, m - 1, d);
+}
+function leftText(d) {
+  const n = days(d);
+  if (n === 0) return 'today!';
+  if (n === 1) return 'tomorrow';
+  if (n < 45) return 'in ' + n + ' days';
+  return 'in about ' + Math.round(n / 30) + ' months';
+}
+// section for a card: [sort key, heading, countdown or '', in drawer?]
+function section(a) {
+  const d = dueDate(a);
+  if (!d) return [9e15, 'Rolling or no date yet', '', true];
+  if (a.approx) return [d.getTime(), 'Spring and summer 2027', '', true];
+  if (d < new Date(2027, 0, 1)) return [d.getTime(), 'Due ' + d.getDate() + ' ' + MONTHS[d.getMonth()], leftText(d), false];
+  if (d < new Date(2027, 2, 1)) return [new Date(2027, 0, 1).getTime(), 'January and February 2027', '', false];
+  return [new Date(2027, 2, 1).getTime(), 'Spring and summer 2027', '', true];
+}
+
+function cardEl(a) {
+  const card = document.createElement('section');
+  card.className = 'card' + (a.sent ? ' sent' : ''); card.style.setProperty('--c', a.c);
+  card.innerHTML = '<div class="burst">all<br>done!</div><h3></h3><div class="pills"><span class="pill"></span><span class="pill track"></span></div><p class="meta"></p><ul class="slots"></ul>';
+  const h3 = card.querySelector('h3');
+  if (a.href) { const l = document.createElement('a'); l.href = a.href; l.target = '_blank'; l.rel = 'noopener'; l.textContent = a.name + ' ↗'; h3.appendChild(l); }
+  else h3.textContent = a.name;
+  card.querySelector('.pill').textContent = '📍 ' + a.city;
+  card.querySelector('.pill.track').textContent = TRACKS[a.t];
+  card.querySelector('.meta').textContent = a.meta;
+  const ul = card.querySelector('.slots');
+  a.slots.forEach((s, i) => {
+    const d = isDone(a, i);
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'slot-' + a.id + '-' + i;
+    b.className = 'slot' + (d ? ' done' : '');
+    b.setAttribute('aria-pressed', d ? 'true' : 'false');
+    b.innerHTML = '<span class="dot"></span><span><span class="lbl"></span><span class="note"></span></span>';
+    b.querySelector('.dot').textContent = d ? STICKERS[(i + a.id.length) % STICKERS.length] : '';
+    b.querySelector('.lbl').textContent = s[0];
+    if (s[1]) b.querySelector('.note').textContent = s[1]; else b.querySelector('.note').remove();
+    b.addEventListener('click', () => { saved[a.id + ':' + i] = !d; save(); render(); document.getElementById(b.id)?.focus(); });
+    li.appendChild(b); ul.appendChild(li);
+  });
+  if (finished(a)) card.classList.add('complete');
+  return card;
+}
 
 function render() {
-  let total = 0, done = 0;
-  for (const g of ['sent', 'dec', 'dec10', 'dec16', 'janfeb', 'late', 'spring', 'summer', 'next']) document.getElementById(g).innerHTML = '';
-  APPS.forEach(a => {
-    const card = document.createElement('section');
-    card.className = 'card'; card.style.setProperty('--c', a.c);
-    card.innerHTML = '<div class="burst">all<br>done!</div><h3></h3><span class="city"></span><p class="meta"></p><ul class="slots"></ul>';
-    if (a.href) { const l = document.createElement('a'); l.href = a.href; l.target = '_blank'; l.rel = 'noopener'; l.textContent = a.name + ' ↗'; card.querySelector('h3').appendChild(l); }
-    else card.querySelector('h3').textContent = a.name;
-    card.querySelector('.city').textContent = '📍 ' + a.city;
-    card.querySelector('.meta').textContent = a.meta;
-    const ul = card.querySelector('.slots');
-    let all = true;
-    a.slots.forEach((s, i) => {
-      const d = isDone(a, i); if (!LATER.includes(a.group)) { total++; if (d) done++; } if (!d) all = false;
-      const li = document.createElement('li');
-      const b = document.createElement('button');
-      b.type = 'button'; b.id = 'slot-' + a.id + '-' + i;
-      b.className = 'slot' + (d ? ' done' : '');
-      b.setAttribute('aria-pressed', d ? 'true' : 'false');
-      b.innerHTML = '<span class="dot"></span><span><span class="lbl"></span><span class="note"></span></span>';
-      b.querySelector('.dot').textContent = d ? STICKERS[(i + a.id.length) % STICKERS.length] : '';
-      b.querySelector('.lbl').textContent = s[0];
-      if (s[1]) b.querySelector('.note').textContent = s[1]; else b.querySelector('.note').remove();
-      b.addEventListener('click', () => { saved[a.id + ':' + i] = !d; save(); render(); document.getElementById(b.id)?.focus(); });
-      li.appendChild(b); ul.appendChild(li);
-    });
-    if (all) card.classList.add('complete');
-    document.getElementById(a.group).appendChild(card);
+  const inTrack = APPS.filter(a => track === 'all' || a.t === track);
+  const sentApps = inTrack.filter(a => a.sent);
+  const shown = inTrack.filter(a => !a.sent).filter(a => { const d = dueDate(a); return !d || days(d) >= 0; });
+  const sb = document.getElementById('sentbox'); sb.innerHTML = '';
+  const sd = document.getElementById('sentdrawer');
+  sd.hidden = !sentApps.length; sd.open = sentOpen;
+  document.getElementById('sentsum').textContent = 'Already sent: ' + sentApps.length + ' ✿';
+  if (sentApps.length) {
+    const grid = document.createElement('div'); grid.className = 'grid';
+    sentApps.forEach(a => grid.appendChild(cardEl(a)));
+    sb.append(grid);
+  }
+  document.querySelectorAll('.tbtn').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.t === track ? 'true' : 'false');
+    b.querySelector('.n').textContent = APPS.filter(a => !a.sent && (b.dataset.t === 'all' || a.t === b.dataset.t) && !finished(a)).length;
   });
-  document.getElementById('count').textContent = done + ' / ' + total;
-  document.getElementById('fill').style.width = (100 * done / total) + '%';
-  document.getElementById('cheer').textContent = CHEERS[Math.min(CHEERS.length - 1, Math.floor(6 * done / total))];
+  const groups = new Map();
+  shown.map(a => [a, section(a)]).sort((x, y) => x[1][0] - y[1][0]).forEach(([a, s]) => {
+    if (!groups.has(s[1])) groups.set(s[1], { left: s[2], later: s[3], cards: [] });
+    groups.get(s[1]).cards.push(a);
+  });
+  const soon = document.getElementById('soon'), later = document.getElementById('later');
+  soon.innerHTML = ''; later.innerHTML = '';
+  let total = 0, done = 0;
+  total += sentApps.length; done += sentApps.length;  // count applications; sent ones always count, even when collapsed
+  for (const [title, g] of groups) {
+    const h = document.createElement('h2'); h.textContent = title;
+    if (g.left) { const l = document.createElement('span'); l.className = 'left'; l.textContent = g.left; h.appendChild(l); }
+    const grid = document.createElement('div'); grid.className = 'grid';
+    g.cards.forEach(a => {
+      grid.appendChild(cardEl(a));
+      if (!g.later) { total++; if (finished(a)) done++; }
+    });
+    (g.later ? later : soon).append(h, grid);
+  }
+  if (!soon.children.length) soon.innerHTML = '<p class="empty">Nothing due soon on this track. Peek in the drawer below.</p>';
+  if (!later.children.length) later.innerHTML = '<p class="empty">Nothing waiting here on this track.</p>';
+  document.getElementById('count').textContent = done + ' / ' + total + ' applications';
+  document.getElementById('fill').style.width = (total ? 100 * done / total : 0) + '%';
+  document.getElementById('cheer').textContent = total ? CHEERS[Math.min(CHEERS.length - 1, Math.floor(6 * done / total))] : 'nothing due soon here';
 }
+document.querySelectorAll('.tbtn').forEach(b => b.addEventListener('click', () => { track = b.dataset.t; save(); render(); }));
+document.getElementById('sentdrawer').addEventListener('toggle', e => { if (sentOpen !== e.target.open) { sentOpen = e.target.open; save(); } });
 render();
 </script>
+
 </body></html>
