@@ -61,7 +61,7 @@ writing:
 music:
   albums:
     - tracks:
-      - { title: "ｂｌｏｏｍｐｓ", art: /images/music/bloomps.jpg, subtitle: "ambient polyrhythm synth, bathtub space explorer", soundcloud: "https://soundcloud.com/semistable/bloomps", duration: "3:07" }
+      - { title: "ｂｌｏｏｍｐｓ", subtitle: "ambient polyrhythm synth, bathtub space explorer", soundcloud: "https://soundcloud.com/semistable/bloomps", duration: "3:07" }
       - { title: "Best Friend", subtitle: "Rex Orange County cover", file: "/images/bestfriend.m4a" }
       - { title: "Čech Covers", file: "/images/Cech cover.m4a" }
       - { title: "Beilinson–Drin(fel'd)", file: /images/wp-content/uploads/2018/06/Lecture-8-BeilinsonDrin.m4a }
