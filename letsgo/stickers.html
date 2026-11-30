@@ -77,6 +77,13 @@ h2 .left { font: 700 13px var(--mono); text-transform: none; letter-spacing: 0; 
 .sentline { margin-top: 40px; border: 3px solid var(--ink); border-radius: 18px; background: var(--green); box-shadow: 5px 5px 0 var(--ink); padding: 12px 16px; font-size: 13.5px; }
 .sentline b { font: 400 15px var(--display); text-transform: uppercase; }
 .sentdrawer { margin: 0 0 10px; }
+.cardfoot { display: flex; justify-content: flex-end; margin-top: 10px; }
+.delbtn { font: 700 12px var(--mono); background: none; border: 0; text-decoration: underline 2px; text-underline-offset: 3px; cursor: pointer; color: var(--ink); opacity: .65; padding: 6px 4px; }
+.delbtn:hover, .delbtn:focus-visible { opacity: 1; }
+.delbtn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+.card.deleted { opacity: .6; }
+.card.deleted:hover, .card.deleted:focus-within { opacity: 1; }
+.card.deleted .burst { display: none; }
 .card.sent { opacity: .5; transition: opacity .2s; }
 .card.sent:hover, .card.sent:focus-within { opacity: 1; }
 .hidesent { font: 700 13px var(--mono); background: none; border: 0; text-decoration: underline 2px; text-underline-offset: 3px; cursor: pointer; color: var(--ink); padding: 8px 4px; margin-left: auto; }
@@ -118,8 +125,14 @@ h2 .left { font: 700 13px var(--mono); text-transform: none; letter-spacing: 0; 
     <div id="later"></div>
   </details>
 
+  <details class="drawer" id="deldrawer" hidden>
+    <summary id="delsum">Deleted</summary>
+    <p class="drawer-note">Jobs you deleted. They are not counted anywhere. Tap "bring back" to return one to its place.</p>
+    <div id="delbox"></div>
+  </details>
 
-  <p class="foot">Stickers you tap are saved in this browser only. Tell Claude when something is done and the page gets updated for good.</p>
+
+  <p class="foot">Stickers you tap and jobs you delete are saved in this browser only. Tell Claude when something is done and the page gets updated for good.</p>
 </div>
 
 <script>
@@ -253,9 +266,9 @@ const APPS = [
 ];
 
 const KEY = 'rin-sticker-page-v2';
-let saved = {}, track = 'all', sentOpen = false;
-try { const s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; saved = s.saved || {}; track = s.track || 'all'; sentOpen = !!s.sentOpen; } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ saved, track, sentOpen })); } catch (e) {} };
+let saved = {}, track = 'all', sentOpen = false, deleted = {};
+try { const s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; saved = s.saved || {}; track = s.track || 'all'; sentOpen = !!s.sentOpen; deleted = s.deleted || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ saved, track, sentOpen, deleted })); } catch (e) {} };
 const isDone = (a, i) => (a.id + ':' + i) in saved ? saved[a.id + ':' + i] : !!a.slots[i][2];
 const finished = a => a.slots.every((_, i) => isDone(a, i));
 
@@ -315,11 +328,25 @@ function cardEl(a) {
     li.appendChild(b); ul.appendChild(li);
   });
   if (finished(a)) card.classList.add('complete');
+  const gone = !!deleted[a.id];
+  if (gone) card.classList.add('deleted');
+  const foot = document.createElement('div'); foot.className = 'cardfoot';
+  const del = document.createElement('button'); del.type = 'button'; del.className = 'delbtn';
+  del.textContent = gone ? '↩ bring back' : '✕ delete';
+  del.setAttribute('aria-label', (gone ? 'Bring back ' : 'Delete ') + a.name);
+  del.addEventListener('click', () => { if (gone) delete deleted[a.id]; else deleted[a.id] = true; save(); render(); });
+  foot.appendChild(del); card.appendChild(foot);
   return card;
 }
 
 function render() {
-  const inTrack = APPS.filter(a => track === 'all' || a.t === track);
+  const inAll = APPS.filter(a => track === 'all' || a.t === track);
+  const inTrack = inAll.filter(a => !deleted[a.id]);
+  const delApps = inAll.filter(a => deleted[a.id]);
+  const dd = document.getElementById('deldrawer'), db = document.getElementById('delbox');
+  db.innerHTML = ''; dd.hidden = !delApps.length;
+  document.getElementById('delsum').textContent = 'Deleted: ' + delApps.length;
+  if (delApps.length) { const grid = document.createElement('div'); grid.className = 'grid'; delApps.forEach(a => grid.appendChild(cardEl(a))); db.append(grid); }
   const sentApps = inTrack.filter(a => a.sent);
   const shown = inTrack.filter(a => !a.sent).filter(a => { const d = dueDate(a); return !d || days(d) >= 0; });
   const sb = document.getElementById('sentbox'); sb.innerHTML = '';
@@ -333,7 +360,7 @@ function render() {
   }
   document.querySelectorAll('.tbtn').forEach(b => {
     b.setAttribute('aria-pressed', b.dataset.t === track ? 'true' : 'false');
-    b.querySelector('.n').textContent = APPS.filter(a => !a.sent && (b.dataset.t === 'all' || a.t === b.dataset.t) && !finished(a)).length;
+    b.querySelector('.n').textContent = APPS.filter(a => !a.sent && !deleted[a.id] && (b.dataset.t === 'all' || a.t === b.dataset.t) && !finished(a)).length;
   });
   const groups = new Map();
   shown.map(a => [a, section(a)]).sort((x, y) => x[1][0] - y[1][0]).forEach(([a, s]) => {
