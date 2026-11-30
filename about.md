@@ -1680,7 +1680,7 @@ rail_sections:   # listed in the sidebar under "About Rin"
 
         <article class="pub" style="--accent: var(--orange);">
           <h4><a href="/pdfs/K_Theoretic_Local_Tate_Duality.pdf">K-theoretic Tate–Poitou Duality Seminar</a></h4>
-          <p class="pub-line"><span class="yr">March 2025</span></p>
+          <p class="pub-line"><span class="yr">February to March 2025</span></p>
           <p class="who">talks by Maxime Ramzi, Luozi Shi, Phil Pützstück and me</p>
           <p class="pitch">My notes from a seminar in Münster on Tate-Poitou duality in algebraic K-theory.</p>
           <p class="chips"><a class="chip" href="/pdfs/K_Theoretic_Local_Tate_Duality.pdf">PDF</a></p>
