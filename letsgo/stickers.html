@@ -147,6 +147,9 @@ const APPS = [
   { id:'ias', t:'math', sent:'29 November', c:'var(--yellow)', name:'IAS', city:'Princeton', meta:'School of Mathematics, Member', slots:[
     ['Research plan', '', 1], ['CV', '', 1], ['Letters', 'check that the letter requests went out', 0], ['Submitted', '29 November', 1] ] },
 
+  { id:'brains', t:'bio', sent:'30 November', c:'var(--lilac)', name:'BRAINS Fellowship', city:'', meta:'Fellowship', slots:[
+    ['Submitted', '30 November', 1] ] },
+
   // ---------- Bio ----------
   { id:'ccbjoint', t:'bio', due:'2026-11-30', c:'var(--cyan)', name:'Flatiron CCB: Biophysical Modeling + Genomics', city:'New York', href:'https://apply.interfolio.com/194661',
     meta:'Shelley + Troyanskaya · recommended by 30 November, rolling after', slots:[
@@ -271,6 +274,7 @@ function cardEl(a) {
   if (a.href) { const l = document.createElement('a'); l.href = a.href; l.target = '_blank'; l.rel = 'noopener'; l.textContent = a.name + ' ↗'; h3.appendChild(l); }
   else h3.textContent = a.name;
   card.querySelector('.pill').textContent = '📍 ' + a.city;
+  if (!a.city) card.querySelector('.pill').hidden = true;
   card.querySelector('.pill.track').textContent = TRACKS[a.t];
   card.querySelector('.meta').textContent = a.meta;
   const ul = card.querySelector('.slots');
