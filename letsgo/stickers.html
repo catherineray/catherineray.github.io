@@ -153,13 +153,13 @@ const APPS = [
     ['Cover letter', '', 1], ['CV', '', 1], ['Research statement', '', 1], ['Teaching statement', '', 1], ['Letters (Paul, Mark, Thomas, Aaron)', '', 1], ['Submitted', '', 1] ] },
   { id:'usc', t:'math', sent:'27 November', c:'var(--green)', name:'USC', city:'Los Angeles', meta:'Assistant Professor (RTPC) · MathJobs + USC site', slots:[
     ['Cover letter', '', 1], ['CV', '', 1], ['Publication list', '', 1], ['Research statement', '', 1], ['Teaching statement', '', 1],
-    ['Letter + CV combined for the USC site', '', 1], ['Letters linked (Paul, Mark, Thomas, Aaron)', '', 1], ['Submitted', '27 November', 1] ] },
+    ['Letter + CV combined for the USC site', '', 1], ['Letters linked (Paul, Mark, Thomas, Aaron)', '', 1], ['Submitted', '27 November', 1], ['Research statement updated', '1 December', 1], ['Cover letter updated', '1 December', 1] ] },
   { id:'davis', t:'math', sent:'27 November', c:'var(--cyan)', name:'UC Davis', city:'Davis, California', meta:'Krener Mathematics Fellow · UC Recruit JPF07771', slots:[
     ['Cover letter', '', 1], ['CV', '', 1], ['Research statement', '', 1], ['Teaching statement', '', 1],
     ['Authorization to Release Information form', '', 1], ['Letters (one on teaching: Aaron)', '', 1], ['Submitted', '27 November', 1] ] },
   { id:'ucla', t:'math', sent:'29 November', c:'var(--pink)', name:'UCLA', city:'Los Angeles', meta:'Hedrick Math Fellow · UC Recruit JPF11412', slots:[
     ['Mission statement', '', 1], ['Cover letter', '', 1], ['CV', '', 1], ['Research statement', '', 1],
-    ['Teaching statement', '', 1], ['Letters', 'check that the letter requests went out', 0], ['Submitted', '29 November', 1] ] },
+    ['Teaching statement', '', 1], ['Letters', 'check that the letter requests went out', 0], ['Submitted', '29 November', 1], ['Research statement updated', '1 December', 1] ] },
   { id:'uclafellow', t:'math', sent:'29 November', c:'var(--cyan)', name:'UCLA Math Fellow', city:'Los Angeles', meta:'UC Recruit JPF11411 · same documents as Hedrick · six courses a year', slots:[
     ['Separate application at JPF11411', '', 1], ['Submitted', '29 November', 1] ] },
   { id:'uclatt', t:'math', sent:'29 November', c:'var(--orange)', name:'UCLA Tenure Track', city:'Los Angeles', meta:'Assistant Professor · UC Recruit JPF11458 · all fields', slots:[
@@ -208,8 +208,10 @@ const APPS = [
     ['Pick the posting', 'which one do you have in mind?', 0], ['See what it asks for', '', 0], ['Submitted', '', 0] ] },
 
   // ---------- Pure math ----------
-  { id:'caltech', t:'math', due:'2026-12-01', c:'var(--orange)', name:'Caltech', city:'Pasadena', meta:'Fairchild / Johnson · hard deadline 1 December · letters already on MathJobs', slots:[
-    ['Cover letter', '', 0], ['CV', '', 0], ['Research statement', '', 0], ['Letters', 'already on MathJobs', 1], ['Submitted', '', 0] ] },
+  { id:'caltech', t:'math', sent:'1 December', c:'var(--orange)', name:'Caltech: Sherman Fairchild / Scott Russell Johnson', city:'Pasadena', meta:'Teaching Fellowships in Mathematics · MathJobs MATHTPDSFSRJ', slots:[
+    ['Cover letter', '', 1], ['CV', '', 1], ['Research statement', '', 1], ['Letters', 'already on MathJobs', 1], ['Submitted', '1 December', 1] ] },
+  { id:'caltech-prize', t:'math', sent:'1 December', c:'var(--yellow)', name:'Caltech: Prize Teaching Fellowships', city:'Pasadena', meta:'Prize Teaching Fellowships in Mathematics · MathJobs MATHTPDHBNTT', slots:[
+    ['Cover letter', '', 1], ['CV', '', 1], ['Research statement', '', 1], ['Letters', 'already on MathJobs', 1], ['Submitted', '1 December', 1] ] },
   { id:'columbia', t:'math', due:'2026-12-01', c:'var(--lilac)', name:'Columbia', city:'New York', meta:'Ritt Assistant Professor', slots:[
     ['Cover letter', '', 0], ['CV', '', 0], ['Research statement', '', 0], ['Teaching statement', '', 0], ['Letters', '', 0], ['Submitted', '', 0] ] },
   { id:'fmjh', t:'math', due:'2026-12-06', c:'var(--cyan)', name:'FMJH Hadamard Lecturers', city:'Paris-Saclay', meta:'6 December, 23:59 Paris · from the date audit, not on the board · fit: Česnavičius at Orsay', slots:[
