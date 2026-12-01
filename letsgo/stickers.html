@@ -125,6 +125,12 @@ h2 .left { font: 700 13px var(--mono); text-transform: none; letter-spacing: 0; 
     <div id="later"></div>
   </details>
 
+  <details class="drawer" id="trydrawer" open>
+    <summary id="trysum">Want to try</summary>
+    <p class="drawer-note">Not jobs, no dates. Things that look fun. They are not counted in the bar above.</p>
+    <div id="trybox"></div>
+  </details>
+
   <details class="drawer" id="deldrawer" hidden>
     <summary id="delsum">Deleted</summary>
     <p class="drawer-note">Jobs you deleted. They are not counted anywhere. Tap "bring back" to return one to its place.</p>
@@ -265,6 +271,12 @@ const APPS = [
     ['Read the call: does a first book count?', '', 0], ['Find the next deadline', '', 0], ['Submitted', '', 0] ] },
 ];
 
+// Want to try: fun things, no deadline. Same card shape as APPS, shown in their own section whatever the track filter says.
+const WANT = [
+  { id:'try-perfume', t:'try', c:'var(--pink)', name:'Experimental Perfume Club: online courses', city:'online', href:'https://experimentalperfumeclub.com/pages/online-courses',
+    meta:'perfume making courses to take from home', slots:[ ['Pick a course', '', 0], ['Tried it', '', 0] ] },
+];
+
 const KEY = 'rin-sticker-page-v2';
 let saved = {}, track = 'all', sentOpen = false, deleted = {};
 try { const s = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; saved = s.saved || {}; track = s.track || 'all'; sentOpen = !!s.sentOpen; deleted = s.deleted || {}; } catch (e) {}
@@ -276,7 +288,7 @@ const inPile = a => (a.sent || finished(a)) && a.id !== hold;
 
 const STICKERS = ['✿', '★', '♥', '✦', '☺', '✌'];
 const CHEERS = ['let\'s go', 'warming up', 'ooh look at you', 'halfway, babe', 'so close', 'unstoppable', 'ALL DONE, legend'];
-const TRACKS = { bio: 'Bio', math: 'Pure math', art: 'Art', book: 'Book' };
+const TRACKS = { bio: 'Bio', math: 'Pure math', art: 'Art', book: 'Book', try: 'Want to try' };
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 const today = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
@@ -349,7 +361,12 @@ function cardEl(a) {
 function render() {
   const inAll = APPS.filter(a => track === 'all' || a.t === track);
   const inTrack = inAll.filter(a => !deleted[a.id]);
-  const delApps = inAll.filter(a => deleted[a.id]);
+  const delApps = inAll.filter(a => deleted[a.id]).concat(WANT.filter(a => deleted[a.id]));
+  const tryApps = WANT.filter(a => !deleted[a.id]);
+  const td = document.getElementById('trydrawer'), tb = document.getElementById('trybox');
+  tb.innerHTML = ''; td.hidden = !tryApps.length;
+  document.getElementById('trysum').textContent = 'Want to try: ' + tryApps.length;
+  if (tryApps.length) { const grid = document.createElement('div'); grid.className = 'grid'; tryApps.forEach(a => grid.appendChild(cardEl(a))); tb.append(grid); }
   const dd = document.getElementById('deldrawer'), db = document.getElementById('delbox');
   db.innerHTML = ''; dd.hidden = !delApps.length;
   document.getElementById('delsum').textContent = 'Deleted: ' + delApps.length;
