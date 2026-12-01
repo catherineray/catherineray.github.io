@@ -1379,7 +1379,7 @@ rail_sections:   # listed in the sidebar under "About Rin"
 
         <details class="pub" data-key="99999999" data-st="in-prep" style="--accent: var(--cyan);">
           <summary>
-          <h4>The Group Determines the Curve: \(p^k\) Torsion in the Lubin-Tate Action</h4>
+          <h4><a href="/letsgo/pk/">The Group Determines the Curve: \(p^k\) Torsion in the Lubin-Tate Action</a></h4>
           <p class="pub-line"><span class="status st-in-prep">in preparation</span></p>
           <p class="ptags"><span class="ptag">Cartier operator</span><span class="ptag">Gauss sums</span><span class="ptag">Newton polygons</span></p>
           </summary>
@@ -1388,7 +1388,7 @@ rail_sections:   # listed in the sidebar under "About Rin"
           <p class="who"><strong>How far along:</strong> proved: the curve, and the smooth equivariant map onto Lubin-Tate space, for every odd \(p\) and every \(k\ge2\). At \(k=2\), Frobenius on the curve alone finds the formal group: proved at \((p,k)=(3,2)\), and for every odd \(p\) the proof is written and being checked. Also written and being checked: a presentation of the Lubin-Tate ring with its \(G'\)-action.</p>
           <div class="abs-body"><p class="abs-label">Abstract</p><p>Let \(p\) be odd and \(h = p^{k-1}(p-1)\). The Morava stabilizer group at height \(h\) has a maximal finite subgroup \(G' \cong \mathbb{Z}/p^k \rtimes \mathbb{Z}/(p-1)^2\), containing an element \(\sigma\) of order \(p^k\), and \(G'\) acts on Lubin-Tate space. We ask two questions about this action, and give two answers.</p><p>Can the Lubin-Tate action be modeled by curves, starting from the group alone? Yes. From \(G'\) we build a curve \(X_k\). Some deformations of \(X_k\) keep a one-dimensional formal group of height \(h\) as a quotient of the Jacobian. Sending such a deformation to that formal group gives a \(G'\)-equivariant, formally smooth map onto Lubin-Tate space. At \(k = 1\) this map is an isomorphism, as in the prequel. At \(k \ge 2\) it has fibers: the deformations of the curve that the formal group does not notice. The heart of the proof is one exact sequence, which is an isomorphism at \(k = 1\) and stays onto for every \(k\).</p><p>Can the Lubin-Tate action be described without any curve? Yes. The element \(\sigma\) of order \(p^k\) makes the formal group a module over \(\mathbb{Z}_p[\zeta_{p^k}]\), and the fixed points of \(\sigma\) on Lubin-Tate space carry the formal group of local class field theory. From these fixed points we write down the Lubin-Tate ring with its \(G'\)-action.</p><p>One identity, Frobenius \(= (\sigma - 1)\cdot\text{unit}\), appears in both answers.</p></div>
           <p class="seq">Part of this paper: the Frobenius eigenvalues of Artin–Schreier–Witt curves are Gauss sums. The Newton polygon of a curve, the slopes of its Frobenius eigenvalues, is what splits a height-\(h\) formal piece off its Jacobian. At level \(k\) the slopes are a theorem of Liu and Wan; the paper reads them through Gauss sums.</p>
-          <p class="chips"><a class="chip" href="/pdfs/Gauss_sums.pdf">Gauss sums: note toward this (PDF)</a> <a class="chip code" href="https://github.com/catherineray/newton">code: newton</a></p>
+          <p class="chips"><a class="chip" href="/letsgo/pk/">the paper as a page (HTML)</a> <a class="chip" href="/pdfs/Gauss_sums.pdf">Gauss sums: note toward this (PDF)</a> <a class="chip code" href="https://github.com/catherineray/newton">code: newton</a></p>
           </div>
         </details>
 
