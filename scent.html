@@ -1,0 +1,376 @@
+---
+layout: null
+permalink: /scent/
+sitemap: false
+noindex: true
+---
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name="robots" content="noindex, nofollow"><title>Rin's Scent Dossier</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a perfumer's lab dossier. Thesis formula up top, then the shelf by tier, the reaction ledger, house record, and what's next. Family colors run a spectrum, borrowed from Steamed Rainbow. */
+:root{
+  --bg:#eef0ea; --paper:#fbfcf8; --ink:#16181a; --muted:#5d6560; --line:#d6dbd2;
+  --accent:#0f7a5c;
+  --f-green:#2f8f46; --f-wood:#8a6a44; --f-fruit:#e0751f; --f-flower:#c84a8a; --f-cream:#b99a2e; --f-smoke:#6b4f8f; --f-odd:#1e7fb8;
+  --r-none:#2f8f46; --r-slight:#d29a12; --r-full:#cf3b46;
+  --display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111413; --paper:#1a1e1c; --ink:#eef1ec; --muted:#a3aca6; --line:#2d3430; --accent:#5fd3a8;
+  --f-green:#6fd27f; --f-wood:#c7a27a; --f-fruit:#ff9d4d; --f-flower:#f17ab6; --f-cream:#e2c661; --f-smoke:#ad8fdc; --f-odd:#6ab8ea;
+  --r-none:#6fd27f; --r-slight:#f0c04a; --r-full:#ff6f78; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111413; --paper:#1a1e1c; --ink:#eef1ec; --muted:#a3aca6; --line:#2d3430; --accent:#5fd3a8;
+  --f-green:#6fd27f; --f-wood:#c7a27a; --f-fruit:#ff9d4d; --f-flower:#f17ab6; --f-cream:#e2c661; --f-smoke:#ad8fdc; --f-odd:#6ab8ea;
+  --r-none:#6fd27f; --r-slight:#f0c04a; --r-full:#ff6f78; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 72px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.05}
+h1{font-size:clamp(40px,8vw,84px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:600}
+p{margin:0;max-width:66ch}
+.lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:18px}
+.spectrum{display:flex;height:10px;border-radius:3px;overflow:hidden;max-width:420px}
+.spectrum span{flex:1}
+header{display:flex;flex-direction:column;gap:16px}
+.lede{font-size:18px;max-width:60ch}
+.formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+.term{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.term h3{font-size:20px}
+.op{font-family:var(--display);font-size:34px;font-weight:800;color:var(--muted);align-self:center}
+.term .eg{font-size:13.5px;color:var(--muted)}
+@media (max-width:760px){.formula{grid-template-columns:1fr}.op{justify-self:center;line-height:1}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.tier{display:flex;flex-direction:column;gap:12px}
+.tier-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.tier-head .count{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;min-width:0;position:relative}
+.card .brand{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card .name{font-family:var(--display);font-size:18px;font-weight:600;line-height:1.15}
+.card .notes{font-size:13px;color:var(--muted)}
+.card .quote{font-size:13px;font-style:italic}
+.card .fam{display:flex;height:5px;border-radius:2px;overflow:hidden;margin-top:auto}
+.card .fam span{flex:1}
+.rx{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.compact .card{padding:9px 11px;gap:4px}
+.compact .card .name{font-size:15.5px}
+.ledger{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;overflow-x:auto}
+.ledger table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+.ledger th,.ledger td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ledger th{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ledger tr:last-child td{border-bottom:none}
+.ledger td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:center;width:52px}
+.bar{display:flex;height:12px;border-radius:2px;overflow:hidden;background:var(--line);min-width:120px}
+.bar span{display:block;height:100%}
+.verdict{font-family:var(--mono);font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.v-strong{color:var(--r-full)}.v-mod{color:var(--r-slight)}.v-weak{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.house{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:8px 12px;align-items:center;font-size:14px}
+.pips{display:flex;gap:4px;flex-wrap:wrap}
+.pip{width:14px;height:14px;border-radius:3px}
+.house .ratio{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+ul.clean{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.clean li{display:flex;gap:8px;align-items:baseline}
+.queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.note-sm{font-size:13px;color:var(--muted)}
+.threads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.views{display:flex;flex-wrap:wrap;gap:6px}
+.views button{font:inherit;font-family:var(--display);font-weight:600;font-size:15px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.views button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tierpill{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);align-self:flex-start}
+.tierpill.t-fav{border-color:var(--accent);color:var(--accent)}
+.tierpill.t-hm{border-color:var(--f-cream);color:var(--f-cream)}
+.tier-head p{font-size:13.5px;color:var(--muted);flex-basis:100%;margin:0}
+.famicons{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.fi{display:inline-flex}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="lab">Scent dossier · 70 samples logged · October to December 2026</span>
+  <h1>Rin's Scent Dossier</h1>
+  <div class="spectrum" aria-hidden="true"><span style="background:var(--f-green)"></span><span style="background:var(--f-wood)"></span><span style="background:var(--f-fruit)"></span><span style="background:var(--f-flower)"></span><span style="background:var(--f-cream)"></span><span style="background:var(--f-smoke)"></span><span style="background:var(--f-odd)"></span></div>
+  <p class="lede">Every sample I've worn this autumn, ranked, with the materials that set off my fragrance sensitivity. I react by inhalation (throat, headache, nausea, brain fog), and the reaction scales with dose.</p>
+</header>
+
+<section>
+  <span class="lab">The formula</span>
+  <h2>What I keep falling for (for now)</h2>
+  <div class="formula">
+    <div class="term"><h3>A dry or green base</h3><p class="eg">Vetiver, cedar, grass, sage, artemisia. Never the whole show: Fischersund No. 23 failed as pure wood and tar.</p></div>
+    <div class="op" aria-hidden="true">+</div>
+    <div class="term"><h3>Something alive</h3><p class="eg">Juicy or milky on top: mango (Treffpunkt), fig and coconut milk (Debaser), "dissociated pear" (You or Someone Like You), steam and citrus (Steamed Rainbow).</p></div>
+    <div class="op" aria-hidden="true">+</div>
+    <div class="term"><h3>One odd material</h3><p class="eg">Copper (Radio Bombay), lab-made marine (Ghost in the Shell), concrete (Wasabi Klub), ink (Flower Glyph), mushroom (Micodelirio).</p></div>
+  </div>
+  <p class="note-sm">Turn-offs: pure dry woods, straight asphalt, airy "too femme" florals (Year XOXO, Fox in the Flowerbed), sweetness without a sour edge (Ramune), strawberry, lingering grapefruit, beer.</p>
+</section>
+
+<section>
+  <span class="lab">The shelf</span>
+  <h2>70 samples, four ways in</h2>
+  <div class="views" role="tablist" aria-label="Organize the shelf">
+    <button type="button" data-v="moods" aria-pressed="true">Scenes</button>
+    <button type="button" data-v="tiers" aria-pressed="false">Ranking</button>
+    <button type="button" data-v="safety" aria-pressed="false">How safe to wear</button>
+    <button type="button" data-v="houses" aria-pressed="false">By house</button>
+  </div>
+  <p class="note-sm" id="view-note"></p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--r-none)"></i>no reaction</span>
+    <span><i class="dot" style="background:var(--r-slight)"></i>slight</span>
+    <span><i class="dot" style="background:var(--r-full)"></i>full</span>
+    <span><i class="dot" style="background:var(--muted)"></i>unsure</span>
+    <span style="margin-left:8px">Families:</span><span id="fam-legend" style="display:contents"></span>
+  </div>
+  <div id="tiers" class="tier" style="gap:34px"></div>
+</section>
+
+<section>
+  <span class="lab">Reaction ledger</span>
+  <h2>What sets me off</h2>
+  <p>How often each suspect turns up in perfumes that caused a reaction versus ones that didn't. My worst reactors stack several suspects at once (Eye of God has oud, labdanum, amber, styrax and birch tar), so these are correlations, not proof.</p>
+  <div class="ledger"><table>
+    <thead><tr><th>Material</th><th>Full</th><th>Slight</th><th>None</th><th>Split</th><th>Read</th></tr></thead>
+    <tbody id="ledger"></tbody>
+  </table></div>
+  <div class="two">
+    <div class="panel">
+      <h3>Cleared in several safe perfumes</h3>
+      <div class="chips" id="cleared"></div>
+    </div>
+    <div class="panel">
+      <h3>How I wear perfume now</h3>
+      <ul class="clean">
+        <li><i class="dot" style="background:var(--accent)"></i>One or two sprays, on clothes, not the neck.</li>
+        <li><i class="dot" style="background:var(--accent)"></i>Top up from an atomizer instead of one heavy dose.</li>
+        <li><i class="dot" style="background:var(--accent)"></i>New samples one per day, somewhere airy.</li>
+        <li><i class="dot" style="background:var(--accent)"></i>Sensitization is real: Terror &amp; Magnificence, Kill the Lights, In Love with Everything and Year XOXO were fine at first.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="lab">House record</span>
+  <h2>Brands, by track record</h2>
+  <div class="panel"><div class="house" id="houses"></div></div>
+  <p class="note-sm">Each square is one sample, colored by reaction. Houses reuse their bases, so a brand's record predicts its next release better than its note list does.</p>
+</section>
+
+<section>
+  <span class="lab">Next</span>
+  <h2>In the queue</h2>
+  <div class="queue">
+    <div class="panel"><h3>Full-bottle shortlist</h3><p class="note-sm">Favorites with no reaction. Already own Steamed Rainbow, Treffpunkt 8 Uhr, Radio Bombay and Ffern Autumn 26.</p><div class="chips" id="q-bottles"></div></div>
+    <div class="panel"><h3>Ordered: box one</h3><div class="chips" id="q-box1"></div></div>
+    <div class="panel"><h3>Ordered: box two</h3><div class="chips" id="q-box2"></div></div>
+    <div class="panel"><h3>Ordered: box three</h3><div class="chips" id="q-box3"></div></div>
+    <div class="panel"><h3>Ordered: Demeter minis</h3><p class="note-sm">Low-concentration colognes. One a day, on a sleeve.</p><div class="chips" id="q-demeter"></div></div>
+    <div class="panel"><h3>Next up</h3><p class="note-sm">More eucalyptus, after Absinthe Boréale.</p><div class="chips" id="q-next"></div></div>
+    <div class="panel" style="grid-column:1/-1"><h3>To try</h3><div id="q-try" style="display:flex;flex-direction:column;gap:10px"></div></div>
+    <div class="panel"><h3>Florals, parked until December</h3><div class="chips" id="q-florals"></div></div>
+  </div>
+</section>
+
+<footer>
+  <p>Notes from brand pages and retailers (Luckyscent, Parfinity, Woodberg, ZGO, Bloom, Noah). A published note list describes the smell, not the formula, so a "note" can come from different materials in different perfumes.</p>
+  <p>Pattern-spotting from my own samples, not a diagnosis.</p>
+</footer>
+</div>
+
+<script>
+const FAM={g:"--f-green",w:"--f-wood",f:"--f-fruit",l:"--f-flower",c:"--f-cream",s:"--f-smoke",o:"--f-odd"};
+const RX={none:"--r-none",slight:"--r-slight",full:"--r-full",unsure:"--muted"};
+const RXL={none:"none",slight:"slight",full:"full",unsure:"unsure"};
+const T=[
+ {id:"fav",title:"Favorites",items:[
+  ["D.S. & Durga","Steamed Rainbow","none","fwglo","Mandarin, elemi, green cedar, indigo grass, violet, vetiver, \"vapors\"","Candy-colored hair in a steamy greenhouse."],
+  ["D.S. & Durga","Radio Bombay","none","owlc","Copper, cedar, sandalwood, iris, coconut, musk, ambergris","Working on a PCB on a pleasantly hot day, coconut tree outside the window, someone I like in the room with me."],
+  ["J.F. Schwarzlose","Treffpunkt 8 Uhr","none","fglw","Mango, ginger, clary sage, amaryllis, vetiver","Domming in a suit and tie."],
+  ["Etat Libre d'Orange","The Ghost in the Shell","none","oflcg","Aqual, yuzu, jasmine, milky skin accord, moss, Orcanox","A cyborg situationship stepping out of the shower."],
+  ["Etat Libre d'Orange","You or Someone Like You","none","glc","Mint, chlorophyll, grass, rose, geranium, musk","Dissociated pear, milky, figgy."],
+  ["D.S. & Durga","Jazmín Yucatán","none","glfc","Bergamot, passion flower, snake plant, copal, vetiver, jasmine","Jasmine flowers while meditating."],
+  ["J-Scent","Roasted Green Tea","none","gcow","Hojicha, steamed milk, peanut, coconut, dried kelp, jasmine tea, mint, iris, cedar","Creamy rich roasted tea - peanut butter and kelp in the mouth melting variety."],
+  ["Etat Libre d'Orange","La Fin du Monde","none","ocw","Popcorn, sesame, cumin, gunpowder accord, iris, ambrette","The perfect balance of sweet: everything will be okay because you view it with equanimity and a bucket of caramel popcorn."],
+  ["Escentric Molecules","Molecule 01 + Ginger","none","fwo","Iso E Super, ginger",""],
+  ["Zoologist","Squid","none","ocs","Pink pepper, ink, salt, opoponax, ambergris, benzoin, musk","Something horribly wrong that turns out to have been right all along. Smells like Heated Rivalry."],
+  ["Zoologist","Orchid Mantis","none","glw","Dewy green, pear, basil, orchid, jasmine, vetiver",""],
+  ["Gritti","Kill the Lights","slight","gsw","Davana, juniper, artemisia, leather, hay, guaiac, birch tar","Powerful, stepping between layers of reality in an Appalachian hay barn."],
+  ["Nasomatto","Micodelirio","slight","ogcs","Angelica, mint, raspberry, mushrooms, cacao, animalic, patchouli","The witch's picnic is over, the blanket's damp with moss, and the mushrooms are starting to talk."],
+  ["Beaufort London","Terror & Magnificence","full","swo","Birch tar, saffron, kyphi, tobacco, myrrh, labdanum, wet stone","Perfect for smoking at a leather zaddy bar."]]},
+ {id:"hm",title:"Honorable mentions",items:[
+  ["Room 1015","Wasabi Klub","none","fgow","Yuzu, wasabi, Sichuan and timut pepper, Orcanox, concrete","A sushi bar built out of concrete."],
+  ["Toskovat","Anarchist A_","slight","osw","Credit cards, whiskey, money, candle wax, ink, holy water, olibanum","Setting bikes on fire after a punk tinkers' fight to raise money for Palestine."],
+  ["Hiram Green","Moon Bloom","none","lcg","Tuberose, jasmine, ylang-ylang, coconut, leafy greens","Rolling around in a meadow at night."],
+  ["Liis","Flower Glyph","none","oflf","Iridescent ink, blueberry, mirabelle, honeysuckle, jasmine, pollen","Abstract blueberry yearning."],
+  ["Art Brüt","Chasing Ghosts","none","gcf","Hemp, rhubarb, tea, rice, ambroxan",""],
+  ["Almost Human","Silent Rain","none","go","Soil tincture, rain accord, concrete, green accord, airy and solar notes",""],
+  ["d'Annam","Chinese Calligraphy","none","owl","Black lacquer, ink, old paper, coffee, orchid",""],
+  ["Maison Crivelli","Absinthe Boréale","none","gw","Juniper, eucalyptus, mint, lemon, lavender, artemisia, musk, woods",""]]},
+ {id:"liked",title:"Liked",compact:true,items:[
+  ["Etat Libre d'Orange","Experimentum Crucis","none","flw","Apple, lychee, cumin, honey, jasmine, rose, Akigalawood, patchouli, musk",""],
+  ["D.S. & Durga","Cowboy Grass","unsure","gsw","Sagebrush, wild thyme, rosewood, vetiver, smoky herbs",""],
+  ["d'Annam","Moonlight Samurai","unsure","owl","Sake, steel sword, leather armor, wild flowers, cedarwood",""],
+  ["Etat Libre d'Orange","Fils de Dieu du Riz et des Agrumes","none","fgcl","Lime, ginger, coriander, rice, shiso, coconut, cardamom, jasmine, tonka, amber, leather",""],
+  ["Filippo Sorcinelli","Né il giorno né l'ora","none","foc","Bergamot, lemon, galbanum, marine notes, iris, jasmine, rose, musk, sandalwood, amber",""],
+  ["Profumum Roma","Dambrosia","none","fcw","Pear, grape, fig, almond, sandalwood",""],
+  ["Essential Parfums","Bois Imperial","none","wg","Basil, timut pepper, vetiver, Akigalawood, patchouli",""],
+  ["D.S. & Durga","Debaser","none","fgcl","Fig, coconut milk, pear, iris, moss","Coconut milk in a fig orchard."],
+  ["Zoologist","Bat","none","fogw","Guava, passion fruit, soil, mossy stones, night jasmine, vetiver","Guava rotting sweetly on mossy stones."],
+  ["Imaginary Authors","Fox in the Flowerbed","none","lgc","Alpine air, thistle, tulip, honey, incense",""],
+  ["Imaginary Authors","In Love with Everything","slight","fc","Raspberry, citrus pulp, coconut sugar, sandalwood","A public bathroom on acid."],
+  ["Room 1015","Sonic Flower","none","lcw","Carrot seed, orris, jasmine, ambroxan, skin musk","Freshly cut wood."],
+  ["d'Annam","White Rice","none","cwl","Rice, pandan, orris, jasmine, tonka, white musk","Opening the rice cooker to fresh jasmine rice, ready to eat."],
+  ["Fugazzi","Angel Dust","slight","fcw","Bergamot, pepper, cashmere wood, \"white amber crystals\"","Pink pepper PCP without the plastic."],
+  ["Ffern","Autumn 26","slight","glws","Lavender, immortelle, broom, hay, orris, cypriol, benzoin","Walking home across a heather moor under the moon, lavender in my pocket, hay smell still in my sweater."],
+  ["Toskovat","Generation Godard","slight","osf","Old cinema, sour candy, popcorn, cola, newspaper, labdanum","Sticky floors of an old art-house cinema."],
+  ["YLEM","Eye of God","full","sw","Oud, birch tar, styrax, cotton candy, labdanum, amber","Beautiful, and it hates me."]]},
+ {id:"neutral",title:"Neutral or mixed",compact:true,items:[
+  ["Etat Libre d'Orange","Hermann à mes Côtés me Paraissait une Ombre","none","gow","Galbanum, geosmin, incense, ambroxan, cedar",""],
+  ["Etat Libre d'Orange","Cologne","none","fc","Lemon, bergamot, mandarin, neroli, musk",""],
+  ["Jorum Studio","Risso","slight","glfw","Fir, cypress, pear, bitter orange, carrot seed, neroli, orange blossom, oleander, olive wood, ambrette",""],
+  ["Fischersund","No. 8","none","fgws","Rhubarb, spruce, birch leaf, fir, asphalt","A fresh walk down a street in Essen to a small lake in misty rain, and then just grapefruit."],
+  ["Mind Games","Castling","none","glc","Fig leaves, sea salt, iris, lotus, skin musk","Salty fig."],
+  ["Hellenist","À l'Ombre d'Artémis","none","flw","Blackcurrant, fig, rose, oakmoss, vetiver","A shady fig tree, pleasant and forgettable."],
+  ["House of Noya","Ocean's Luminescence","none","ol","Marine accords, sea salt, soft florals","Pleasant sea air, no story."],
+  ["Nasomatto","Fantomas","slight","ofw","Calamus, melon, metallic notes, cashmeran",""],
+  ["Clive Christian","C: Woody Leather","slight","wsl","Thyme, saffron, rose, leather, oud, tobacco, amber",""],
+  ["Sarah Baker","Riders","slight","gws","Grass, peach, hay, leather, metal tack, tobacco, amber",""],
+  ["Room 1015","Jasmine Freak","slight","lf","Mango, blackcurrant, jasmine, tuberose, ylang-ylang",""],
+  ["Sarah Baker","Year XOXO","slight","fcol","Green apple, ozone, paperback books, skin accord, vanilla","A succubus reading on a cloud, passively, gravitationally altering your life."],
+  ["Zoologist","Beaver Maple","unsure","c","Notes not logged yet","Way too sweet, not enough decadence."],
+  ["L'Entropiste","Dawn Whispers","full","cos","Amber, milk accord, ozonic citrus, white musk",""],
+  ["Imaginary Authors","Whispered Myths","full","fsw","Cantaloupe, honey, cedar, oud, salvaged shipwreck",""]]},
+ {id:"no",title:"Not for me",compact:true,items:[
+  ["Sãlum","Cocoyster","full","ocf","Marine notes, salt, oyster accord, coconut milk, ylang-ylang, amber, elemi, frankincense, vanilla",""],
+  ["Beaufort London","Sirenide","full","lo","Iris, water lily, lotus, anise, bitter almond, woodruff, ambergris, cedar, \"pinseal\"",""],
+  ["J-Scent","Ramune","none","fgc","Mint, lemon, raspberry, aldehydes, muguet, musk","Exactly like the soda."],
+  ["J-Scent","Hanamizake","none","flc","Ginjo sake, pear, apple, cherry blossom, rose, muguet, musk","Cloudy mountain pink sake."],
+  ["Hiram Green","Ultra","full","lsc","Neroli, narcissus, nectar, resins, leather, hay, tobacco",""],
+  ["Toskovat","Inexcusable Evil","full","osw","Gunpowder, iodine, blood accord, cypriol, concrete, incense",""],
+  ["Imaginary Authors","A City on Fire","slight","sf","Burnt match, cade, spikenard, dark berries, labdanum",""],
+  ["Fischersund","No. 23","unsure","sw","Licorice, cypress, fir, birch tar, ambergris","\"Straight asphalt.\""],
+  ["Bu Feng","Mountains beyond Clouds","unsure","ow","Airy, mineral, pale woods",""],
+  ["Atelier des Ors","Nuda Veritas","none","lc","Orange blossom, jasmine, osmanthus, ambroxan",""],
+  ["Une Nuit Nomade","Sun Bleached","none","lcs","Ambrette, tuberose, linen, vanilla, myrrh",""]]},
+ {id:"demeter",title:"Demeter minis, first sniffs",compact:true,items:[
+  ["Demeter","Thunderstorm","none","go","Single-note cologne","Delicious."],
+  ["Demeter","Earthworm","none","go","Single-note cologne","Delicious."],
+  ["Demeter","Firefly","none","go","Single-note cologne","Thunderstorm plus crickets."],
+  ["Demeter","Tomato","none","gf","Single-note cologne","The drydown is perfect tomato."],
+  ["Demeter","Kitten Fur","none","c","Single-note cologne","A bit too much like baby powder, but otherwise almost that smell."]]}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ICON={
+ g:['Green / herbal','<path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14z"/><path d="M5 19l7-7"/>'],
+ w:['Woods','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/>'],
+ f:['Fruit / citrus','<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3L6.3 17.7"/>'],
+ l:['Floral','<circle cx="12" cy="6.5" r="3"/><circle cx="17.5" cy="10.5" r="3"/><circle cx="15.5" cy="17" r="3"/><circle cx="8.5" cy="17" r="3"/><circle cx="6.5" cy="10.5" r="3"/><circle cx="12" cy="12" r="1.6"/>'],
+ c:['Creamy / skin','<path d="M12 3.5c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/>'],
+ s:['Smoke / resin','<path d="M9 21c-2.5-3 2.5-5 0-8.5s2.5-5 0-8.5M15 21c-2.5-3 2.5-5 0-8.5s2.5-5 0-8.5"/>'],
+ o:['Odd material','<path d="M13 2.5L4.5 14h6.5l-1 7.5L18.5 10H12z"/>']
+};
+const ico=(k,size)=>`<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k][1]}</svg>`;
+const famBar=f=>`<div class="famicons">${[...new Set(f)].map(k=>`<span class="fi" style="color:var(${FAM[k]})" title="${ICON[k][0]}">${ico(k,17)}<span class="sr">${ICON[k][0]}</span></span>`).join("")}</div>`;
+document.getElementById("fam-legend").innerHTML=Object.keys(ICON).map(k=>`<span style="color:var(${FAM[k]})">${ico(k,16)}<span style="color:var(--muted)">${ICON[k][0]}</span></span>`).join("");
+const TIERL={fav:"Favorite",hm:"Honorable",liked:"Liked",neutral:"Neutral",no:"Not for me",demeter:"First sniff · not ranked yet"};
+const TIEROVR={"Fantomas":"Unsure where it ranks","No. 8":"Liked the start, not the end","Year XOXO":"Neutral · reacted on 1 Dec, like it a little now","Fox in the Flowerbed":"Liked · too femme","Ramune":"Not for me · didn't like the smell","Hanamizake":"Not for me · fades ultra quick","Angel Dust":"Liked · Kill the Lights does it better","Chasing Ghosts":"Honorable · a friend's signature scent","Autumn 26":"Liked · full bottle","Steamed Rainbow":"Favorite · full bottle","Treffpunkt 8 Uhr":"Favorite · full bottle","Radio Bombay":"Favorite · full bottle","Molecule 01 + Ginger":"Favorite, I think","Fils de Dieu du Riz et des Agrumes":"Liked · good, but not as good as Chasing Ghosts","Sirenide":"Not for me · sets me off hard","Moonlight Samurai":"Liked · especially the drydown","Cologne":"Neutral · forgettable","Hermann à mes Côtés me Paraissait une Ombre":"Neutral · basic, forgotten right after smelling","Cocoyster":"Not for me · full reaction","Ultra":"Not for me · disliked immensely","Risso":"Reacted · smell not yet ranked","Silent Rain":"Honorable · super intense","Chinese Calligraphy":"Honorable · super intense"};
+const ALL=[];T.forEach(t=>t.items.forEach(it=>ALL.push({tier:t.id,b:it[0],n:it[1],r:it[2],f:it[3],notes:it[4],q:it[5]})));
+const SCENES=[
+ ["Out at night","Presence, power, a little danger.",["Treffpunkt 8 Uhr","Kill the Lights","Terror & Magnificence","Anarchist A_","Wasabi Klub","Angel Dust","Eye of God","Generation Godard"]],
+ ["Close enough to touch","Skin scents for people near me.",["Radio Bombay","The Ghost in the Shell","You or Someone Like You","Squid","White Rice","Sonic Flower","Debaser","Year XOXO","Kitten Fur"]],
+ ["Strange worlds","Built around something that doesn't belong in perfume.",["Micodelirio","Molecule 01 + Ginger","Moonlight Samurai","La Fin du Monde","Chinese Calligraphy","Silent Rain","Roasted Green Tea","The Ghost in the Shell","Flower Glyph","Anarchist A_","Wasabi Klub","Generation Godard","In Love with Everything","Bat","Squid","Fantomas","Inexcusable Evil"]],
+ ["Green and breathing","Grass, herbs, sap, steam.",["Cowboy Grass","Silent Rain","Steamed Rainbow","Treffpunkt 8 Uhr","Absinthe Boréale","Roasted Green Tea","You or Someone Like You","Jazmín Yucatán","Kill the Lights","Chasing Ghosts","No. 8","Fox in the Flowerbed","Orchid Mantis","Bois Imperial","Thunderstorm","Earthworm","Firefly","Tomato"]],
+ ["Fig, milk and fruit","Soft, juicy, a bit dissociated.",["Dambrosia","Fils de Dieu du Riz et des Agrumes","Debaser","You or Someone Like You","Jazmín Yucatán","Castling","À l'Ombre d'Artémis","Bat","Hanamizake","Ramune","In Love with Everything","White Rice"]],
+ ["Flowers, paused not closed","Strange, green or nocturnal flowers.",["Jazmín Yucatán","Orchid Mantis","Moon Bloom","Sonic Flower","Risso","À l'Ombre d'Artémis","Sirenide","Flower Glyph","Hanamizake","Jasmine Freak","Nuda Veritas","Sun Bleached","Ocean's Luminescence","Ultra","Fox in the Flowerbed"]],
+ ["Smoke","Herbal smoke yes, heavy resin no.",["Kill the Lights","Terror & Magnificence","Eye of God","A City on Fire","No. 23","Inexcusable Evil","Anarchist A_","C: Woody Leather","Riders"]]
+];
+const byName=n=>ALL.find(x=>x.n===n);
+const tierRank={fav:0,hm:1,liked:2,neutral:3,no:4,demeter:5};
+const card=x=>`<article class="card"><span class="rx"><i class="dot" style="background:var(${RX[x.r]})"></i>${RXL[x.r]}</span><span class="brand">${esc(x.b)}</span><span class="name">${esc(x.n)}</span><span class="tierpill t-${x.tier}">${TIEROVR[x.n]||TIERL[x.tier]}</span><span class="notes">${esc(x.notes)}</span>${x.q?`<span class="quote">${esc(x.q)}</span>`:""}${famBar(x.f)}</article>`;
+const group=(title,desc,items,compact)=>`<div class="tier${compact?" compact":""}"><div class="tier-head"><h3 style="font-size:22px">${esc(title)}</h3><span class="count">${items.length}</span>${desc?`<p>${esc(desc)}</p>`:""}</div><div class="grid">${items.map(card).join("")}</div></div>`;
+const NOTES={moods:"Scenes overlap: a perfume can live in several. Ranking shows as a small tag.",tiers:"My current ranking. It moves as I wear things more.",safety:"Grouped by how my body reacts, regardless of how much I like the smell.",houses:"Grouped by brand, since houses reuse their bases."};
+function render(v){
+  let html="";
+  if(v==="moods") html=SCENES.map(([t,d,names])=>group(t,d,names.map(byName).filter(Boolean).sort((a,b)=>tierRank[a.tier]-tierRank[b.tier]))).join("");
+  else if(v==="tiers") html=T.map(t=>group(t.title,"",ALL.filter(x=>x.tier===t.id),t.compact)).join("");
+  else if(v==="safety") html=[["none","No reaction","Wear freely, still at one or two sprays."],["unsure","Unsure",""],["slight","Slight reaction","Occasional, light, on clothes."],["full","Full reaction","Admire from a distance."]].map(([k,t,d])=>group(t,d,ALL.filter(x=>x.r===k).sort((a,b)=>tierRank[a.tier]-tierRank[b.tier]),true)).join("");
+  else {const hs=[...new Set(ALL.map(x=>x.b))].map(b=>[b,ALL.filter(x=>x.b===b)]).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));html=hs.map(([b,items])=>group(b,"",items.sort((a,c)=>tierRank[a.tier]-tierRank[c.tier]),true)).join("");}
+  document.getElementById("tiers").innerHTML=html;
+  document.getElementById("view-note").textContent=NOTES[v];
+  document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
+  try{localStorage.setItem("dossier-view",v)}catch(e){}
+}
+document.querySelectorAll(".views button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.v)));
+let start="moods";try{const s=localStorage.getItem("dossier-view");if(s&&NOTES[s])start=s}catch(e){}
+render(start);
+
+const L=[
+ ["Tobacco",2,3,0,"strong","Terror & Magnificence, Ultra; Woody Leather, Riders, Generation Godard"],
+ ["Labdanum / cistus",2,2,0,"strong","Terror & Magnificence, Eye of God; A City on Fire, Generation Godard"],
+ ["Oud",2,1,0,"strong","Eye of God, Whispered Myths; Woody Leather"],
+ ["Cypriol / nagarmotha",1,1,0,"moderate","Inexcusable Evil; Ffern Autumn 26"],
+ ["Melon",1,1,0,"moderate","Whispered Myths; Fantomas"],
+ ["Raspberry",0,3,2,"moderate","In Love with Everything, Fantomas, Micodelirio vs Ramune, Hanamizake"],
+ ["Amber accord",3,3,5,"moderate","Dawn Whispers, Eye of God, Cocoyster; Woody Leather, Riders, Angel Dust vs Ramune, No. 8, Ocean's, Fils de Dieu, Né il giorno"],
+ ["Heavy resin & smoke",3,1,2,"weak","Styrax, myrrh, birch tar, guaiac; Sun Bleached and Squid were fine"],
+ ["Blackcurrant",0,1,1,"weak","Jasmine Freak vs À l'Ombre d'Artémis: likely dose"]
+];
+const V={strong:["v-strong","avoid"],moderate:["v-mod","avoid"],weak:["v-weak","watch"]};
+document.getElementById("ledger").innerHTML=L.map(([m,f,s,n,v,who])=>{const t=f+s+n,w=x=>(x/t*100).toFixed(1)+"%";return `<tr><td><b>${esc(m)}</b><div class="note-sm">${esc(who)}</div></td><td class="n">${f||"·"}</td><td class="n">${s||"·"}</td><td class="n">${n||"·"}</td><td><div class="bar"><span style="width:${w(f)};background:var(--r-full)"></span><span style="width:${w(s)};background:var(--r-slight)"></span><span style="width:${w(n)};background:var(--r-none)"></span></div></td><td><span class="verdict ${V[v][0]}">${v} · ${V[v][1]}</span></td></tr>`}).join("");
+
+document.getElementById("cleared").innerHTML=["Ambroxan / Orcanox","Iso E Super","Musks","Cashmeran","Aldehydes","Incense","Animalic notes","Marine & ozone","Coconut","Earth & mineral","Elemi","Patchouli","Honey"].map(x=>`<span class="chip"><i class="dot" style="background:var(--r-none)"></i>${esc(x)}</span>`).join("");
+
+const H=[
+ ["D.S. & Durga",["none","none","none","none","unsure"]],
+ ["Zoologist",["none","none","none","unsure"]],
+ ["Etat Libre d'Orange",["none","none","none","none","none","none","none"]],
+ ["J-Scent",["none","none","none"]],
+ ["Demeter",["none","none","none","none","none"]],
+ ["Room 1015",["none","none","slight"]],
+ ["Fischersund",["none","unsure"]],
+ ["Hiram Green",["none","full"]],
+ ["Sarah Baker",["slight","slight"]],
+ ["Imaginary Authors",["none","slight","slight","full"]],
+ ["Nasomatto",["slight","slight"]],
+ ["Toskovat",["slight","slight","full"]],
+ ["Beaufort London",["full","full"]]
+];
+document.getElementById("houses").innerHTML=H.map(([b,r])=>{const bad=r.filter(x=>x==="slight"||x==="full").length;return `<span><b>${esc(b)}</b></span><div class="pips">${r.map(x=>`<i class="pip" style="background:var(${RX[x]})" title="${x}"></i>`).join("")}</div><span class="ratio">${bad}/${r.length} reacted</span>`}).join("");
+
+const chip=(n,c)=>`<span class="chip">${c?`<i class="dot" style="background:var(${c})"></i>`:""}${esc(n)}</span>`;
+document.getElementById("q-bottles").innerHTML=["Roasted Green Tea","You or Someone Like You","Jazmín Yucatán","The Ghost in the Shell"].map(n=>chip(n,"--r-none")).join("");
+document.getElementById("q-box1").innerHTML=["Profumum Roma Ichnusa"].map(n=>chip(n)).join("");
+document.getElementById("q-box2").innerHTML=["Gritti Beyond the Wall","Jorum Studio Pony Boy"].map(n=>chip(n)).join("");
+document.getElementById("q-next").innerHTML=chip("D.S. & Durga Big Sur Eucalyptus");
+const TRY=[
+ ["Wet earth, paper and ink",["CB I Hate Perfume Black March","Fueguia 1833 Biblioteca de Babel","19-69 Invisible Post","Comme des Garçons Odeur 71","Maison Margiela When the Rain Stops","Lush Gorilla The Smell of Weather Turning"]],
+ ["Safe houses",["Zoologist Koala","J-Scent Sumo Wrestler","Etat Libre d'Orange Sous le Pont Mirabeau","D.S. & Durga I Don't Know What","D.S. & Durga Brown Flowers","Almost Human Dear Future (dab first)"]],
+ ["Ghosts and strange worlds",["Stora Skuggan Hexensalbe","Stora Skuggan sample set","Heretic Shadow People","Heretic Doppelgänger","Heretic Spectral Grace","Heretic Voodoo Lily","Heretic Cactus Abduction","Wienerblut Unheimlich","19-69 San Pedro","27 87 Sónar"]],
+ ["For home",["D.S. & Durga Pasta Water candle","D.S. & Durga Concrete After Lightning candle","D.S. & Durga Portable Xmas Tree candle"]]
+];
+document.getElementById("q-try").innerHTML=TRY.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>chip(n)).join("")}</div></div>`).join("");
+document.getElementById("q-box3").innerHTML=["Fischersund Útilykt"].map(n=>chip(n)).join("");
+document.getElementById("q-demeter").innerHTML=["Dirt","Wet Garden","Grass","Petrichor","Snow","Holy Water","Paperback","Frozen Margarita","Egg Nog roll-on (free)"].map(n=>chip(n)).join("");
+document.getElementById("q-florals").innerHTML=["Liis Studied","Zoologist Toucan","Zoologist Snowy Owl"].map(n=>chip(n)).join("");
+</script>
+
+</body></html>
