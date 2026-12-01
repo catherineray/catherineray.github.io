@@ -104,6 +104,7 @@ h2 .left { font: 700 13px var(--mono); text-transform: none; letter-spacing: 0; 
     <button class="tbtn" id="t-math" data-t="math" type="button" style="--tc:var(--lilac)">Pure math <span class="n"></span></button>
     <button class="tbtn" id="t-art" data-t="art" type="button" style="--tc:var(--orange)">Art <span class="n"></span></button>
     <button class="tbtn" id="t-book" data-t="book" type="button" style="--tc:var(--pink)">Book <span class="n"></span></button>
+    <button class="tbtn" id="t-todo" data-t="todo" type="button" style="--tc:var(--cyan)">To do <span class="n"></span></button>
   </div>
 
   <div class="meter" aria-live="polite">
@@ -253,6 +254,12 @@ const APPS = [
   { id:'zku', t:'art', due:null, c:'var(--yellow)', name:'ZK/U', city:'Berlin', meta:'open calls, date unknown', slots:[
     ['Find the call', 'zku-berlin.org', 0], ['Submitted', '', 0] ] },
 
+  // ---------- To do (small tasks) ----------
+  { id:'todo-guchuan-talk', t:'todo', due:'2026-12-07', c:'var(--cyan)', name:'Watch Guchuan\'s talk recording', city:'', meta:'look at the recording by next week', slots:[
+    ['Watched it', '', 0] ] },
+  { id:'todo-japan-email', t:'todo', due:'2026-12-07', c:'var(--yellow)', name:'Respond to the Japan email', city:'', meta:'reply to the email from Japan', slots:[
+    ['Replied', '', 0] ] },
+
   // ---------- Book (first novel) ----------
   { id:'disquiet', t:'book', due:'2026-12-15', c:'var(--cyan)', name:'Disquiet', city:'Lisbon', href:'https://disquietinternational.org/apply-now/',
     meta:'International Literary Program · 27 June to 9 July 2027 · general applications close 15 December · a workshop, you pay travel and stay', slots:[
@@ -287,7 +294,7 @@ const inPile = a => (a.sent || finished(a)) && a.id !== hold;
 
 const STICKERS = ['✿', '★', '♥', '✦', '☺', '✌'];
 const CHEERS = ['let\'s go', 'warming up', 'ooh look at you', 'halfway, babe', 'so close', 'unstoppable', 'ALL DONE, legend'];
-const TRACKS = { bio: 'Bio', math: 'Pure math', art: 'Art', book: 'Book', try: 'Want to try' };
+const TRACKS = { bio: 'Bio', math: 'Pure math', art: 'Art', book: 'Book', todo: 'To do', try: 'Want to try' };
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 const today = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
