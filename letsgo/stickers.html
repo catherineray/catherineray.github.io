@@ -269,6 +269,12 @@ const APPS = [
     ['Questions written', '', 0], ['Sent', '', 0] ] },
   { id:'todo-harvard-reply', t:'todo', due:'2026-12-07', c:'var(--lilac)', name:'Respond to the Harvard thing', city:'', meta:'reply about the Harvard thing', slots:[
     ['Replied', '', 0] ] },
+  { id:'todo-modeling-intro', t:'math', due:null, c:'var(--pink)', name:'Rewrite the Modeling intro', city:'', meta:'Modeling paper · new introduction', slots:[
+    ['Rewritten', '', 0] ] },
+  { id:'todo-html-arxiv', t:'math', due:null, c:'var(--cyan)', name:'Turn the HTML page into an arXiv paper', city:'', meta:'from the page to a LaTeX paper on arXiv', slots:[
+    ['LaTeX built', '', 0], ['Posted on arXiv', '', 0] ] },
+  { id:'todo-modeling-resubmit', t:'math', due:null, c:'var(--green)', name:'Resubmit the Modeling paper', city:'', meta:'Modeling paper · after the new intro', slots:[
+    ['Resubmitted', '', 0] ] },
 
   // ---------- Book (first novel) ----------
   { id:'disquiet', t:'book', due:'2026-12-15', c:'var(--cyan)', name:'Disquiet', city:'Lisbon', href:'https://disquietinternational.org/apply-now/',
@@ -287,6 +293,8 @@ const APPS = [
 
 // Want to try: fun things, no deadline. Same card shape as APPS, shown in their own section whatever the track filter says.
 const WANT = [
+  { id:'try-eisenstein-page', t:'try', c:'var(--yellow)', name:'Rewrite the Eisenstein genus page', city:'', meta:'for funsies',
+    slots:[ ['Rewritten', '', 0] ] },
   { id:'try-perfume', t:'try', c:'var(--pink)', name:'Experimental Perfume Club: online courses', city:'online', href:'https://experimentalperfumeclub.com/pages/online-courses',
     meta:'perfume making courses to take from home', slots:[ ['Pick a course', '', 0], ['Tried it', '', 0] ] },
   { id:'try-perfume-books', t:'try', c:'var(--lilac)', name:'Karen Gilbert: top 10 recommended perfume books', city:'online', href:'https://www.karengilbert.co.uk/top-10-recommended-perfume-books',
