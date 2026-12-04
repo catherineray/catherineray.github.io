@@ -101,6 +101,7 @@ ul.clean li{display:flex;gap:8px;align-items:baseline}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .scent footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:16px}
 
+.scent .chip{display:inline-flex;font-family:var(--body);font-size:12.5px;letter-spacing:normal;text-transform:none;color:var(--ink);border:1px solid var(--line);background:var(--paper);padding:2px 9px}
 /* the dossier fills the whole area next to the rail, always black */
 body:has(.scent){background:#111413}
 .site-main:has(.scent) #main.container{max-width:none;padding:0 32px}
@@ -151,12 +152,14 @@ body:has(.scent){background:#111413}
   <h2>In the queue</h2>
   <div class="queue">
     <div class="panel"><h3>Full-bottle shortlist</h3><p class="note-sm">Favorites I want in a full bottle. Already own Steamed Rainbow, Treffpunkt 8 Uhr, Radio Bombay, Ffern Autumn 26, Spiritica Weona and Suscepto, and Sorcinelli Ruah.</p><div class="chips" id="q-bottles"></div></div>
-    <div class="panel"><h3>Ordered: box one</h3><div class="chips" id="q-box1"></div></div>
-    <div class="panel"><h3>Ordered: box two</h3><div class="chips" id="q-box2"></div></div>
-    <div class="panel"><h3>Ordered: box three</h3><div class="chips" id="q-box3"></div></div>
-    <div class="panel"><h3>Ordered: Etat Libre d'Orange discovery kit</h3><p class="note-sm">About 20 vials, contents vary.</p><div class="chips" id="q-eldo"></div></div>
-    <div class="panel"><h3>In the cart: Parfinity box four</h3><div class="chips" id="q-box4"></div></div>
-    <div class="panel"><h3>Ordered: Demeter minis</h3><p class="note-sm">Low-concentration colognes. One a day, on a sleeve.</p><div class="chips" id="q-demeter"></div></div>
+    <div class="panel" style="grid-column:1/-1"><h3>Boxes on the way</h3><div style="display:flex;flex-direction:column;gap:10px">
+      <div><p class="note-sm" style="margin-bottom:4px">Box one</p><div class="chips" id="q-box1"></div></div>
+      <div><p class="note-sm" style="margin-bottom:4px">Box two</p><div class="chips" id="q-box2"></div></div>
+      <div><p class="note-sm" style="margin-bottom:4px">Box three</p><div class="chips" id="q-box3"></div></div>
+      <div><p class="note-sm" style="margin-bottom:4px">Etat Libre d'Orange discovery kit (about 20 vials, contents vary)</p><div class="chips" id="q-eldo"></div></div>
+      <div><p class="note-sm" style="margin-bottom:4px">Parfinity box four (in the cart)</p><div class="chips" id="q-box4"></div></div>
+      <div><p class="note-sm" style="margin-bottom:4px">Demeter minis (low-concentration colognes, one a day, on a sleeve)</p><div class="chips" id="q-demeter"></div></div>
+    </div></div>
     <div class="panel"><h3>Next up</h3><p class="note-sm">More eucalyptus, after Absinthe Boréale.</p><div class="chips" id="q-next"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>To try</h3><div id="q-try" style="display:flex;flex-direction:column;gap:10px"></div></div>
     <div class="panel"><h3>Florals, parked until December</h3><div class="chips" id="q-florals"></div></div>
@@ -308,13 +311,13 @@ let start="tiers";try{const s=localStorage.getItem("dossier-view-v2");if(s&&NOTE
 render(start);
 
 const chip=(n,c)=>`<span class="chip">${c?`<i class="dot" style="background:var(${c})"></i>`:""}${esc(n)}</span>`;
-document.getElementById("q-bottles").innerHTML=["Roasted Green Tea","You or Someone Like You","Jazmín Yucatán","The Ghost in the Shell"].map(n=>chip(n,"--r-none")).join("");
+document.getElementById("q-bottles").innerHTML=["Roasted Green Tea","You or Someone Like You"].map(n=>chip(n,"--r-none")).join("");
 document.getElementById("q-box1").innerHTML=["Profumum Roma Ichnusa"].map(n=>chip(n)).join("");
 document.getElementById("q-box2").innerHTML=["Gritti Beyond the Wall","Jorum Studio Pony Boy"].map(n=>chip(n)).join("");
 document.getElementById("q-next").innerHTML=chip("D.S. & Durga Big Sur Eucalyptus");
 const TRY=[
  ["Wet earth, paper and ink",["CB I Hate Perfume Black March","Fueguia 1833 Biblioteca de Babel","19-69 Invisible Post","Comme des Garçons Odeur 71","Comme des Garçons Odeur 53","Byredo M/Mink (ink)","Maison Margiela When the Rain Stops","Lush Gorilla The Smell of Weather Turning"]],
- ["Houses I trust",["Zoologist Koala","Zoologist Rabbit","Zoologist Panda","Etat Libre d'Orange Sous le Pont Mirabeau","D.S. & Durga I Don't Know What","D.S. & Durga Brown Flowers","Almost Human Dear Future"]],
+ ["Houses I trust",["Zoologist T-Rex","Zoologist Moth","Zoologist Koala","Zoologist Rabbit","Zoologist Panda","Etat Libre d'Orange Sous le Pont Mirabeau","D.S. & Durga I Don't Know What","D.S. & Durga Brown Flowers","Almost Human Dear Future"]],
  ["Ghosts and strange worlds",["Stora Skuggan Hexensalbe","Stora Skuggan sample set","Heretic Shadow People","Heretic Doppelgänger","Heretic Spectral Grace","Heretic Voodoo Lily","Heretic Cactus Abduction","Wienerblut Unheimlich","19-69 San Pedro","27 87 Sónar","Stora Skuggan Silphium","L'Artisan Parfumeur Dzongkha","Sarah Baker Prism Head","Ephemeral Dyadic Another World","Ephemeral Dyadic Dark Dreams"]],
  ["States of mind",["Heretic Doppelgänger (depersonalization)","Wienerblut Unheimlich (the uncanny)","Etat Libre d'Orange Exit the King (in the kit)","Etat Libre d'Orange She Was an Anomaly (in the kit)","Folie à Plusieurs (look up notes first)","Moth & Rabbit Melancholia"]],
  ["For home",["D.S. & Durga Pasta Water candle","D.S. & Durga Concrete After Lightning candle","D.S. & Durga Portable Xmas Tree candle"]]

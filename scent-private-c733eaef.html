@@ -374,13 +374,13 @@ const H=[
 document.getElementById("houses").innerHTML=H.map(([b,r])=>{const bad=r.filter(x=>x==="slight"||x==="full").length;return `<span><b>${esc(b)}</b></span><div class="pips">${r.map(x=>`<i class="pip" style="background:var(${RX[x]})" title="${x}"></i>`).join("")}</div><span class="ratio">${bad}/${r.length} reacted</span>`}).join("");
 
 const chip=(n,c)=>`<span class="chip">${c?`<i class="dot" style="background:var(${c})"></i>`:""}${esc(n)}</span>`;
-document.getElementById("q-bottles").innerHTML=["Roasted Green Tea","You or Someone Like You","Jazmín Yucatán","The Ghost in the Shell"].map(n=>chip(n,"--r-none")).join("");
+document.getElementById("q-bottles").innerHTML=["Roasted Green Tea","You or Someone Like You"].map(n=>chip(n,"--r-none")).join("");
 document.getElementById("q-box1").innerHTML=["Profumum Roma Ichnusa"].map(n=>chip(n)).join("");
 document.getElementById("q-box2").innerHTML=["Gritti Beyond the Wall","Jorum Studio Pony Boy"].map(n=>chip(n)).join("");
 document.getElementById("q-next").innerHTML=chip("D.S. & Durga Big Sur Eucalyptus");
 const TRY=[
  ["Wet earth, paper and ink",["CB I Hate Perfume Black March","Fueguia 1833 Biblioteca de Babel","19-69 Invisible Post","Comme des Garçons Odeur 71","Comme des Garçons Odeur 53","Byredo M/Mink (ink; dab first)","Maison Margiela When the Rain Stops","Lush Gorilla The Smell of Weather Turning"]],
- ["Safe houses",["Zoologist Koala (amber base; dab first)","Zoologist Rabbit","Zoologist Panda (amber heart; dab first)","Etat Libre d'Orange Sous le Pont Mirabeau","D.S. & Durga I Don't Know What","D.S. & Durga Brown Flowers","Almost Human Dear Future (dab first)"]],
+ ["Safe houses",["Zoologist T-Rex (look up notes first)","Zoologist Moth (look up notes first)","Zoologist Koala (amber base; dab first)","Zoologist Rabbit","Zoologist Panda (amber heart; dab first)","Etat Libre d'Orange Sous le Pont Mirabeau","D.S. & Durga I Don't Know What","D.S. & Durga Brown Flowers","Almost Human Dear Future (dab first)"]],
  ["Ghosts and strange worlds",["Stora Skuggan Hexensalbe","Stora Skuggan sample set","Heretic Shadow People","Heretic Doppelgänger","Heretic Spectral Grace","Heretic Voodoo Lily","Heretic Cactus Abduction","Wienerblut Unheimlich","19-69 San Pedro","27 87 Sónar","Stora Skuggan Silphium","L'Artisan Parfumeur Dzongkha (dab first)","Sarah Baker Prism Head (dab first)","Ephemeral Dyadic Another World","Ephemeral Dyadic Dark Dreams"]],
  ["States of mind",["Heretic Doppelgänger (depersonalization)","Wienerblut Unheimlich (the uncanny)","Etat Libre d'Orange Exit the King (in the kit)","Etat Libre d'Orange She Was an Anomaly (in the kit)","Folie à Plusieurs (look up notes first)","Moth & Rabbit Melancholia (dab only)"]],
  ["For home",["D.S. & Durga Pasta Water candle","D.S. & Durga Concrete After Lightning candle","D.S. & Durga Portable Xmas Tree candle"]]
