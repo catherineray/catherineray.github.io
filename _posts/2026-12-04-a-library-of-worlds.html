@@ -188,7 +188,7 @@ const T=[
   ["J-Scent","Roasted Green Tea","","gcow","Hojicha, steamed milk, peanut, coconut, dried kelp, jasmine tea, mint, iris, cedar","Creamy rich roasted tea - peanut butter and kelp in the mouth melting variety."],
   ["Zoologist","Orchid Mantis","","glw","Dewy green, pear, basil, orchid, jasmine, vetiver",""],
   ["Spiritica","Erzsébet","","so","Notes not logged yet","The most intense story of blood and evil and gorgeous obsession."],
-  ["Spiritica","Weona","","fgo","Blueberry, maqui, pineapple, grapefruit, glacial sea breeze, maritime pine, icy ocean, lavender, \"boiling lava\", aquatic musk, cypress, ambergris, sandalwood","Smells like a manic episode: the sea breeze crashing into volcanic eruption."],
+  ["Spiritica","Weona","","fgo","Blueberry, maqui, pineapple, grapefruit, glacial sea breeze, maritime pine, icy ocean, lavender, \"boiling lava\", aquatic musk, cypress, ambergris, sandalwood","Smells like a manic episode: the tempestuous sea crashing into volcanic eruption."],
   ["Escentric Molecules","Molecule 01 + Ginger","","fwo","Iso E Super, ginger",""],
   ["Gritti","Kill the Lights","","gsw","Davana, juniper, artemisia, leather, hay, guaiac, birch tar","Powerful, stepping between layers of reality in an Appalachian hay barn."],
   ["Etat Libre d'Orange","The Ghost in the Shell","","oflcg","Aqual, yuzu, jasmine, milky skin accord, moss, Orcanox","A cyborg situationship stepping out of the shower."],
@@ -311,7 +311,7 @@ let start="tiers";try{const s=localStorage.getItem("dossier-view-v2");if(s&&NOTE
 render(start);
 
 const chip=(n,c)=>`<span class="chip">${c?`<i class="dot" style="background:var(${c})"></i>`:""}${esc(n)}</span>`;
-document.getElementById("q-bottles").innerHTML=["Roasted Green Tea","You or Someone Like You"].map(n=>chip(n,"--r-none")).join("");
+document.getElementById("q-bottles").innerHTML=["Micodelirio","Squid","Roasted Green Tea","You or Someone Like You"].map(n=>chip(n,"--r-none")).join("");
 document.getElementById("q-box1").innerHTML=["Profumum Roma Ichnusa"].map(n=>chip(n)).join("");
 document.getElementById("q-box2").innerHTML=["Gritti Beyond the Wall","Jorum Studio Pony Boy"].map(n=>chip(n)).join("");
 document.getElementById("q-next").innerHTML=chip("D.S. & Durga Big Sur Eucalyptus");
@@ -319,8 +319,7 @@ const TRY=[
  ["Wet earth, paper and ink",["CB I Hate Perfume Black March","Fueguia 1833 Biblioteca de Babel","19-69 Invisible Post","Comme des Garçons Odeur 71","Comme des Garçons Odeur 53","Byredo M/Mink (ink)","Maison Margiela When the Rain Stops","Lush Gorilla The Smell of Weather Turning"]],
  ["Houses I trust",["Zoologist T-Rex","Zoologist Moth","Zoologist Koala","Zoologist Rabbit","Zoologist Panda","Etat Libre d'Orange Sous le Pont Mirabeau","D.S. & Durga I Don't Know What","D.S. & Durga Brown Flowers","Almost Human Dear Future"]],
  ["Ghosts and strange worlds",["Stora Skuggan Hexensalbe","Stora Skuggan sample set","Heretic Shadow People","Heretic Doppelgänger","Heretic Spectral Grace","Heretic Voodoo Lily","Heretic Cactus Abduction","Wienerblut Unheimlich","19-69 San Pedro","27 87 Sónar","Stora Skuggan Silphium","L'Artisan Parfumeur Dzongkha","Sarah Baker Prism Head","Ephemeral Dyadic Another World","Ephemeral Dyadic Dark Dreams"]],
- ["States of mind",["Heretic Doppelgänger (depersonalization)","Wienerblut Unheimlich (the uncanny)","Etat Libre d'Orange Exit the King (in the kit)","Etat Libre d'Orange She Was an Anomaly (in the kit)","Folie à Plusieurs (look up notes first)","Moth & Rabbit Melancholia"]],
- ["For home",["D.S. & Durga Pasta Water candle","D.S. & Durga Concrete After Lightning candle","D.S. & Durga Portable Xmas Tree candle"]]
+ ["States of mind",["Heretic Doppelgänger (depersonalization)","Wienerblut Unheimlich (the uncanny)","Etat Libre d'Orange Exit the King (in the kit)","Etat Libre d'Orange She Was an Anomaly (in the kit)","Folie à Plusieurs (look up notes first)","Moth & Rabbit Melancholia"]]
 ];
 document.getElementById("q-try").innerHTML=TRY.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>chip(n)).join("")}</div></div>`).join("");
 document.getElementById("q-box3").innerHTML=["Fischersund Útilykt"].map(n=>chip(n)).join("");
