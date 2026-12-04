@@ -47,6 +47,8 @@ My first play, *Impaction*, was performed in LA as part of *Nothing to See Here*
 
 **Sick Creature:** *(Lying on their side, crying slightly, breathing labored.)*
 
+![MC stands in red and blue light, staring at the Sick Creature curled on the floor, with the audience seated all around](/images/impaction/impaction-scene-one.jpg)
+
 **MC:** *(Backs up slowly and sinks down next to the phone without looking at it, still staring at Sick Creature. Tension slowly builds. Through shaky breaths, holding back tears, dials.)* "Hi, does your clinic offer the procedure?"
 
 **Voice on the phone:** *(Disappointed)* "Ah, I see. Okay, thank you."
@@ -192,6 +194,7 @@ My first play, *Impaction*, was performed in LA as part of *Nothing to See Here*
   .ribbon-ending[hidden] { display: none; }
   .ribbon-ending.yellow { box-shadow: 8px 8px 0 var(--yellow); }
   .ribbon-ending.pink   { box-shadow: 8px 8px 0 var(--pink-soft); }
+  .ribbon-photo { display: block; width: 100%; height: auto; margin: 1.25rem 0; }
   .ribbon-ending h4 {
     font-family: 'Archivo Black', 'Helvetica Neue', Impact, sans-serif;
     margin-top: 0;
@@ -208,6 +211,8 @@ My first play, *Impaction*, was performed in LA as part of *Nothing to See Here*
     <button type="button" class="ribbon-btn yellow" aria-expanded="false" aria-controls="ending-yellow">YELLOW</button>
     <button type="button" class="ribbon-btn pink" aria-expanded="false" aria-controls="ending-pink">PINK</button>
   </div>
+
+  <img class="ribbon-photo" src="/images/impaction/impaction-ribbons.jpg" alt="MC kneels on the stage floor, holding the pink and yellow ribbons">
 
   <div id="ending-yellow" class="ribbon-ending yellow" hidden>
     <h4>The audience chose yellow</h4>
