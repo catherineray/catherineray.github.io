@@ -182,8 +182,8 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
   <h2>In the queue</h2>
   <div class="queue">
     <div class="panel" style="grid-column:1/-1"><h3>On the way</h3><div id="q-onway" style="display:flex;flex-direction:column;gap:10px"></div></div>
+    <div class="panel" style="grid-column:1/-1"><h3>Raw Materials Wishlist</h3><div id="q-raw" style="display:flex;flex-direction:column;gap:12px"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>To try</h3><div id="q-try" style="display:flex;flex-direction:column;gap:10px"></div></div>
-    <div class="panel" style="grid-column:1/-1"><h3>Raw materials wishlist</h3><p class="note-sm">Perfume lab shopping.</p><div id="q-raw" style="display:flex;flex-direction:column;gap:12px"></div></div>
     <div class="panel"><h3>Full-bottle shortlist</h3><div class="chips" id="q-bottles"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>Sample sets</h3><div id="q-sets" style="display:flex;flex-direction:column;gap:10px"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>Groups</h3><p class="note-sm">Perfumes connected by a shared material or story.</p><div id="q-groups" style="display:flex;flex-direction:column;gap:10px"></div></div>
@@ -379,7 +379,7 @@ const H=[
 document.getElementById("houses").innerHTML=H.map(([b,r])=>{const bad=r.filter(x=>x==="slight"||x==="full").length;return `<span><b>${esc(b)}</b></span><div class="pips">${r.map(x=>`<i class="pip" style="background:var(${RX[x]})" title="${x}"></i>`).join("")}</div><span class="ratio">${bad}/${r.length} reacted</span>`}).join("");
 
 const chip=(n,c)=>`<span class="chip">${c?`<i class="dot" style="background:var(${c})"></i>`:""}${esc(n)}</span>`;
-document.getElementById("q-bottles").innerHTML=[["Squid","--r-none"],["Roasted Green Tea","--r-none"],["You or Someone Like You","--r-none"],["Moonlight Samurai","--r-none"],["King Cobra","--r-none"],["Bois Imperial","--r-none"],["Silent Rain","--r-none"],["Jazmín Yucatán","--r-none"],["The Ghost in the Shell","--r-none"],["Micodelirio","--r-slight"]].map(([n,c])=>chip(n,c)).join("");
+document.getElementById("q-bottles").innerHTML=[["Squid","--r-none"],["Silent Rain","--r-none"],["You or Someone Like You","--r-none"]].map(([n,c])=>chip(n,c)).join("");
 const TRY=[
  ["Next to try",["D.S. & Durga Big Sur Eucalyptus","Liis Studied","Zoologist Toucan","Zoologist Snowy Owl"]],
  ["New finds",["Agar Olfactory (agar can mean agarwood, which is oud: check notes first)"]],

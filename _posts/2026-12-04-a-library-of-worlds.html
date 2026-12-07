@@ -152,8 +152,8 @@ body:has(.scent){background:#111413}
   <h2>In the queue</h2>
   <div class="queue">
     <div class="panel" style="grid-column:1/-1"><h3>On the way</h3><div id="q-onway" style="display:flex;flex-direction:column;gap:10px"></div></div>
+    <div class="panel" style="grid-column:1/-1"><h3>Raw Materials Wishlist</h3><div id="q-raw" style="display:flex;flex-direction:column;gap:12px"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>To try</h3><div id="q-try" style="display:flex;flex-direction:column;gap:10px"></div></div>
-    <div class="panel" style="grid-column:1/-1"><h3>Raw materials wishlist</h3><p class="note-sm">Perfume lab shopping.</p><div id="q-raw" style="display:flex;flex-direction:column;gap:12px"></div></div>
     <div class="panel"><h3>Full-bottle shortlist</h3><div class="chips" id="q-bottles"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>Sample sets</h3><div id="q-sets" style="display:flex;flex-direction:column;gap:10px"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>Groups</h3><p class="note-sm">Perfumes connected by a shared material or story.</p><div id="q-groups" style="display:flex;flex-direction:column;gap:10px"></div></div>
@@ -314,7 +314,7 @@ let start="tiers";try{const s=localStorage.getItem("dossier-view-v2");if(s&&NOTE
 render(start);
 
 const chip=(n,c)=>`<span class="chip">${c?`<i class="dot" style="background:var(${c})"></i>`:""}${esc(n)}</span>`;
-document.getElementById("q-bottles").innerHTML=["Squid", "Roasted Green Tea", "You or Someone Like You", "Moonlight Samurai", "King Cobra", "Bois Imperial", "Silent Rain", "Jazmín Yucatán", "The Ghost in the Shell", "Micodelirio"].map(n=>chip(n)).join("");
+document.getElementById("q-bottles").innerHTML=["Squid","Silent Rain","You or Someone Like You"].map(n=>chip(n)).join("");
 const TRY=[
  ["Next to try",["D.S. & Durga Big Sur Eucalyptus","Liis Studied","Zoologist Toucan","Zoologist Snowy Owl"]],
  ["New finds",["Agar Olfactory"]],
