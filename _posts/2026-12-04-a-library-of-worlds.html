@@ -304,6 +304,8 @@ const SCENES=[
 const byName=n=>ALL.find(x=>x.n===n);
 const tierRank={fav:0,hm:1,liked:2,neutral:3,no:4,demeter:5};
 const full=x=>(x.q?2:0)+(x.notes&&!/not logged|Single-note/.test(x.notes)?1:0);
+// entries without my own line always go last; Favorites otherwise keep my order
+const byQuote=(a,b)=>(a.q?0:1)-(b.q?0:1);
 const byFull=(a,b)=>full(b)-full(a);
 const byFullTier=(a,b)=>full(b)-full(a)||tierRank[a.tier]-tierRank[b.tier];
 const card=x=>`<article class="card"><span class="brand">${esc(x.b)}</span><span class="name">${esc(x.n)}</span><span class="tierpill t-${x.tier}">${TIEROVR[x.n]||TIERL[x.tier]}</span><span class="notes">${esc(x.notes)}</span>${x.q?`<span class="quote">${esc(x.q)}</span>`:""}${famBar(x.f)}</article>`;
@@ -312,7 +314,7 @@ const NOTES={moods:"Scenes overlap: a perfume can live in several. Ranking shows
 function render(v){
   let html="";
   if(v==="moods") html=SCENES.map(([t,d,names])=>group(t,d,names.map(byName).filter(Boolean).sort(byFullTier))).join("");
-  else if(v==="tiers") html=T.map(t=>group(t.title,"",t.id==="fav"?ALL.filter(x=>x.tier===t.id):ALL.filter(x=>x.tier===t.id).sort(byFull),t.compact)).join("");
+  else if(v==="tiers") html=T.map(t=>group(t.title,"",t.id==="fav"?ALL.filter(x=>x.tier===t.id).sort(byQuote):ALL.filter(x=>x.tier===t.id).sort(byFull),t.compact)).join("");
   else {const hs=[...new Set(ALL.map(x=>x.b))].map(b=>[b,ALL.filter(x=>x.b===b)]).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));html=hs.map(([b,items])=>group(b,"",items.sort(byFullTier),true)).join("");}
   document.getElementById("tiers").innerHTML=html;
   document.getElementById("view-note").textContent=NOTES[v];
