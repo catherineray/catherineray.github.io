@@ -223,7 +223,11 @@ const T=[
   ["d'Annam","White Rice","","cwl","Rice, pandan, orris, jasmine, tonka, white musk","Opening the rice cooker to fresh jasmine rice, ready to eat."],
   ["Fugazzi","Angel Dust","","fcw","Bergamot, pepper, cashmere wood, \"white amber crystals\"","Pink pepper PCP without the plastic."],
   ["Toskovat","Generation Godard","","osf","Old cinema, sour candy, popcorn, cola, newspaper, labdanum","Sticky floors of an old art-house cinema."],
-  ["YLEM","Eye of God","","sw","Oud, birch tar, styrax, cotton candy, labdanum, amber","Beautiful, and it hates me."]]},
+  ["YLEM","Eye of God","","sw","Oud, birch tar, styrax, cotton candy, labdanum, amber","Beautiful, and it hates me."],
+  ["Demeter","Thunderstorm","","go","Single-note cologne","Delicious."],
+  ["Demeter","Earthworm","","go","Single-note cologne","Delicious."],
+  ["Demeter","Firefly","","go","Single-note cologne","Thunderstorm plus crickets."],
+  ["Demeter","Tomato","","gf","Single-note cologne","The drydown is perfect tomato."]]},
  {id:"neutral",title:"Neutral or mixed",compact:true,items:[
   ["Nasomatto","Narcotic Venus","","lo","Undisclosed (Nasomatto never lists notes); heady white florals",""],
   ["Etat Libre d'Orange","She Was an Anomaly","","lc","Green tangerine, iris, fresh white floral accord, musk, sandalwood, Amberfix","Really subtle and difficult to smell."],
@@ -245,7 +249,8 @@ const T=[
   ["Sarah Baker","Year XOXO","","fcol","Green apple, ozone, paperback books, skin accord, vanilla","A succubus reading on a cloud, passively, gravitationally altering your life."],
   ["Zoologist","Beaver Maple","","cw","Blue water lily, neroli, carrot, maple accord, vetiver, Peru balsam, cedar, vanilla, cocoa shell, castoreum, sandalwood, patchouli","Way too sweet, not enough decadence."],
   ["L'Entropiste","Dawn Whispers","","cos","Amber, milk accord, ozonic citrus, white musk",""],
-  ["Imaginary Authors","Whispered Myths","","fsw","Cantaloupe, honey, cedar, oud, salvaged shipwreck",""]]},
+  ["Imaginary Authors","Whispered Myths","","fsw","Cantaloupe, honey, cedar, oud, salvaged shipwreck",""],
+  ["Demeter","Kitten Fur","","c","Single-note cologne","A bit too much like baby powder, but otherwise almost that smell."]]},
  {id:"no",title:"Not for me",compact:true,items:[
   ["Filippo Sorcinelli","Ruah","","fow","Bergamot, lemon, marine notes, Calone, elemi, immortelle, Ambroxan, patchouli, cedar",""],
   ["Ffern","Autumn 26","","glws","Lavender, immortelle, broom, hay, orris, cypriol, benzoin","Walking home across a heather moor under the moon, lavender in my pocket, hay smell still in my sweater."],
@@ -259,22 +264,7 @@ const T=[
   ["Fischersund","No. 23","","sw","Licorice, cypress, fir, birch tar, ambergris","\"Straight asphalt.\""],
   ["Bu Feng","Mountains beyond Clouds","","ow","Airy, mineral, pale woods",""],
   ["Atelier des Ors","Nuda Veritas","","lc","Orange blossom, jasmine, osmanthus, ambroxan",""],
-  ["Une Nuit Nomade","Sun Bleached","","lcs","Ambrette, tuberose, linen, vanilla, myrrh",""]]},
- {id:"demeter",title:"Demeter minis",compact:true,items:[
-  ["Demeter","Thunderstorm","","go","Single-note cologne","Delicious."],
-  ["Demeter","Earthworm","","go","Single-note cologne","Delicious."],
-  ["Demeter","Firefly","","go","Single-note cologne","Thunderstorm plus crickets."],
-  ["Demeter","Tomato","","gf","Single-note cologne","The drydown is perfect tomato."],
-  ["Demeter","Kitten Fur","","c","Single-note cologne","A bit too much like baby powder, but otherwise almost that smell."],
-  ["Demeter","Dirt","","g","Single-note cologne",""],
-  ["Demeter","Wet Garden","","g","Single-note cologne",""],
-  ["Demeter","Grass","","g","Single-note cologne",""],
-  ["Demeter","Petrichor","","g","Single-note cologne",""],
-  ["Demeter","Snow","","g","Single-note cologne",""],
-  ["Demeter","Holy Water","","g","Single-note cologne",""],
-  ["Demeter","Paperback","","g","Single-note cologne",""],
-  ["Demeter","Frozen Margarita","","g","Single-note cologne",""],
-  ["Demeter","Egg Nog","","g","Single-note cologne",""]]}
+  ["Une Nuit Nomade","Sun Bleached","","lcs","Ambrette, tuberose, linen, vanilla, myrrh",""]]}
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ICON={
@@ -290,7 +280,7 @@ const ico=(k,size)=>`<svg viewBox="0 0 24 24" width="${size}" height="${size}" f
 const famBar=f=>`<div class="famicons">${[...new Set(f)].map(k=>`<span class="fi" style="color:var(${FAM[k]})" title="${ICON[k][0]}">${ico(k,17)}<span class="sr">${ICON[k][0]}</span></span>`).join("")}</div>`;
 document.getElementById("fam-legend").innerHTML=Object.keys(ICON).map(k=>`<span style="color:var(${FAM[k]})">${ico(k,16)}<span style="color:var(--muted)">${ICON[k][0]}</span></span>`).join("");
 const TIERL={fav:"Favorite",hm:"Honorable",liked:"Liked",neutral:"Neutral",no:"Not for me",demeter:"First sniff · not ranked yet"};
-const TIEROVR={"Ocean's Luminescence":"Neutral · basic ocean","Dirt":"Demeter mini · not sniffed yet","Wet Garden":"Demeter mini · not sniffed yet","Grass":"Demeter mini · not sniffed yet","Petrichor":"Demeter mini · not sniffed yet","Snow":"Demeter mini · not sniffed yet","Holy Water":"Demeter mini · not sniffed yet","Paperback":"Demeter mini · not sniffed yet","Frozen Margarita":"Demeter mini · not sniffed yet","Egg Nog":"Demeter mini · not sniffed yet","Narcotic Venus":"Not ranked yet","Fantomas":"Unsure where it ranks","No. 8":"Liked the start, not the end","Year XOXO":"Neutral · like it a little now","Fox in the Flowerbed":"Liked · too femme","Ramune":"Not for me · didn't like the smell","Hanamizake":"Not for me · fades ultra quick","Angel Dust":"Liked · Kill the Lights does it better","Chasing Ghosts":"Honorable · a friend's signature scent","Autumn 26":"Not for me · selling the bottle","Steamed Rainbow":"Favorite · full bottle","Treffpunkt 8 Uhr":"Favorite · full bottle","Radio Bombay":"Favorite · full bottle","Jazmín Yucatán":"Favorite · my favorite floral","Weona":"Favorite · full bottle · in love with it","Suscepto":"Liked · full bottle","Ruah":"Not for me · asking the shop to exchange it","Vento Impetuoso":"Honorable · my favorite rubber scent","Weon":"Sniffed in store, not ranked","Atmayatra":"Sniffed in store, not ranked","Grit":"Sniffed in store, not ranked","Molecule 01 + Ginger":"Favorite, I think","Fils de Dieu du Riz et des Agrumes":"Liked · good, but not as good as Chasing Ghosts","Sirenide":"Not for me","Moonlight Samurai":"Favorite · especially the drydown","Cologne":"Neutral · forgettable","Hermann à mes Côtés me Paraissait une Ombre":"Neutral · basic, forgotten right after smelling","Cocoyster":"Not for me","Ultra":"Not for me · disliked immensely","Risso":"Smell not yet ranked","Silent Rain":"Honorable · super intense","Chinese Calligraphy":"Honorable · super intense"};
+const TIEROVR={"Thunderstorm":"Liked · first sniff","Earthworm":"Liked · first sniff","Firefly":"Liked · first sniff","Tomato":"Liked · first sniff","Kitten Fur":"Neutral · first sniff","Ocean's Luminescence":"Neutral · basic ocean","Narcotic Venus":"Not ranked yet","Fantomas":"Unsure where it ranks","No. 8":"Liked the start, not the end","Year XOXO":"Neutral · like it a little now","Fox in the Flowerbed":"Liked · too femme","Ramune":"Not for me · didn't like the smell","Hanamizake":"Not for me · fades ultra quick","Angel Dust":"Liked · Kill the Lights does it better","Chasing Ghosts":"Honorable · a friend's signature scent","Autumn 26":"Not for me · selling the bottle","Steamed Rainbow":"Favorite · full bottle","Treffpunkt 8 Uhr":"Favorite · full bottle","Radio Bombay":"Favorite · full bottle","Jazmín Yucatán":"Favorite · my favorite floral","Weona":"Favorite · full bottle · in love with it","Suscepto":"Liked · full bottle","Ruah":"Not for me · asking the shop to exchange it","Vento Impetuoso":"Honorable · my favorite rubber scent","Weon":"Sniffed in store, not ranked","Atmayatra":"Sniffed in store, not ranked","Grit":"Sniffed in store, not ranked","Molecule 01 + Ginger":"Favorite, I think","Fils de Dieu du Riz et des Agrumes":"Liked · good, but not as good as Chasing Ghosts","Sirenide":"Not for me","Moonlight Samurai":"Favorite · especially the drydown","Cologne":"Neutral · forgettable","Hermann à mes Côtés me Paraissait une Ombre":"Neutral · basic, forgotten right after smelling","Cocoyster":"Not for me","Ultra":"Not for me · disliked immensely","Risso":"Smell not yet ranked","Silent Rain":"Honorable · super intense","Chinese Calligraphy":"Honorable · super intense"};
 const ALL=[];T.forEach(t=>t.items.forEach(it=>ALL.push({tier:t.id,b:it[0],n:it[1],r:it[2],f:it[3],notes:it[4],q:it[5]})));
 const SCENES=[
  ["Out at night","Presence, power, a little danger.",["Erzsébet","King Cobra","Vento Impetuoso","Treffpunkt 8 Uhr","Kill the Lights","Terror & Magnificence","Anarchist A_","Wasabi Klub","Angel Dust","Eye of God","Generation Godard"]],
@@ -339,8 +329,8 @@ const TRY=[
 document.getElementById("q-try").innerHTML=TRY.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>chip(n)).join("")}</div></div>`).join("");
 const ONWAY=[["Box 1",["Filippo Sorcinelli But Not Today","Filippo Sorcinelli Vulnus","Etat Libre d'Orange Sécrétions Magnifiques","Bu Feng Holding the Sword","Sarah Baker Prism Head"]],["Box 2",["Toskovat Pornstar (Noyau Doux) (sweet)","d'Annam Arashiyama","Orto Parisi Megamare (very loud)","Orto Parisi Risvelium","Vapormundum Serpent"]],["Box 3",["Toskovat Empty Wishes Well","Nishane Hold Me Closer","J-Scent Paper Soap","Profumum Roma Acqua di Sale","Sarah Baker Atlante (extrait)"]],["Box 4",["Rundholz AUGUST/7th/2088","d'Annam Tokyo Nights","Goldfield & Banks Ingenious Ginger","Notes de Bas de Paje Carambolage","Zoologist Portuguese Man O' War"]],["Duftkunsthandlung",["Stora Skuggan sample set (9 x 2 ml: Hexensalbe, Silphium, Moonmilk, Mistpouffer, Thumbsucker, Fantôme de Maules, Azalai, Pine, Monkeyflower)","anti-parfum discovery kit (7 x 2 ml)"]]];
 document.getElementById("q-onway").innerHTML=`<p class="note-sm">Four Parfinity boxes (each with a surprise sample too) and a Duftkunsthandlung order.</p>`+ONWAY.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>chip(n)).join("")}</div></div>`).join("");
-document.getElementById("q-tosniff").innerHTML=["Profumum Roma Ichnusa","Gritti Beyond the Wall","Jorum Studio Pony Boy","Fischersund Útilykt"].map(n=>chip(n)).join("");
-const SETS=[["Abstract flowers",["Flower Glyph","Moon Bloom","Jazmín Yucatán"]],["Too sweet",["Fox in the Flowerbed","Year XOXO","Ramune"]],["Woods and green",["Bois Imperial","Above the Waves","Sonic Flower","No. 8","Cowboy Grass","Molecule 01"]],["Molecule discovery set (Escentric Molecules)",["Molecule 01: Iso E Super","Molecule 02: Ambroxan","Molecule 03: Vetiveryl acetate","Molecule 04: Javanol","Molecule 05: Cashmeran"]]];
+document.getElementById("q-tosniff").innerHTML=["Profumum Roma Ichnusa","Gritti Beyond the Wall","Jorum Studio Pony Boy","Fischersund Útilykt","Demeter Dirt","Demeter Wet Garden","Demeter Grass","Demeter Petrichor","Demeter Snow","Demeter Holy Water","Demeter Paperback","Demeter Frozen Margarita"].map(n=>chip(n)).join("");
+const SETS=[["Abstract flowers",["Flower Glyph","Moon Bloom","Jazmín Yucatán"]],["Too sweet",["Fox in the Flowerbed","Year XOXO","Ramune"]],["Woods and green",["Bois Imperial","Above the Waves","Sonic Flower","No. 8","Cowboy Grass","Molecule 01"]]];
 document.getElementById("q-sets").innerHTML=SETS.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>{const x=byName(n);return chip(n)}).join("")}</div></div>`).join("");
 const GROUPS=[["Electric bite: copper, pepper, ginger, wasabi",["Radio Bombay","Fat Electrician","Molecule 01 + Ginger","Wasabi Klub"]],["Salt line: brine, ink, sea",["You or Someone Like You","Squid","Weona","Suscepto","The Ghost in the Shell"]],["Menthol: mint, eucalyptus, cold air",["Suscepto","Absinthe Boréale","You or Someone Like You","Micodelirio"]],["Tea ceremony: tea, steam, rice",["Roasted Green Tea","Above the Waves","Chasing Ghosts","White Rice"]],["Witch's garden: mushrooms, apples, herbs, wormwood",["Micodelirio","Witch","King Cobra","Absinthe Boréale"]],["After the rain: soil, storm, moss",["Silent Rain","Thunderstorm","Earthworm","Firefly","Bat"]],["Fig and milk",["Debaser","You or Someone Like You","Dambrosia","Fils de Dieu du Riz et des Agrumes"]],["Night flowers",["Jazmín Yucatán","Moon Bloom","Flower Glyph","Orchid Mantis"]],["Rubber",["Vento Impetuoso","Anarchist A_","Inexcusable Evil","No. 23"]],["The true evil",["Erzsébet"]]];
 document.getElementById("q-groups").innerHTML=GROUPS.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>{const x=byName(n);return chip(n)}).join("")}</div></div>`).join("");
