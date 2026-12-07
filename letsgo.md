@@ -53,7 +53,7 @@ All due **1 December**:
 
 - <span class="fl-done">**Caltech, Fairchild / Johnson Fellowship**: through MathJobs. Matthias Flach and Elena Mantovan.</span> <span class="fl-sent">sent ★</span>
 - <span class="fl-done">**Caltech, Prize Teaching Fellowship**: through MathJobs, a separate application.</span> <span class="fl-sent">sent ★</span>
-- **Columbia, Ritt Assistant Professor**: Andrei Okounkov, Michael Harris, Chao Li and Andrew Blumberg.
+- <span class="fl-done">**Columbia, Ritt Assistant Professor**: Andrei Okounkov, Michael Harris, Chao Li and Andrew Blumberg.</span> <span class="fl-sent">sent ★</span>
 - <span class="fl-done">**UCLA, Hedrick Math Fellow**: through UC Recruit. Romyar Sharifi, Kefeng Liu, Burt Totaro, Chandrashekhar Khare and Zhouli Xu.</span> <span class="fl-sent">sent ★</span>
 - <span class="fl-done">**UCLA, Math Fellow**: through UC Recruit, a separate application with the same documents as the Hedrick.</span> <span class="fl-sent">sent ★</span>
 - <span class="fl-done">**UC Davis, Krener Fellow**: through UC Recruit. Melissa Zhang, Eugene Gorsky, Elena Fuchs, Dan Romik and Motohico Mulase.</span> <span class="fl-sent">sent ★</span>
