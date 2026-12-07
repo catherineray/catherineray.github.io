@@ -66,7 +66,7 @@ Due **16 December**:
 
 Due **8 January 2027**:
 
-- **King's College London, Research Associate in Number Theory**: job id 164747. Andrea Dotto.
+- **King's College London, Research Associate in Number Theory**: job id 164747. Andrea Dotto. I'm aiming to submit by **10 December**.
 
 **Spring deadlines**:
 
