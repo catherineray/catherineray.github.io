@@ -183,12 +183,9 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
   <div class="queue">
     <div class="panel" style="grid-column:1/-1"><h3>On the way</h3><div id="q-onway" style="display:flex;flex-direction:column;gap:10px"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>To try</h3><div id="q-try" style="display:flex;flex-direction:column;gap:10px"></div></div>
-    <div class="panel"><h3>Here, still to sniff</h3><div class="chips" id="q-tosniff"></div></div>
-    <div class="panel"><h3>Full-bottle shortlist</h3><p class="note-sm">Bottles I'd buy next, in order. Squid first (or Roasted Green Tea if the Ruah exchange gets me Squid), then Roasted Green Tea or You or Someone Like You. Micodelirio is last because it gives me a slight reaction. Already own Steamed Rainbow, Treffpunkt 8 Uhr, Radio Bombay, Spiritica Weona and Suscepto. Selling Ffern Autumn 26 and trying to exchange Sorcinelli Ruah for one of Squid, Micodelirio, Moonlight Samurai, King Cobra or Bois Imperial.</p><div class="chips" id="q-bottles"></div></div>
+    <div class="panel"><h3>Full-bottle shortlist</h3><div class="chips" id="q-bottles"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>Sample sets</h3><div id="q-sets" style="display:flex;flex-direction:column;gap:10px"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>Groups</h3><p class="note-sm">Perfumes connected by a shared material or story.</p><div id="q-groups" style="display:flex;flex-direction:column;gap:10px"></div></div>
-    <div class="panel"><h3>Next up</h3><p class="note-sm">More eucalyptus, after Absinthe Boréale.</p><div class="chips" id="q-next"></div></div>
-    <div class="panel"><h3>Florals, parked until December</h3><div class="chips" id="q-florals"></div></div>
   </div>
 </section>
 
@@ -382,8 +379,8 @@ document.getElementById("houses").innerHTML=H.map(([b,r])=>{const bad=r.filter(x
 
 const chip=(n,c)=>`<span class="chip">${c?`<i class="dot" style="background:var(${c})"></i>`:""}${esc(n)}</span>`;
 document.getElementById("q-bottles").innerHTML=[["Squid","--r-none"],["Roasted Green Tea","--r-none"],["You or Someone Like You","--r-none"],["Moonlight Samurai","--r-none"],["King Cobra","--r-none"],["Bois Imperial","--r-none"],["Silent Rain","--r-none"],["Jazmín Yucatán","--r-none"],["The Ghost in the Shell","--r-none"],["Micodelirio","--r-slight"]].map(([n,c])=>chip(n,c)).join("");
-document.getElementById("q-next").innerHTML=chip("D.S. & Durga Big Sur Eucalyptus");
 const TRY=[
+ ["Next to try",["D.S. & Durga Big Sur Eucalyptus","Liis Studied","Zoologist Toucan","Zoologist Snowy Owl"]],
  ["New finds",["Agar Olfactory (agar can mean agarwood, which is oud: check notes first)"]],
  ["Wet earth, paper and ink",["CB I Hate Perfume Black March","Fueguia 1833 Biblioteca de Babel","19-69 Invisible Post","Comme des Garçons Odeur 71","Comme des Garçons Odeur 53","Byredo M/Mink (ink; dab first)","Maison Margiela When the Rain Stops","Lush Gorilla The Smell of Weather Turning"]],
  ["Safe houses",["Zoologist T-Rex (look up notes first)","Zoologist Moth (look up notes first)","Zoologist Koala (amber base; dab first)","Zoologist Rabbit","Zoologist Panda (amber heart; dab first)","Etat Libre d'Orange Sous le Pont Mirabeau","D.S. & Durga I Don't Know What","D.S. & Durga Brown Flowers","Almost Human Dear Future (dab first)"]],
@@ -394,12 +391,10 @@ const TRY=[
 document.getElementById("q-try").innerHTML=TRY.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>chip(n)).join("")}</div></div>`).join("");
 const ONWAY=[["Box 1",["Filippo Sorcinelli But Not Today","Filippo Sorcinelli Vulnus","Etat Libre d'Orange Sécrétions Magnifiques","Bu Feng Holding the Sword","Sarah Baker Prism Head (dab first)"]],["Box 2",["Toskovat Pornstar (Noyau Doux) (sweet, risky house; dab first)","d'Annam Arashiyama","Orto Parisi Megamare (one dab, very loud)","Orto Parisi Risvelium (dab first)","Vapormundum Serpent"]],["Box 3",["Toskovat Empty Wishes Well (dab first)","Nishane Hold Me Closer","J-Scent Paper Soap","Profumum Roma Acqua di Sale","Sarah Baker Atlante (extrait, one dab)"]],["Box 4",["Rundholz AUGUST/7th/2088","d'Annam Tokyo Nights","Goldfield & Banks Ingenious Ginger","Notes de Bas de Paje Carambolage (paper strip only)","Zoologist Portuguese Man O' War"]],["Duftkunsthandlung",["Stora Skuggan sample set (9 x 2 ml: Hexensalbe, Silphium, Moonmilk, Mistpouffer, Thumbsucker, Fantôme de Maules, Azalai, Pine, Monkeyflower; dab Azalai and Fantôme first)","anti-parfum discovery kit (7 x 2 ml)"]]];
 document.getElementById("q-onway").innerHTML=`<p class="note-sm">Four Parfinity boxes (each with a surprise sample too) and a Duftkunsthandlung order.</p>`+ONWAY.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>chip(n)).join("")}</div></div>`).join("");
-document.getElementById("q-tosniff").innerHTML=["Profumum Roma Ichnusa","Gritti Beyond the Wall","Jorum Studio Pony Boy","Fischersund Útilykt","Demeter Dirt","Demeter Wet Garden","Demeter Grass","Demeter Petrichor","Demeter Snow","Demeter Holy Water","Demeter Paperback","Demeter Frozen Margarita"].map(n=>chip(n)).join("");
 const SETS=[["Abstract flowers",["Flower Glyph","Moon Bloom","Jazmín Yucatán"]],["Too sweet",["Fox in the Flowerbed","Year XOXO","Ramune"]],["Woods and green",["Bois Imperial","Above the Waves","Sonic Flower","No. 8","Cowboy Grass","Molecule 01"]]];
 document.getElementById("q-sets").innerHTML=SETS.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>{const x=byName(n);return chip(n,x?RX[x.r]:"")}).join("")}</div></div>`).join("");
 const GROUPS=[["Electric bite: copper, pepper, ginger, wasabi",["Radio Bombay","Fat Electrician","Molecule 01 + Ginger","Wasabi Klub"]],["Salt line: brine, ink, sea",["You or Someone Like You","Squid","Weona","Suscepto","The Ghost in the Shell"]],["Menthol: mint, eucalyptus, cold air",["Suscepto","Absinthe Boréale","You or Someone Like You","Micodelirio"]],["Tea ceremony: tea, steam, rice",["Roasted Green Tea","Above the Waves","Chasing Ghosts","White Rice"]],["Witch's garden: mushrooms, apples, herbs, wormwood",["Micodelirio","Witch","King Cobra","Absinthe Boréale"]],["After the rain: soil, storm, moss",["Silent Rain","Thunderstorm","Earthworm","Firefly","Bat"]],["Fig and milk",["Debaser","You or Someone Like You","Dambrosia","Fils de Dieu du Riz et des Agrumes"]],["Night flowers",["Jazmín Yucatán","Moon Bloom","Flower Glyph","Orchid Mantis"]],["Rubber",["Vento Impetuoso","Anarchist A_","Inexcusable Evil","No. 23"]],["The true evil",["Erzsébet"]]];
 document.getElementById("q-groups").innerHTML=GROUPS.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>{const x=byName(n);return chip(n,x?RX[x.r]:"")}).join("")}</div></div>`).join("");
-document.getElementById("q-florals").innerHTML=["Liis Studied","Zoologist Toucan","Zoologist Snowy Owl"].map(n=>chip(n)).join("");
 </script>
 
 </body></html>
