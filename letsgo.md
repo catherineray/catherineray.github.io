@@ -60,13 +60,13 @@ All due **1 December**:
 - <span class="fl-done">**USC, Assistant Professor (RTPC)**: through MathJobs. Aravind Asok, Peter Haine and Biman Roy.</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">MathJobs</span>
 - <span class="fl-done">**IAS, School of Mathematics, Member**</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">MathJobs</span>
 
-Due **10 December**:
-
-- **King's College London, Research Associate in Number Theory**: job id 164747. Andrea Dotto.
-
 Due **16 December**:
 
 - <span class="fl-done">**UCLA, Tenure Track Assistant Professor**: through UC Recruit. Zhouli Xu, Romyar Sharifi, Chandrashekhar Khare, Don Blasius, Ziyang Gao, Gurbir Dhillon and Paul Balmer.</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">letters received</span>
+
+Due **8 January 2027**:
+
+- **King's College London, Research Associate in Number Theory**: job id 164747. Andrea Dotto.
 
 **Spring deadlines**:
 
