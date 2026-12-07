@@ -41,7 +41,7 @@ topics:
 .spectrum{display:flex;height:10px;border-radius:3px;overflow:hidden;max-width:420px}
 .spectrum span{flex:1}
 .scent header{display:flex;flex-direction:column;gap:16px}
-.lede{font-size:18px;max-width:60ch}
+.lede{font-size:18px;max-width:none}
 .formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
 .term{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .term h3{font-size:20px}
@@ -130,27 +130,43 @@ body:has(.scent){background:#111413}
 .rl{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .rf .op{font-size:22px;font-weight:800;color:var(--muted);align-self:center}
 .rb.res{border-color:var(--f-flower);font-style:italic}
+.fall .term .eg{font-size:16px;line-height:1.45;color:var(--ink);max-width:none}.fall .term h3{font-size:21px}
+.fall .term.c-g{background:color-mix(in srgb,var(--f-green) 14%,var(--paper));border-color:color-mix(in srgb,var(--f-green) 45%,transparent)}.fall .term.c-g h3{color:var(--f-green)}
+.fall .term.c-f{background:color-mix(in srgb,var(--f-fruit) 14%,var(--paper));border-color:color-mix(in srgb,var(--f-fruit) 45%,transparent)}.fall .term.c-f h3{color:var(--f-fruit)}
+.fall .term.c-o{background:color-mix(in srgb,var(--f-odd) 14%,var(--paper));border-color:color-mix(in srgb,var(--f-odd) 45%,transparent)}.fall .term.c-o h3{color:var(--f-odd)}
+.fall .term.c-l{background:color-mix(in srgb,var(--f-flower) 16%,var(--paper));border-color:var(--f-flower)}.fall .term.c-l h3{color:var(--f-flower)}
+.fall .term.c-c{background:color-mix(in srgb,var(--f-cream) 18%,var(--paper));border-color:color-mix(in srgb,var(--f-cream) 50%,transparent)}
+.fall .term.c-s{background:color-mix(in srgb,var(--f-smoke) 14%,var(--paper));border-color:color-mix(in srgb,var(--f-smoke) 45%,transparent)}
+.fall .term.c-w{background:color-mix(in srgb,var(--f-wood) 16%,var(--paper));border-color:color-mix(in srgb,var(--f-wood) 45%,transparent)}
+.rb.base{background:color-mix(in srgb,var(--f-green) 12%,var(--paper));border-color:color-mix(in srgb,var(--f-green) 40%,transparent)}.rb.base .rl{color:var(--f-green)}
+.rb.alive{background:color-mix(in srgb,var(--f-fruit) 12%,var(--paper));border-color:color-mix(in srgb,var(--f-fruit) 40%,transparent)}.rb.alive .rl{color:var(--f-fruit)}
+.rb.twist{background:color-mix(in srgb,var(--f-odd) 12%,var(--paper));border-color:color-mix(in srgb,var(--f-odd) 40%,transparent)}.rb.twist .rl{color:var(--f-odd)}
+.rb.res{background:color-mix(in srgb,var(--f-flower) 10%,var(--paper))}
+.divbar{margin:34px 0 0;max-width:none;height:4px}
 details.ex{margin-top:14px}details.ex>summary{cursor:pointer;display:inline-block;font-size:14px;font-weight:600;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);list-style:none}
 details.ex>summary::-webkit-details-marker{display:none}details.ex>summary::after{content:" +"}details.ex[open]>summary::after{content:" \2212"}
 @media (max-width:760px){.rf{grid-template-columns:1fr}.rf .op{justify-self:center;line-height:1}}
 </style>
   <h2>What I keep falling for (for now)</h2>
-  <div class="formula" style="grid-template-columns:1fr auto 1fr auto 1fr auto 1fr">
-    <div class="term"><h3>A dry green spine</h3><p class="eg">Vetiver, cedar, grass, sage, artemisia. Never the whole show.</p></div>
+  <div class="formula fall" style="grid-template-columns:1fr auto 1fr auto 1fr auto 1fr">
+    <div class="term c-g"><h3>A dry green spine</h3><p class="eg">Vetiver, cedar, grass, sage, artemisia. Never the whole show.</p></div>
     <div class="op" aria-hidden="true">+</div>
-    <div class="term"><h3>Something alive and humid</h3><p class="eg">Mango, fig, coconut milk, pear, ginger, steam, citrus.</p></div>
+    <div class="term c-f"><h3>Something alive and humid</h3><p class="eg">Mango, fig, coconut milk, pear, ginger, steam, citrus.</p></div>
     <div class="op" aria-hidden="true">+</div>
-    <div class="term"><h3>One salty, savory or metallic twist</h3><p class="eg">Copper, ink, brine, rubber, mushroom, popcorn, kelp.</p></div>
+    <div class="term c-o"><h3>One salty, savory or metallic twist</h3><p class="eg">Copper, ink, brine, rubber, mushroom, popcorn, kelp.</p></div>
     <div class="op" aria-hidden="true">=</div>
-    <div class="term" style="border-color:var(--f-flower);box-shadow:inset 0 0 0 1px var(--f-flower);justify-content:center"><h3 style="color:var(--f-flower)">Magical realism</h3></div>
+    <div class="term c-l" style="box-shadow:inset 0 0 0 1px var(--f-flower)"><h3>Magical realism</h3><p class="eg">A cyborg situationship stepping out of the shower. A witch's picnic where the mushrooms start to talk. A sauna with citrus on the coals.</p></div>
   </div>
   <details class="ex"><summary>Expand to see examples</summary>
-  <p class="note-sm" style="margin:12px 0 0">Every favorite as a recipe: a base, something alive, one odd twist, and where it takes me.</p>
+  <p style="margin:14px 0 0;font-size:16px">Every favorite as a recipe: a base, something alive, one odd twist, and where it takes me.</p>
   <div class="recipes" id="recipes"></div></details>
+  <div class="spectrum divbar" aria-hidden="true"><span style="background:var(--f-green)"></span><span style="background:var(--f-wood)"></span><span style="background:var(--f-fruit)"></span><span style="background:var(--f-flower)"></span><span style="background:var(--f-cream)"></span><span style="background:var(--f-smoke)"></span><span style="background:var(--f-odd)"></span></div>
   <h3 style="margin:26px 0 4px;font-size:20px">How I get the good samples</h3>
-  <p class="note-sm" style="margin:0 0 10px">Basically: give me the weird one.</p>
-  <div class="formula" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"><div class="term"><p style="margin:0;font-size:16px;line-height:1.4">"What's the strangest thing you have that you personally love?"</p></div><div class="term"><p style="margin:0;font-size:16px;line-height:1.4">"What's something that doesn't sell well but you think is brilliant?"</p></div><div class="term"><p style="margin:0;font-size:16px;line-height:1.4">"What's new, or from a small house I wouldn't find online?"</p></div></div>
-  <p style="margin:22px 0 0;max-width:70ch"><b>What I don't like:</b> airy, "too femme" florals (Year XOXO, Fox in the Flowerbed). Sugar with no edge (Ramune, Beaver Maple). Linear and basic, forgotten right after smelling (Hermann, Cologne). Great openings that collapse into one thing or fade fast (No. 8 turning into just grapefruit, Hanamizake). Rose as the main note with nothing interesting around it. Pure dry woods. Strawberry, beer and lingering grapefruit.</p>
+  <p style="margin:0 0 12px;font-size:16px">Basically: give me the weird one. Here's what I ask perfumers:</p>
+  <div class="formula fall" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="term c-c"><p style="margin:0;font-size:16px;line-height:1.4">What's the strangest thing you have that you personally love?</p></div><div class="term c-s"><p style="margin:0;font-size:16px;line-height:1.4">What's something that doesn't sell well but you think is brilliant?</p></div><div class="term c-w"><p style="margin:0;font-size:16px;line-height:1.4">What's new, or from a small house I wouldn't find online?</p></div></div>
+  <div class="spectrum divbar" aria-hidden="true"><span style="background:var(--f-green)"></span><span style="background:var(--f-wood)"></span><span style="background:var(--f-fruit)"></span><span style="background:var(--f-flower)"></span><span style="background:var(--f-cream)"></span><span style="background:var(--f-smoke)"></span><span style="background:var(--f-odd)"></span></div>
+  <h3 style="margin:26px 0 6px;font-size:20px">Not for me</h3>
+  <p style="margin:0;font-size:16px;line-height:1.5;max-width:none">Airy, "too femme" florals (Year XOXO, Fox in the Flowerbed). Sugar with no edge (Ramune, Beaver Maple). Linear and basic, forgotten right after smelling (Hermann, Cologne). Great openings that collapse into one thing or fade fast (No. 8 turning into just grapefruit, Hanamizake). Rose as the main note with nothing interesting around it (most of Etat Libre d'Orange, besides a few striking exceptions). Pure dry woods. Strawberry, beer and lingering grapefruit.</p>
 </section>
 
 <section>
@@ -197,25 +213,25 @@ const T=[
   ["D.S. & Durga","Steamed Rainbow","","fwglo","Mandarin, elemi, green cedar, indigo grass, violet, vetiver, \"vapors\"","Candy-colored hair in a steamy greenhouse."],
   ["D.S. & Durga","Radio Bombay","","owlc","Copper, cedar, sandalwood, iris, coconut, musk, ambergris","Working on a PCB on a pleasantly hot day, coconut tree outside the window, someone I like in the room with me."],
   ["J.F. Schwarzlose","Treffpunkt 8 Uhr","","fglw","Mango, ginger, clary sage, amaryllis, vetiver","Smells like being the calmest person in the room in a tailored suit, with someone at your knee who never has to worry about a thing."],
+  ["Almost Human","Silent Rain","","go","Soil tincture, rain accord, concrete, green accord, airy and solar notes","The most life-like petrichor smell I've smelled yet: melancholy multifaceted rich hyper-(wet dirt)."],
   ["J-Scent","Roasted Green Tea","","gcow","Hojicha, steamed milk, peanut, coconut, dried kelp, jasmine tea, mint, iris, cedar","Creamy rich roasted tea: peanut butter and kelp, the in-the-mouth melting variety."],
   ["Etat Libre d'Orange","La Fin du Monde","","ocw","Popcorn, sesame, cumin, gunpowder accord, iris, ambrette","The perfect balance of sweet: everything will be okay because you view it with equanimity and a bucket of caramel popcorn."],
   ["Escentric Molecules","Molecule 01 + Ginger","","fwo","Iso E Super, ginger",""],
-  ["Zoologist","Orchid Mantis","","glw","Dewy green, pear, basil, orchid, jasmine, vetiver","Dewy. Flickers between basic as hell and being in a forest under a leaf."],
   ["d'Annam","Moonlight Samurai","","owl","Sake, steel sword, leather armor, wild flowers, cedarwood","Black sesame with an edge of devotion instead of sugar. Especially the drydown."],
-  ["Etat Libre d'Orange","The Ghost in the Shell","","oflcg","Aqual, yuzu, jasmine, milky skin accord, moss, Orcanox","A cyborg situationship stepping out of the shower."],
   ["Etat Libre d'Orange","You or Someone Like You","","glc","Mint, chlorophyll, grass, rose, geranium, musk","Dissociated pear, milky, figgy."],
   ["Spiritica","Erzsébet","","so","Cold aldehydes, violet leaf, metallic accord, black pomegranate, tuberose, jasmine, iris, vintage soap, withered rose, white musk, sandalwood, wet stone, suede, benzoin, transparent labdanum","The most intense story of blood and evil and gorgeous obsession."],
   ["Spiritica","Weona","","fgo","Blueberry, maqui, pineapple, grapefruit, glacial sea breeze, maritime pine, icy ocean, lavender, \"boiling lava\", aquatic musk, cypress, ambergris, sandalwood","Lost and yet feeling like you are seeing clearly for the first time. A manic episode: the tempestuous sea crashing into volcanic eruption."],
   ["Gritti","Kill the Lights","","gsw","Davana, juniper, artemisia, leather, hay, guaiac, birch tar","Powerful, stepping between layers of reality in an Appalachian hay barn. Makes people around you sit up straighter."],
   ["D.S. & Durga","Jazmín Yucatán","","glfc","Bergamot, passion flower, snake plant, copal, vetiver, jasmine","Jasmine flowers while meditating. Delicate and sensuous."],
   ["Beaufort London","Terror & Magnificence","","swo","Birch tar, saffron, kyphi, tobacco, myrrh, labdanum, wet stone","Perfect for smoking at a leather zaddy bar."],
-  ["Etat Libre d'Orange","Fat Electrician","","wc","Black pepper, elemi, cedarwood, vetiver, opoponax, myrrh, vanilla","Mouthwateringly good, almost in between La Fin du Monde and Radio Bombay. A full creamy sweet opening with an electric copper bite, waffles in the drydown instead of a coconut tree outside."],
-  ["Almost Human","Silent Rain","","go","Soil tincture, rain accord, concrete, green accord, airy and solar notes","The most life-like petrichor smell I've smelled yet: melancholy multifaceted rich hyper-(wet dirt)."]]},
+  ["Etat Libre d'Orange","Fat Electrician","","wc","Black pepper, elemi, cedarwood, vetiver, opoponax, myrrh, vanilla","Mouthwateringly good, almost in between La Fin du Monde and Radio Bombay. A full creamy sweet opening with an electric copper bite, waffles in the drydown instead of a coconut tree outside."]]},
  {id:"hm",title:"Honorable mentions",items:[
+  ["Etat Libre d'Orange","The Ghost in the Shell","","oflcg","Aqual, yuzu, jasmine, milky skin accord, moss, Orcanox","A cyborg situationship stepping out of the shower."],
+  ["Zoologist","Orchid Mantis","","glw","Dewy green, pear, basil, orchid, jasmine, vetiver","Dewy. Flickers between basic as hell and being in a forest under a leaf."],
   ["Essential Parfums","Bois Imperial","","wg","Basil, timut pepper, vetiver, Akigalawood, patchouli",""],
   ["Filippo Sorcinelli","Vento Impetuoso","","osw","Wind, cade, styrax, stone accord, cashmeran, birch, cypriol, guaiac, vetiver","A bicycle factory, rubber and oil, with a biblical angel flapping all six of its wings. My absolute favorite rubber scent."],
   ["Barre","Witch","","gfls","Apple, herb toffee, wormwood, tuberose, frankincense","Caramel apples in the woods, and it develops beautifully on skin."],
-  ["Escentric Molecules","Molecule 01 + Champaca","","lwo","Iso E Super, champaca","So bright and beautiful."],
+  ["Escentric Molecules","Molecule 01 + Champaca","","lwo","Iso E Super, champaca","So bright: like drinking a refreshing sparkling water with lights dancing before you."],
   ["Zoologist","King Cobra","","gso","Camphor, cannabis, fig, mandarin, pomelo, petrichor, black tea, cumin, damp earth, leather, moss, patchouli, vetiver","Herbal and poisonous. Something to wear in a magic bad bitch mood."],
   ["Room 1015","Wasabi Klub","","fgow","Yuzu, wasabi, Sichuan and timut pepper, Orcanox, concrete","A sushi bar built out of concrete."],
   ["Toskovat","Anarchist A_","","osw","Credit cards, whiskey, money, candle wax, ink, holy water, olibanum","Setting bikes on fire after a punk tinkers' fight to raise money for Palestine."],
@@ -230,9 +246,8 @@ const T=[
   ["Spiritica","Suscepto","","gsc","Sea breeze, ozone, bergamot, eucalyptus, peppermint, rose, frankincense, benzoin, smoke, metallic silver, sandalwood, honey, beeswax, vanilla",""],
   ["Toskovat","Born Screaming","","oc","Cherry, plastic, latex, blackberry, heliotrope, datura, rose, smoke, ambrette, patchouli, myrrh, castoreum, styrax","Smells like my puppy Luca."],
   ["Etat Libre d'Orange","Experimentum Crucis","","flw","Apple, lychee, cumin, honey, jasmine, rose, Akigalawood, patchouli, musk",""],
-  ["D.S. & Durga","Cowboy Grass","","gsw","Sagebrush, wild thyme, rosewood, vetiver, smoky herbs",""],
+  ["D.S. & Durga","Cowboy Grass","","gsw","Sagebrush, wild thyme, rosewood, vetiver, smoky herbs","Your friend drying bunches and bunches of herbs from the ceiling."],
   ["Etat Libre d'Orange","Fils de Dieu du Riz et des Agrumes","","fgcl","Lime, ginger, coriander, rice, shiso, coconut, cardamom, jasmine, tonka, amber, leather",""],
-  ["Filippo Sorcinelli","Né il giorno né l'ora","","foc","Bergamot, lemon, galbanum, marine notes, iris, jasmine, rose, musk, sandalwood, amber",""],
   ["Profumum Roma","Dambrosia","","fcw","Pear, grape, fig, almond, sandalwood",""],
   ["D.S. & Durga","Debaser","","fgcl","Fig, coconut milk, pear, iris, moss","Coconut milk in a fig orchard."],
   ["Zoologist","Bat","","fogw","Guava, passion fruit, soil, mossy stones, night jasmine, vetiver","Guava rotting sweetly on mossy stones."],
@@ -250,7 +265,7 @@ const T=[
  {id:"neutral",title:"Neutral or mixed",compact:true,items:[
   ["Nasomatto","Narcotic Venus","","lo","Undisclosed (Nasomatto never lists notes); heady white florals",""],
   ["Etat Libre d'Orange","She Was an Anomaly","","lc","Green tangerine, iris, fresh white floral accord, musk, sandalwood, Amberfix","Really subtle and difficult to smell."],
-  ["Etat Libre d'Orange","Exit the King","","lc","Timur, soap foam accord, pink pepper, jasmine, rose, lily of the valley, patchouli, moss, sandalwood, Orcanox","Quite an apple floral, if I recall."],
+  ["Etat Libre d'Orange","Exit the King","","lc","Timur, soap foam accord, pink pepper, jasmine, rose, lily of the valley, patchouli, moss, sandalwood, Orcanox","Quite an apple floral."],
   ["Spiritica","Weon","","ogc","Coca leaves, pisco sour, black mint, white mint, milk, vanilla ice cream, copihue balm, salty notes, ozonic notes, earthy notes, lithium accord",""],
   ["Spiritica","Atmayatra","","gs","Holy basil, cardamom, peppermint, ozonic and aquatic notes, benzoin, frankincense, cannabis, petrichor, river mud, Indian sandalwood, patchouli, honey, vanilla",""],
   ["Barre","Grit","","os","Motor oil, frankincense, mud, rubber tires, damp log, cut metal, black pepper",""],
@@ -261,7 +276,7 @@ const T=[
   ["Mind Games","Castling","","glc","Fig leaves, sea salt, iris, lotus, skin musk","Salty fig."],
   ["Hellenist","À l'Ombre d'Artémis","","flw","Blackcurrant, fig, rose, oakmoss, vetiver","A shady fig tree, pleasant and forgettable."],
   ["House of Noya","Ocean's Luminescence","","ol","Marine accords, sea salt, soft florals","Pleasant sea air, no story."],
-  ["Nasomatto","Fantomas","","ofw","Calamus, melon, metallic notes, cashmeran",""],
+  ["Nasomatto","Fantomas","","ofw","Calamus, melon, metallic notes, cashmeran","Everyone has a different scent that smells like their grandfather's house. This one is mine."],
   ["Clive Christian","C: Woody Leather","","wsl","Thyme, saffron, rose, leather, oud, tobacco, amber",""],
   ["Sarah Baker","Riders","","gws","Grass, peach, hay, leather, metal tack, tobacco, amber",""],
   ["Room 1015","Jasmine Freak","","lf","Mango, blackcurrant, jasmine, tuberose, ylang-ylang",""],
@@ -271,6 +286,7 @@ const T=[
   ["Imaginary Authors","Whispered Myths","","fsw","Cantaloupe, honey, cedar, oud, salvaged shipwreck",""],
   ["Demeter","Kitten Fur","","c","Single-note cologne","A bit too much like baby powder, but otherwise almost that smell."]]},
  {id:"no",title:"Not for me",compact:true,items:[
+  ["Filippo Sorcinelli","Né il giorno né l'ora","","foc","Bergamot, lemon, galbanum, marine notes, iris, jasmine, rose, musk, sandalwood, amber","Forgettable."],
   ["Filippo Sorcinelli","Ruah","","fow","Bergamot, lemon, marine notes, Calone, elemi, immortelle, Ambroxan, patchouli, cedar","Bought it, then fell out of love with it. Reminds me of Bois Imperial but much stronger."],
   ["Ffern","Autumn 26","","glws","Lavender, immortelle, broom, hay, orris, cypriol, benzoin","Walking home across a heather moor under the moon, lavender in my pocket, hay smell still in my sweater. Owned the bottle, stopped liking it."],
   ["Sãlum","Cocoyster","","ocf","Marine notes, salt, oyster accord, coconut milk, ylang-ylang, amber, elemi, frankincense, vanilla",""],
@@ -320,11 +336,14 @@ const byFullTier=(a,b)=>full(b)-full(a)||tierRank[a.tier]-tierRank[b.tier];
 const card=x=>`<article class="card"><span class="brand">${esc(x.b)}</span><span class="name">${esc(x.n)}</span><span class="tierpill t-${x.tier}">${TIEROVR[x.n]||TIERL[x.tier]}</span><span class="notes">${esc(x.notes)}</span>${x.q?`<span class="quote">${esc(x.q)}</span>`:""}${famBar(x.f)}</article>`;
 const group=(title,desc,items,compact)=>`<div class="tier${compact?" compact":""}"><div class="tier-head"><h3 style="font-size:22px">${esc(title)}</h3><span class="count">${items.length}</span>${desc?`<p>${esc(desc)}</p>`:""}</div><div class="grid">${items.map(card).join("")}</div></div>`;
 const NOTES={moods:"Scenes overlap: a perfume can live in several. Ranking shows as a small tag.",tiers:"My current ranking. It moves as I wear things more.",houses:"Grouped by brand, since houses reuse their bases."};
+// my house order first; every other house after, by how many I have tried
+const HOUSE_ORDER=["D.S. & Durga","Zoologist","Etat Libre d'Orange","Demeter","Toskovat","d'Annam","Nasomatto"];
+const hRank=b=>{const i=HOUSE_ORDER.indexOf(b);return i<0?99:i};
 function render(v){
   let html="";
   if(v==="moods") html=SCENES.map(([t,d,names])=>group(t,d,names.map(byName).filter(Boolean).sort(byFullTier))).join("");
   else if(v==="tiers") html=T.map(t=>group(t.title,"",t.id==="fav"?ALL.filter(x=>x.tier===t.id).sort(byQuote):ALL.filter(x=>x.tier===t.id).sort(byFull),t.compact)).join("");
-  else {const hs=[...new Set(ALL.map(x=>x.b))].map(b=>[b,ALL.filter(x=>x.b===b)]).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));html=hs.map(([b,items])=>group(b,"",items.sort(byFullTier),true)).join("");}
+  else {const hs=[...new Set(ALL.map(x=>x.b))].map(b=>[b,ALL.filter(x=>x.b===b)]).sort((a,b)=>hRank(a[0])-hRank(b[0])||b[1].length-a[1].length||a[0].localeCompare(b[0]));html=hs.map(([b,items])=>group(b,"",items.sort(byFullTier),true)).join("");}
   document.getElementById("tiers").innerHTML=html;
   document.getElementById("view-note").textContent=NOTES[v];
   document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
@@ -335,7 +354,7 @@ let start="tiers";try{const s=localStorage.getItem("dossier-view-v2");if(s&&NOTE
 render(start);
 // each favorite as a recipe; the line comes live from the ranking above
 const RECIPE={"Squid": ["ambergris, benzoin, musk", "pink pepper, salt", "ink"], "Micodelirio": ["patchouli, animalic", "angelica, mint", "mushrooms, cacao"], "Steamed Rainbow": ["vetiver, green cedar, indigo grass", "mandarin, violet", "elemi, \"vapors\""], "Radio Bombay": ["cedar, sandalwood, musk", "coconut, iris", "copper"], "Treffpunkt 8 Uhr": ["vetiver, clary sage", "mango, ginger", "amaryllis"], "Roasted Green Tea": ["cedar, iris", "steamed milk, coconut, jasmine tea", "hojicha, peanut, dried kelp"], "La Fin du Monde": ["iris, ambrette", "sesame, cumin", "popcorn, gunpowder"], "Moonlight Samurai": ["cedarwood, leather armor", "sake, wild flowers", "steel sword"], "The Ghost in the Shell": ["moss, Orcanox", "yuzu, jasmine, milky skin", "Aqual (lab-made sea)"], "You or Someone Like You": ["grass, musk", "mint, rose, geranium", "chlorophyll"], "Erzsébet": ["sandalwood, suede, white musk", "black pomegranate, tuberose, withered rose", "metallic accord, cold aldehydes, wet stone"], "Weona": ["maritime pine, cypress, ambergris", "blueberry, pineapple, grapefruit", "icy ocean, \"boiling lava\""], "Kill the Lights": ["guaiac, birch tar, leather", "davana, juniper, artemisia", "hay"], "Jazmín Yucatán": ["vetiver, copal", "bergamot, passion flower, jasmine", "snake plant"], "Terror & Magnificence": ["myrrh, labdanum, tobacco", "saffron", "kyphi, wet stone"], "Fat Electrician": ["cedarwood, vetiver, opoponax", "vanilla, black pepper", "the copper bite I smell"], "Silent Rain": ["soil tincture", "rain accord, green accord", "concrete"], "Molecule 01 + Ginger": ["Iso E Super", "ginger", ""], "Orchid Mantis": ["vetiver", "pear, basil, orchid", "dewy green"]};
-const rbox=(l,t)=>`<div class="rb"><span class="rl">${l}</span>${t?esc(t):'<span class="rl">none</span>'}</div>`;
+const rbox=(l,t)=>`<div class="rb ${l}"><span class="rl">${l}</span>${t?esc(t):'<span class="rl">none</span>'}</div>`;
 document.getElementById("recipes").innerHTML=ALL.filter(x=>x.tier==="fav"&&RECIPE[x.n]).sort(byQuote).map(x=>{const r=RECIPE[x.n];return `<div class="recipe"><div class="rn"><b>${esc(x.n)}</b><span>${esc(x.b)}</span></div><div class="rf">${rbox("base",r[0])}<span class="op">+</span>${rbox("alive",r[1])}<span class="op">+</span>${rbox("twist",r[2])}<span class="op">=</span><div class="rb res">${x.q?esc(x.q):'<span class="rl">no line yet</span>'}</div></div></div>`}).join("");
 
 const chip=(n,c)=>`<span class="chip">${c?`<i class="dot" style="background:var(${c})"></i>`:""}${esc(n)}</span>`;
