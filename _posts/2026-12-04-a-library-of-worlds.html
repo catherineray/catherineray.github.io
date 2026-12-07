@@ -153,6 +153,7 @@ body:has(.scent){background:#111413}
   <div class="queue">
     <div class="panel" style="grid-column:1/-1"><h3>On the way</h3><div id="q-onway" style="display:flex;flex-direction:column;gap:10px"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>To try</h3><div id="q-try" style="display:flex;flex-direction:column;gap:10px"></div></div>
+    <div class="panel" style="grid-column:1/-1"><h3>Raw materials wishlist</h3><p class="note-sm">Perfume lab shopping.</p><div id="q-raw" style="display:flex;flex-direction:column;gap:12px"></div></div>
     <div class="panel"><h3>Full-bottle shortlist</h3><div class="chips" id="q-bottles"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>Sample sets</h3><div id="q-sets" style="display:flex;flex-direction:column;gap:10px"></div></div>
     <div class="panel" style="grid-column:1/-1"><h3>Groups</h3><p class="note-sm">Perfumes connected by a shared material or story.</p><div id="q-groups" style="display:flex;flex-direction:column;gap:10px"></div></div>
@@ -175,10 +176,10 @@ const T=[
   ["D.S. & Durga","Steamed Rainbow","","fwglo","Mandarin, elemi, green cedar, indigo grass, violet, vetiver, \"vapors\"","Candy-colored hair in a steamy greenhouse."],
   ["D.S. & Durga","Radio Bombay","","owlc","Copper, cedar, sandalwood, iris, coconut, musk, ambergris","Working on a PCB on a pleasantly hot day, coconut tree outside the window, someone I like in the room with me."],
   ["J.F. Schwarzlose","Treffpunkt 8 Uhr","","fglw","Mango, ginger, clary sage, amaryllis, vetiver","Smells like being the calmest person in the room in a tailored suit, with someone at your knee who never has to worry about a thing."],
-  ["J-Scent","Roasted Green Tea","","gcow","Hojicha, steamed milk, peanut, coconut, dried kelp, jasmine tea, mint, iris, cedar","Creamy rich roasted tea - peanut butter and kelp in the mouth melting variety."],
+  ["J-Scent","Roasted Green Tea","","gcow","Hojicha, steamed milk, peanut, coconut, dried kelp, jasmine tea, mint, iris, cedar","Creamy rich roasted tea: peanut butter and kelp, the in-the-mouth melting variety."],
   ["Etat Libre d'Orange","La Fin du Monde","","ocw","Popcorn, sesame, cumin, gunpowder accord, iris, ambrette","The perfect balance of sweet: everything will be okay because you view it with equanimity and a bucket of caramel popcorn."],
-  ["Escentric Molecules","Molecule 01 + Ginger","","fwo","Iso E Super, ginger",""],
-  ["Zoologist","Orchid Mantis","","glw","Dewy green, pear, basil, orchid, jasmine, vetiver",""],
+  ["Escentric Molecules","Molecule 01 + Ginger","","fwo","Iso E Super, ginger","Amazing."],
+  ["Zoologist","Orchid Mantis","","glw","Dewy green, pear, basil, orchid, jasmine, vetiver","Dewy. Flickers between basic as hell and being in a forest under a leaf."],
   ["d'Annam","Moonlight Samurai","","owl","Sake, steel sword, leather armor, wild flowers, cedarwood","Black sesame with an edge of devotion instead of sugar."],
   ["Etat Libre d'Orange","The Ghost in the Shell","","oflcg","Aqual, yuzu, jasmine, milky skin accord, moss, Orcanox","A cyborg situationship stepping out of the shower."],
   ["Etat Libre d'Orange","You or Someone Like You","","glc","Mint, chlorophyll, grass, rose, geranium, musk","Dissociated pear, milky, figgy."],
@@ -214,7 +215,7 @@ const T=[
   ["Profumum Roma","Dambrosia","","fcw","Pear, grape, fig, almond, sandalwood",""],
   ["D.S. & Durga","Debaser","","fgcl","Fig, coconut milk, pear, iris, moss","Coconut milk in a fig orchard."],
   ["Zoologist","Bat","","fogw","Guava, passion fruit, soil, mossy stones, night jasmine, vetiver","Guava rotting sweetly on mossy stones."],
-  ["Imaginary Authors","Fox in the Flowerbed","","lgc","Alpine air, thistle, tulip, honey, incense",""],
+  ["Imaginary Authors","Fox in the Flowerbed","","lgc","Alpine air, thistle, tulip, honey, incense","An airy floral that's too femme."],
   ["Imaginary Authors","In Love with Everything","","fc","Raspberry, citrus pulp, coconut sugar, sandalwood","A public bathroom on acid."],
   ["Room 1015","Sonic Flower","","lcw","Carrot seed, orris, jasmine, ambroxan, skin musk","Freshly cut wood."],
   ["d'Annam","White Rice","","cwl","Rice, pandan, orris, jasmine, tonka, white musk","Opening the rice cooker to fresh jasmine rice, ready to eat."],
@@ -232,7 +233,7 @@ const T=[
   ["Spiritica","Weon","","ogc","Coca leaves, pisco sour, black mint, white mint, milk, vanilla ice cream, copihue balm, salty notes, ozonic notes, earthy notes, lithium accord",""],
   ["Spiritica","Atmayatra","","gs","Holy basil, cardamom, peppermint, ozonic and aquatic notes, benzoin, frankincense, cannabis, petrichor, river mud, Indian sandalwood, patchouli, honey, vanilla",""],
   ["Barre","Grit","","os","Motor oil, frankincense, mud, rubber tires, damp log, cut metal, black pepper",""],
-  ["Etat Libre d'Orange","Hermann à mes Côtés me Paraissait une Ombre","","gow","Galbanum, geosmin, incense, ambroxan, cedar",""],
+  ["Etat Libre d'Orange","Hermann à mes Côtés me Paraissait une Ombre","","gow","Galbanum, geosmin, incense, ambroxan, cedar","Basic. Forgot it right after smelling."],
   ["Etat Libre d'Orange","Cologne","","fc","Lemon, bergamot, mandarin, neroli, musk",""],
   ["Jorum Studio","Risso","","glfw","Fir, cypress, pear, bitter orange, carrot seed, neroli, orange blossom, oleander, olive wood, ambrette",""],
   ["Fischersund","No. 8","","fgws","Rhubarb, spruce, birch leaf, fir, asphalt","A fresh walk down a street in Essen to a small lake in misty rain, and then just grapefruit."],
@@ -249,17 +250,17 @@ const T=[
   ["Imaginary Authors","Whispered Myths","","fsw","Cantaloupe, honey, cedar, oud, salvaged shipwreck",""],
   ["Demeter","Kitten Fur","","c","Single-note cologne","A bit too much like baby powder, but otherwise almost that smell."]]},
  {id:"no",title:"Not for me",compact:true,items:[
-  ["Filippo Sorcinelli","Ruah","","fow","Bergamot, lemon, marine notes, Calone, elemi, immortelle, Ambroxan, patchouli, cedar",""],
+  ["Filippo Sorcinelli","Ruah","","fow","Bergamot, lemon, marine notes, Calone, elemi, immortelle, Ambroxan, patchouli, cedar","Bought it, then fell out of love with it."],
   ["Ffern","Autumn 26","","glws","Lavender, immortelle, broom, hay, orris, cypriol, benzoin","Walking home across a heather moor under the moon, lavender in my pocket, hay smell still in my sweater."],
   ["Sãlum","Cocoyster","","ocf","Marine notes, salt, oyster accord, coconut milk, ylang-ylang, amber, elemi, frankincense, vanilla",""],
   ["Beaufort London","Sirenide","","lo","Iris, water lily, lotus, anise, bitter almond, woodruff, ambergris, cedar, \"pinseal\"",""],
-  ["J-Scent","Ramune","","fgc","Mint, lemon, raspberry, aldehydes, muguet, musk","Exactly like the soda."],
+  ["J-Scent","Ramune","","fgc","Mint, lemon, raspberry, aldehydes, muguet, musk","Sweet without a sour edge, exactly like the soda."],
   ["J-Scent","Hanamizake","","flc","Ginjo sake, pear, apple, cherry blossom, rose, muguet, musk","Cloudy mountain pink sake."],
   ["Hiram Green","Ultra","","lsc","Neroli, narcissus, nectar, resins, leather, hay, tobacco",""],
   ["Toskovat","Inexcusable Evil","","osw","Gunpowder, iodine, blood accord, cypriol, concrete, incense",""],
   ["Imaginary Authors","A City on Fire","","sf","Burnt match, cade, spikenard, dark berries, labdanum",""],
-  ["Fischersund","No. 23","","sw","Licorice, cypress, fir, birch tar, ambergris","\"Straight asphalt.\""],
-  ["Bu Feng","Mountains beyond Clouds","","ow","Airy, mineral, pale woods",""],
+  ["Fischersund","No. 23","","sw","Licorice, cypress, fir, birch tar, ambergris","Straight asphalt, not even petrichor."],
+  ["Bu Feng","Mountains beyond Clouds","","ow","Airy, mineral, pale woods","Unexpectedly sharp."],
   ["Atelier des Ors","Nuda Veritas","","lc","Orange blossom, jasmine, osmanthus, ambroxan",""],
   ["Une Nuit Nomade","Sun Bleached","","lcs","Ambrette, tuberose, linen, vanilla, myrrh",""]]}
 ];
@@ -324,6 +325,8 @@ const TRY=[
  ["For home",["D.S. & Durga Pasta Water candle","D.S. & Durga Concrete After Lightning candle","D.S. & Durga Portable Xmas Tree candle"]]
 ];
 document.getElementById("q-try").innerHTML=TRY.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>chip(n)).join("")}</div></div>`).join("");
+const RAW=[["Base", [["Iso E Super", "Soft wood, ink, skin. The backbone"], ["Hedione", "Air and a jasmine glow"], ["Cashmeran", "Soft, musky wood"], ["Ambroxan", "Clean ambergris, the safe amber"], ["Vetiver oil", "Dry green base"], ["Virginia cedarwood oil", "Pencil wood"], ["Galbanum oil", "Sharp green"], ["Habanolide", "Musk. Weigh it, I'm partly smell-blind to musks"], ["Javanol", "Sandalwood without resin. Very strong"]]], ["Something alive", [["Gamma-octalactone", "Coconut"], ["Aldehyde C-18", "Coconut milk (Radio Bombay, Debaser)"], ["Gamma-decalactone", "Peach skin and cream"], ["Pear ester", "Pear (You or Someone Like You)"], ["Bergamot oil (FCF)", "Bright citrus top"], ["Ginger oil or CO2", "The Treffpunkt and Molecule 01 + Ginger spark"], ["Black pepper oil", "The Fat Electrician bite"], ["Pink pepper oil", "Bright, rosy pepper"], ["Eucalyptus oil", "Menthol"], ["Peppermint oil", "Menthol"]]], ["Odd materials", [["Calone", "Brine and sea (Squid)"], ["Geosmin", "Rain on soil"], ["Popcorn pyrazine", "Cinema popcorn"], ["1-octen-3-ol (matsutake alcohol)", "Mushroom (Micodelirio)"], ["Aldehyde C-12 MNA", "Cold metal, a copper or blade accord"]]], ["Sweet", [["Ethyl maltol", "Caramel and cotton candy (La Fin du Monde)"], ["Coumarin", "Hay and tonka"]]], ["Extra goodies", [["Helional", "Ozone, cut hay, air before rain"], ["Seaweed absolute", "Real kelp and brine"], ["Violet leaf absolute", "Cucumber and wet leaves (Erzsébet)"], ["Cacao absolute or CO2", "Micodelirio's cacao, Dòmm's chocolate"], ["Maté absolute or black tea CO2", "Tea (Above the Waves, Roasted Green Tea)"], ["Stemone", "Fig leaf (Debaser)"]]]];
+document.getElementById("q-raw").innerHTML=RAW.map(([g,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(g)}</p><ul style="margin:0;padding-left:18px">${l.map(([n,d])=>`<li><b>${esc(n)}</b>: ${esc(d)}</li>`).join("")}</ul></div>`).join("");
 const ONWAY=[["Box 1",["Filippo Sorcinelli But Not Today","Filippo Sorcinelli Vulnus","Etat Libre d'Orange Sécrétions Magnifiques","Bu Feng Holding the Sword","Sarah Baker Prism Head"]],["Box 2",["Toskovat Pornstar (Noyau Doux) (sweet)","d'Annam Arashiyama","Orto Parisi Megamare (very loud)","Orto Parisi Risvelium","Vapormundum Serpent"]],["Box 3",["Toskovat Empty Wishes Well","Nishane Hold Me Closer","J-Scent Paper Soap","Profumum Roma Acqua di Sale","Sarah Baker Atlante (extrait)"]],["Box 4",["Rundholz AUGUST/7th/2088","d'Annam Tokyo Nights","Goldfield & Banks Ingenious Ginger","Notes de Bas de Paje Carambolage","Zoologist Portuguese Man O' War"]],["Duftkunsthandlung",["Stora Skuggan sample set (9 x 2 ml: Hexensalbe, Silphium, Moonmilk, Mistpouffer, Thumbsucker, Fantôme de Maules, Azalai, Pine, Monkeyflower)","anti-parfum discovery kit (7 x 2 ml)"]]];
 document.getElementById("q-onway").innerHTML=`<p class="note-sm">Four Parfinity boxes (each with a surprise sample too) and a Duftkunsthandlung order.</p>`+ONWAY.map(([h,l])=>`<div><p class="note-sm" style="margin-bottom:4px">${esc(h)}</p><div class="chips">${l.map(n=>chip(n)).join("")}</div></div>`).join("");
 const SETS=[["Abstract flowers",["Flower Glyph","Moon Bloom","Jazmín Yucatán"]],["Too sweet",["Fox in the Flowerbed","Year XOXO","Ramune"]],["Woods and green",["Bois Imperial","Above the Waves","Sonic Flower","No. 8","Cowboy Grass","Molecule 01"]]];
