@@ -47,18 +47,18 @@ Thank you for writing for me. Everything for my mathematics applications is here
 
 Already sent:
 
-- <span class="fl-done">**Johns Hopkins, Sylvester Assistant Professor**: through MathJobs. David Gepner, Dat Pham, Yiannis Sakellaridis, Zhaolin Li and Sanath Devalapurkar.</span> <span class="fl-sent">sent ★</span>
+- <span class="fl-done">**Johns Hopkins, Sylvester Assistant Professor**: through MathJobs. David Gepner, Dat Pham, Yiannis Sakellaridis, Zhaolin Li and Sanath Devalapurkar.</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">MathJobs</span>
 
 All due **1 December**:
 
-- <span class="fl-done">**Caltech, Fairchild / Johnson Fellowship**: through MathJobs. Matthias Flach and Elena Mantovan.</span> <span class="fl-sent">sent ★</span>
-- <span class="fl-done">**Caltech, Prize Teaching Fellowship**: through MathJobs, a separate application.</span> <span class="fl-sent">sent ★</span>
-- <span class="fl-done">**Columbia, Ritt Assistant Professor**: Andrei Okounkov, Michael Harris, Chao Li and Andrew Blumberg.</span> <span class="fl-sent">sent ★</span>
-- <span class="fl-done">**UCLA, Hedrick Math Fellow**: through UC Recruit. Romyar Sharifi, Kefeng Liu, Burt Totaro, Chandrashekhar Khare and Zhouli Xu.</span> <span class="fl-sent">sent ★</span>
-- <span class="fl-done">**UCLA, Math Fellow**: through UC Recruit, a separate application with the same documents as the Hedrick.</span> <span class="fl-sent">sent ★</span>
-- <span class="fl-done">**UC Davis, Krener Fellow**: through UC Recruit. Melissa Zhang, Eugene Gorsky, Elena Fuchs, Dan Romik and Motohico Mulase.</span> <span class="fl-sent">sent ★</span>
-- <span class="fl-done">**USC, Assistant Professor (RTPC)**: through MathJobs. Aravind Asok, Peter Haine and Biman Roy.</span> <span class="fl-sent">sent ★</span>
-- <span class="fl-done">**IAS, School of Mathematics, Member**</span> <span class="fl-sent">sent ★</span>
+- <span class="fl-done">**Caltech, Fairchild / Johnson Fellowship**: through MathJobs. Matthias Flach and Elena Mantovan.</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">MathJobs</span>
+- <span class="fl-done">**Caltech, Prize Teaching Fellowship**: through MathJobs, a separate application.</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">MathJobs</span>
+- <span class="fl-done">**Columbia, Ritt Assistant Professor**: Andrei Okounkov, Michael Harris, Chao Li and Andrew Blumberg.</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">MathJobs</span>
+- <span class="fl-done">**UCLA, Hedrick Math Fellow**: through UC Recruit. Romyar Sharifi, Kefeng Liu, Burt Totaro, Chandrashekhar Khare and Zhouli Xu.</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">letters received</span>
+- <span class="fl-done">**UCLA, Math Fellow**: through UC Recruit, a separate application with the same documents as the Hedrick.</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">letters received</span>
+- <span class="fl-done">**UC Davis, Krener Fellow**: through UC Recruit. Melissa Zhang, Eugene Gorsky, Elena Fuchs, Dan Romik and Motohico Mulase.</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">letters received</span>
+- <span class="fl-done">**USC, Assistant Professor (RTPC)**: through MathJobs. Aravind Asok, Peter Haine and Biman Roy.</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">MathJobs</span>
+- <span class="fl-done">**IAS, School of Mathematics, Member**</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">MathJobs</span>
 
 Due **10 December**:
 
@@ -66,7 +66,7 @@ Due **10 December**:
 
 Due **16 December**:
 
-- <span class="fl-done">**UCLA, Tenure Track Assistant Professor**: through UC Recruit. Zhouli Xu, Romyar Sharifi, Chandrashekhar Khare, Don Blasius, Ziyang Gao, Gurbir Dhillon and Paul Balmer.</span> <span class="fl-sent">sent ★</span>
+- <span class="fl-done">**UCLA, Tenure Track Assistant Professor**: through UC Recruit. Zhouli Xu, Romyar Sharifi, Chandrashekhar Khare, Don Blasius, Ziyang Gao, Gurbir Dhillon and Paul Balmer.</span> <span class="fl-sent">sent ★</span> <span class="fl-sent">letters received</span>
 
 **Spring deadlines**:
 
