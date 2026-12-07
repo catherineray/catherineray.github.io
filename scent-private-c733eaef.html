@@ -114,15 +114,37 @@ footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:
 
 <section>
   <span class="lab">The formula</span>
+<style>
+.recipes{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.recipe{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--paper)}
+.rn{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}.rn b{font-size:18px}.rn span{font-size:12.5px;color:var(--muted)}
+.rf{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.6fr;gap:8px;align-items:stretch}
+.rb{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13.5px;line-height:1.35}
+.rl{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.rf .op{font-size:22px;font-weight:800;color:var(--muted);align-self:center}
+.rb.res{border-color:var(--f-flower);font-style:italic}
+details.ex{margin-top:14px}details.ex>summary{cursor:pointer;display:inline-block;font-size:14px;font-weight:600;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);list-style:none}
+details.ex>summary::-webkit-details-marker{display:none}details.ex>summary::after{content:" +"}details.ex[open]>summary::after{content:" \2212"}
+@media (max-width:760px){.rf{grid-template-columns:1fr}.rf .op{justify-self:center;line-height:1}}
+</style>
   <h2>What I keep falling for (for now)</h2>
-  <div class="formula">
-    <div class="term"><h3>A dry or green base</h3><p class="eg">Vetiver, cedar, grass, sage, artemisia. Never the whole show: Fischersund No. 23 failed as pure wood and tar.</p></div>
+  <div class="formula" style="grid-template-columns:1fr auto 1fr auto 1fr auto 1fr">
+    <div class="term"><h3>A dry green spine</h3><p class="eg">Vetiver, cedar, grass, sage, artemisia. Never the whole show.</p></div>
     <div class="op" aria-hidden="true">+</div>
-    <div class="term"><h3>Something alive</h3><p class="eg">Juicy or milky on top: mango (Treffpunkt), fig and coconut milk (Debaser), "dissociated pear" (You or Someone Like You), steam and citrus (Steamed Rainbow).</p></div>
+    <div class="term"><h3>Something alive and humid</h3><p class="eg">Mango, fig, coconut milk, pear, ginger, steam, citrus.</p></div>
     <div class="op" aria-hidden="true">+</div>
-    <div class="term"><h3>One odd material</h3><p class="eg">Copper (Radio Bombay), lab-made marine (Ghost in the Shell), concrete (Wasabi Klub), ink (Flower Glyph), mushroom (Micodelirio).</p></div>
+    <div class="term"><h3>One salty, savory or metallic twist</h3><p class="eg">Copper, ink, brine, rubber, mushroom, popcorn, kelp.</p></div>
+    <div class="op" aria-hidden="true">=</div>
+    <div class="term" style="border-color:var(--f-flower);box-shadow:inset 0 0 0 1px var(--f-flower)"><h3 style="color:var(--f-flower)">Quiet power</h3><p class="eg">The calmest person in the room (Treffpunkt). Makes people sit up straighter (Kill the Lights).</p></div>
   </div>
-  <p class="note-sm">Turn-offs: pure dry woods, straight asphalt, airy "too femme" florals (Year XOXO, Fox in the Flowerbed), sweetness without a sour edge (Ramune), rose as the main note without something interesting around it, strawberry, lingering grapefruit, beer.</p>
+  <details class="ex"><summary>Expand to see examples</summary>
+  <p class="note-sm" style="margin:12px 0 0">Every favorite as a recipe: a base, something alive, one odd twist, and where it takes me.</p>
+  <div class="recipes" id="recipes"></div></details>
+  <h3 style="margin:26px 0 4px;font-size:20px">How I get the good samples</h3>
+  <p class="note-sm" style="margin:0 0 10px">Basically: give me the weird one.</p>
+  <div class="formula" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"><div class="term"><p style="margin:0;font-size:16px;line-height:1.4">"What's the strangest thing you have that you personally love?"</p></div><div class="term"><p style="margin:0;font-size:16px;line-height:1.4">"What's something that doesn't sell well but you think is brilliant?"</p></div><div class="term"><p style="margin:0;font-size:16px;line-height:1.4">"What's new, or from a small house I wouldn't find online?"</p></div><div class="term"><p style="margin:0;font-size:16px;line-height:1.4">"Is there anything here that smells like a place, a material or a moment, not a perfume?"</p></div><div class="term"><p style="margin:0;font-size:16px;line-height:1.4">"Which of your houses work without labdanum or amber in their bases?"</p><p class="eg" style="margin:0">This one is gold: they know house styles better than any note list.</p></div></div>
+  <p class="note-sm" style="margin:16px 0 6px">Turn-offs</p>
+  <div class="chips"><span class="chip">airy "too femme" florals</span><span class="chip">sugar with no edge</span><span class="chip">linear and basic</span><span class="chip">great openings that collapse</span><span class="chip">rose as the main note with nothing interesting around it</span><span class="chip">pure dry woods</span><span class="chip">strawberry</span><span class="chip">beer</span><span class="chip">lingering grapefruit</span></div>
 </section>
 
 <section>
@@ -344,6 +366,10 @@ function render(v){
 document.querySelectorAll(".views button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.v)));
 let start="tiers";try{const s=localStorage.getItem("dossier-view-v2");if(s&&NOTES[s])start=s}catch(e){}
 render(start);
+// each favorite as a recipe; the line comes live from the ranking above
+const RECIPE={"Squid": ["ambergris, benzoin, musk", "pink pepper, salt", "ink"], "Micodelirio": ["patchouli, animalic", "angelica, mint", "mushrooms, cacao"], "Steamed Rainbow": ["vetiver, green cedar, indigo grass", "mandarin, violet", "elemi, \"vapors\""], "Radio Bombay": ["cedar, sandalwood, musk", "coconut, iris", "copper"], "Treffpunkt 8 Uhr": ["vetiver, clary sage", "mango, ginger", "amaryllis"], "Roasted Green Tea": ["cedar, iris", "steamed milk, coconut, jasmine tea", "hojicha, peanut, dried kelp"], "La Fin du Monde": ["iris, ambrette", "sesame, cumin", "popcorn, gunpowder"], "Moonlight Samurai": ["cedarwood, leather armor", "sake, wild flowers", "steel sword"], "The Ghost in the Shell": ["moss, Orcanox", "yuzu, jasmine, milky skin", "Aqual (lab-made sea)"], "You or Someone Like You": ["grass, musk", "mint, rose, geranium", "chlorophyll"], "Erzsébet": ["sandalwood, suede, white musk", "black pomegranate, tuberose, withered rose", "metallic accord, cold aldehydes, wet stone"], "Weona": ["maritime pine, cypress, ambergris", "blueberry, pineapple, grapefruit", "icy ocean, \"boiling lava\""], "Kill the Lights": ["guaiac, birch tar, leather", "davana, juniper, artemisia", "hay"], "Jazmín Yucatán": ["vetiver, copal", "bergamot, passion flower, jasmine", "snake plant"], "Terror & Magnificence": ["myrrh, labdanum, tobacco", "saffron", "kyphi, wet stone"], "Fat Electrician": ["cedarwood, vetiver, opoponax", "vanilla, black pepper", "the copper bite I smell"], "Silent Rain": ["soil tincture", "rain accord, green accord", "concrete"], "Molecule 01 + Ginger": ["Iso E Super", "ginger", ""], "Orchid Mantis": ["vetiver", "pear, basil, orchid", "dewy green"]};
+const rbox=(l,t)=>`<div class="rb"><span class="rl">${l}</span>${t?esc(t):'<span class="rl">none</span>'}</div>`;
+document.getElementById("recipes").innerHTML=ALL.filter(x=>x.tier==="fav"&&RECIPE[x.n]).sort(byQuote).map(x=>{const r=RECIPE[x.n];return `<div class="recipe"><div class="rn"><b>${esc(x.n)}</b><span>${esc(x.b)}</span></div><div class="rf">${rbox("base",r[0])}<span class="op">+</span>${rbox("alive",r[1])}<span class="op">+</span>${rbox("twist",r[2])}<span class="op">=</span><div class="rb res">${x.q?esc(x.q):'<span class="rl">no line yet</span>'}</div></div></div>`}).join("");
 
 const L=[
  ["Tobacco",2,3,0,"strong","Terror & Magnificence, Ultra; Woody Leather, Riders, Generation Godard"],
