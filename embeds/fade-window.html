@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why 30 taps are not enough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{ --panel:rgba(255,255,255,.55); --ink:#1b1b1b; --muted:#4a3a63; --line:rgba(74,58,99,.22); --pink:#d12d88; --blue:#2a7fb8; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{padding:2px;color:var(--ink);font-family:var(--mono)}
+.wrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color-scheme:light}
+.step{font-size:.72rem;color:var(--muted);margin:0 0 4px;letter-spacing:.05em}
+.say{font-size:.95rem;line-height:1.5;min-height:4.6em;margin:0 0 8px}
+svg{display:block;width:100%;height:auto;max-width:620px}
+.nav{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+button{font-family:var(--mono);font-size:.8rem;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:4px 12px;cursor:pointer}
+button.main{background:var(--ink);color:#fff}
+button:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots span{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink)}
+.dots span.on{background:var(--ink)}
+.extra{font-size:.8rem;margin-top:6px;min-height:1.6em}
+input[type=range]{width:min(100%,360px);accent-color:var(--ink);vertical-align:middle}
+.pk{color:var(--pink);font-weight:600} .bl{color:var(--blue);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="step" id="stepn"></p>
+<p class="say" id="say"></p>
+<svg id="plot" viewBox="0 0 620 300" role="img" aria-label="How strongly two worms react to the same tap, tap after tap"></svg>
+<div class="extra" id="extra"></div>
+<div class="nav">
+  <button type="button" id="back">back</button>
+  <button type="button" id="next" class="main">next</button>
+  <div class="dots" id="dots"></div>
+</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const N = 150, W = 620, H = 300, L = 64, R = 16, T = 14, B = 40;
+const X = t => L + (t - 1) / (N - 1) * (W - L - R), Y = v => T + (1 - v) * (H - T - B);
+// reaction at tap t: starts at 1, settles at its calm level f; k sets how many taps the calming takes
+const react = (t, k, f) => f + (1 - f) * Math.exp(-(t - 1) / k);
+function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function sample(p, n, r) { let k = 0; for (let i = 0; i < n; i++) if (r() < p) k++; return k / n; }
+const pct = v => Math.round(v * 100) + '%';
+const FASTSAME = { k: 5, f: 0.2 }, SLOW = { k: 20, f: 0.2 }, SLOWDEEP = { k: 23, f: 0.05 }, STUCK = { k: 4, f: 0.32 };
+let seed = 3, stop = 30, reveal = false;
+
+const STEPS = [
+  { say: `A worm gets tapped, again and again. At first it reacts strongly. With each tap it gets a little more used to it and reacts less, until it settles at a calm level (the dotted line).`,
+    worms: [[FASTSAME, 'blue']], stop: N },
+  { say: `Two worms. <span class="bl">Blue</span> gets used to the tap quickly, <span class="pk">pink</span> slowly. They settle to the <b>same</b> intensity of response, pink just takes longer.`,
+    worms: [[FASTSAME, 'blue'], [SLOW, 'pink']], stop: N },
+  { say: `Now the experiment stops at tap 30, like the worm screen. At the last tap, <span class="bl">blue</span> has lost ${pct(1 - react(30, FASTSAME.k, FASTSAME.f))} of its reaction and <span class="pk">pink</span> only ${pct(1 - react(30, SLOW.k, SLOW.f))}. If you stopped here, you’d think pink settles at a higher intensity of response. It doesn’t, it just hasn’t gotten there yet.`,
+    worms: [[FASTSAME, 'blue'], [SLOW, 'pink']], stop: 30, mark: true },
+  { say: `It gets worse. Here <span class="pk">pink</span> is slow but would calm down almost completely, and <span class="bl">blue</span> is fast but stuck high. Two very different worms. At tap 30 both have lost ${pct(1 - react(30, STUCK.k, STUCK.f))}, so they look the same.`,
+    worms: [[STUCK, 'blue'], [SLOWDEEP, 'pink']], stop: 30, mark: true },
+  { say: `And real data are bumpy. Each dot is what was actually recorded: out of 15 worms on a plate, how many reacted to that tap. Can you tell which one is slow and which one is stuck?`,
+    worms: [[STUCK, 'blue'], [SLOWDEEP, 'pink']], stop: 30, noise: 15, guess: true },
+  { say: `The fix is simple: keep tapping until the reaction has stopped dropping. Drag the slider and watch the two worms come apart.`,
+    worms: [[STUCK, 'blue'], [SLOWDEEP, 'pink']], stop: 'slider', mark: true },
+];
+let i = 0;
+
+function curvePath(w, a, b) { let d = ''; for (let t = a; t <= b; t += 0.5) d += (d ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(react(t, w.k, w.f)).toFixed(1); return d; }
+function draw(keepExtra) {
+  const st = STEPS[i], end = st.stop === 'slider' ? stop : st.stop;
+  let s = '';
+  if (end < N) s += `<rect x="${X(end)}" y="${T}" width="${X(N) - X(end)}" height="${H - T - B}" fill="#1b1b1b" fill-opacity=".08"/><text x="${(X(end) + X(N)) / 2}" y="${T + 18}" text-anchor="middle" font-size="12" fill="#4a3a63">${X(N) - X(end) > 150 ? 'experiment has stopped' : ''}</text>`;
+  for (const v of [0, .5, 1]) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(74,58,99,.15)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11">${['none', 'half', 'full'][v * 2]}</text>`;
+  for (const t of [1, 30, 60, 90, 120, 150]) s += `<text x="${X(t)}" y="${H - B + 16}" text-anchor="middle" font-size="11">${t}</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" font-size="12">tap number</text>`;
+  s += `<text x="13" y="${(T + H - B) / 2}" text-anchor="middle" font-size="12" transform="rotate(-90 13 ${(T + H - B) / 2})">intensity of response</text>`;
+  const r = rng(seed);
+  for (const [w, col] of st.worms) {
+    const c = col === 'blue' ? 'var(--blue)' : 'var(--pink)';
+    if (!st.guess || reveal) {
+      if (end < N && st.mark) s += `<path d="${curvePath(w, end, N)}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="5 5" stroke-opacity=".35"/>`;
+      if (!(end < N && !st.mark && !st.guess)) s += `<line x1="${L}" x2="${W - R}" y1="${Y(w.f)}" y2="${Y(w.f)}" stroke="${c}" stroke-dasharray="2 5" stroke-opacity=".8"/>`;
+      s += `<path d="${curvePath(w, 1, end)}" fill="none" stroke="${c}" stroke-width="${st.noise ? 2 : 3.5}" stroke-opacity="${st.noise ? .6 : 1}"/>`;
+    }
+    if (st.noise) for (let t = 1; t <= end; t++) s += `<circle cx="${X(t).toFixed(1)}" cy="${Y(sample(react(t, w.k, w.f), st.noise, r)).toFixed(1)}" r="3.4" fill="${c}"/>`;
+    if (st.mark && end < N) s += `<circle cx="${X(end)}" cy="${Y(react(end, w.k, w.f))}" r="6" fill="${c}" stroke="#1b1b1b" stroke-width="1.5"/>`;
+  }
+  $('plot').innerHTML = s;
+  $('stepn').textContent = `STEP ${i + 1} OF ${STEPS.length}`;
+  $('say').innerHTML = st.say;
+  let ex = '';
+  if (st.guess) ex = `<button type="button" id="rev">${reveal ? 'hide the answer' : 'show the answer'}</button> <button type="button" id="roll">new data</button>`;
+  if (st.stop === 'slider') {
+    const [a, b] = st.worms.map(([w]) => 1 - react(stop, w.k, w.f));
+    const info = `stop at tap <b>${stop}</b>. At the last tap: <span class="bl">blue</span> lost ${pct(a)}, <span class="pk">pink</span> lost ${pct(b)}${stop >= 100 ? '. Now you can see they are different worms.' : '.'}`;
+    if (keepExtra) { $('slinfo').innerHTML = info; return; }
+    ex = `<input id="sl" type="range" min="10" max="150" value="${stop}"><br><span id="slinfo">${info}</span>`;
+  }
+  $('extra').innerHTML = ex;
+  if ($('rev')) $('rev').onclick = () => { reveal = !reveal; draw(); };
+  if ($('roll')) $('roll').onclick = () => { seed++; draw(); };
+  if ($('sl')) $('sl').oninput = e => { stop = +e.target.value; draw(true); };
+  $('back').disabled = i === 0; $('next').disabled = i === STEPS.length - 1;
+  $('dots').innerHTML = STEPS.map((_, j) => `<span class="${j === i ? 'on' : ''}"></span>`).join('');
+  try { parent.postMessage({ embed: 'fade-window', height: Math.ceil(document.body.getBoundingClientRect().height) + 4 }, '*'); } catch (e) {}
+}
+$('next').onclick = () => { if (i < STEPS.length - 1) { i++; reveal = false; stop = 30; draw(); } };
+$('back').onclick = () => { if (i > 0) { i--; reveal = false; stop = 30; draw(); } };
+draw();
+</script>
+</body>
+</html>

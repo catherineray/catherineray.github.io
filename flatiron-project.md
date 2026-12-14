@@ -88,6 +88,14 @@ comments: false
   .fm-fold { display: block; width: 100%; max-width: 560px; height: auto; margin: 8px auto 6px; background: rgba(255,255,255,.55); border: 2px solid #1b1b1b; border-radius: 12px; }
   .fm-mathline { background: rgba(255,255,255,.7); border: 2px dashed #1b1b1b; border-radius: 10px; padding: 8px 12px; margin: 10px 0 12px; }
   .fm-qh { font: 400 15px 'Archivo Black', sans-serif; text-transform: none; color: #b8551c; margin: 26px 0 6px; }
+  /* links to the parts: each in its part's color */
+  a[href="#measure"]:not(svg a), a[href="#model"]:not(svg a), a[href="#fit"]:not(svg a), a[href="#combine"]:not(svg a), a[href="#explain"]:not(svg a) { color: #1b1b1b; text-decoration: none; font-weight: 700; padding: 0 5px; border-radius: 6px; border: 1.5px solid #1b1b1b; white-space: nowrap; }
+  a[href="#measure"]:not(svg a) { background: #fbe919; }
+  a[href="#model"]:not(svg a) { background: #ee5fd4; }
+  a[href="#fit"]:not(svg a) { background: #7fd8e8; }
+  a[href="#combine"]:not(svg a) { background: #c9a7ff; }
+  a[href="#explain"]:not(svg a) { background: #ffa86b; }
+  a[href="#measure"]:not(svg a):hover, a[href="#model"]:not(svg a):hover, a[href="#fit"]:not(svg a):hover, a[href="#combine"]:not(svg a):hover, a[href="#explain"]:not(svg a):hover { filter: brightness(1.08); text-decoration: underline; }
 </style>
 
 <p class="fm-lead">Chronic pain, irritable bowel syndrome, autoimmune disease, anxiety disorders and sensory over-responsivity are comorbid far beyond chance, yet each is diagnosed and treated as a separate condition. The hypothesis, which Luca Estinto and I developed together in our essay <a href="/biome/">Biome of Overstimulation</a>, is <b>one latent mechanism with many phenotypes</b>: a deficit in habituation, the nervous system’s failure to attenuate its response to a repeated stimulus. The project builds a latent-variable model of this comorbidity around two questions:</p>
@@ -173,6 +181,9 @@ comments: false
 <li><b>Skin (sympathetic) response:</b> an event that occurs at some rate.</li>
 </ul>
 <p>Each channel then reports the same quantity with a known distortion, and the agreement between channels becomes a parameter with a posterior instead of a correlation coefficient. For person <i>i</i> the output is a profile <i>h<sub>i</sub></i>, one slope per channel (skin, gut, evoked response, questionnaire …), each with an error bar. Run on the existing recordings, this decides early, and cheaply, whether the rest of the project is worth doing.</p>
+<p class="fm-label" id="worms">Remark: a test run on worms</p>
+<p style="color:#1f4fd1">I tried this first on open worm data: 135 strains, each with a mutation in a gene tied to autism, tapped 30 times and then once more after a five minute break <a href="#psr-mcdiarmid">[5]</a>. A few things went wrong, and each one says something about how to measure. A worm that barely reacts can’t get much calmer, so a weak reaction looked like weak habituation. The intensity of the response has to be measured on its own, and the fade relative to it. Most worms, even the unmutated ones, were still calming down at tap 30, and when you stop that early, a slow worm looks like it settles at a higher intensity of response than it really does (click through the figure below). So the taps have to go on until the response stops dropping. One tap after the break was too noisy to see how much came back, so it takes a few. And worms tested on the same day looked alike whatever their gene, so each strain should be compared with the healthy worms from its own day, and each patient with the healthy people from their own session.</p>
+<iframe class="biome-embed" src="/embeds/fade-window.html" title="Why 30 taps are not enough: a slow fade looks like it settles higher when the experiment stops too early" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:560px;border:0;margin:1rem 0 1.2rem;"></iframe>
 </div>
 </details>
 <details class="fm-part" id="model" style="scroll-margin-top:80px;--neon:#ee5fd4;--pastel:#fbd3f2">
@@ -221,19 +232,19 @@ comments: false
 <iframe class="biome-embed" src="/embeds/mean-field.html" title="Two channels sharing one severity, and their mean-field approximations" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:540px;border:0;margin:1rem 0 1.2rem;"></iframe>
 <div class="fm-card" style="background:#fff">
   <h3>Methods that keep the correlations</h3>
-  <p class="fm-papers">Cai, Modi, Pillaud-Vivien, Margossian, Gower, Blei &amp; Saul 2024 <a href="#m3">[3]</a></p>
+  <p class="fm-papers">Cai, Modi, Pillaud-Vivien, Margossian, Gower, Blei &amp; Saul 2024 <a href="#m3">[3]</a> · Modi, Cai &amp; Saul 2024 <a href="#mbmp">[4]</a></p>
   <p><b>The core of what I propose to do at CCM is an approximation that keeps these correlations, shaped like the model.</b> It has a full-covariance factor for θ, which is low-dimensional, and for each person a Gaussian over <i>s<sub>i</sub></i> and the per-channel habituation rates given θ, with low-rank-plus-diagonal covariance. <b>The approximation keeps the coupling between each person and the population, which is how one study informs another, at a cost linear in the number of people.</b></p>
-  <p>Lawrence Saul’s group developed batch-and-match, a score-based method for fitting full-covariance Gaussian approximations <a href="#m3">[3]</a>. I would extend batch-and-match to this hierarchical form. A Gaussian is the wrong shape for the pattern <i>u<sub>i</sub></i>: it is a unit vector, so it lives on the sphere <i>S</i><sup><i>k</i>−1</sup>, where <i>k</i> is the number of tests. The next step is to carry these methods over to distributions on the sphere, such as the projected normal and the von Mises–Fisher distribution.</p>
+  <p>Lawrence Saul’s group developed batch-and-match, a score-based method for fitting full-covariance Gaussian approximations <a href="#m3">[3]</a>, and has since extended it to low-rank-plus-diagonal covariance for high-dimensional problems <a href="#mbmp">[4]</a>. Their code is open, and I would build on it. What is new here is the structure: instead of one generic covariance over all unknowns, the approximation follows the model, with one block for θ, one block for each person, and the links between each person and θ. A Gaussian is the wrong shape for the pattern <i>u<sub>i</sub></i>: it is a unit vector, so it lives on the sphere <i>S</i><sup><i>k</i>−1</sup>, where <i>k</i> is the number of tests. The next step is to carry these methods over to distributions on the sphere, such as the projected normal and the von Mises–Fisher distribution.</p>
   <p class="fm-label">What I would prove</p>
   <p>Once these methods work, I want to know how much they actually need. This means extending the shrinkage-delinkage analysis from variances to the comparison itself: how far a factorized or low-rank approximation biases one shared state against several, depending on the true correlation and the rank kept. <b>This would tell us, before any fitting, how much structure an approximation needs to keep to get the comparison right.</b></p>
 </div>
 <p>An approximation is a choice of which cells of the posterior correlation matrix to keep. Mine keeps every correlation the two questions depend on, and its cost still grows only linearly with the number of people.</p>
 <iframe class="biome-embed" src="/embeds/covariance.html" title="Covariance grid: which correlations mean-field, the structured approximation and full covariance keep, and their cost" loading="lazy" allowtransparency="true" style="display:block;background:transparent;width:100%;height:560px;border:0;margin:1rem 0 1.2rem;"></iframe>
-<p>I would test the methods on data simulated from the mechanism of <a href="#explain">Explain</a> and passed through the measurement models of <a href="#measure">Measure</a>, where the truth is known, and compare them with long MCMC runs on subsets of the data, checking for four things:</p>
+<p>I would build a simulator first. It creates virtual people whose habituation I choose, runs the gain model from <a href="#explain">Explain</a> for each of them, and turns the result into the noisy recordings each test in <a href="#measure">Measure</a> would give. Since each virtual person’s true habituation is known, I can check whether the methods recover it. The simulator can also create people with no shared state, who have a separate, unrelated deficit in each test, and recordings whose noise is not what the methods assume. A method checked only on data made by its own model can look right for that reason alone. I would also compare the methods with long MCMC runs on subsets of the data, checking for four things:</p>
 <ul>
 <li>that the correlations between channels are recovered;</li>
 <li>that each person’s uncertainty for <i>s</i> and <i>u</i> is calibrated;</li>
-<li>that the one-versus-several decision is right;</li>
+<li>that the one-versus-several decision is right in both worlds;</li>
 <li>and that the information-gain ranking (see <a href="#combine">Combine</a>) is stable.</li>
 </ul>
 <p>The code will be open source.</p>
@@ -326,5 +337,7 @@ window.addEventListener('message', function (e) {
 <li id="m1">C. C. Margossian, L. K. Saul, <a href="https://arxiv.org/abs/2302.09163">The shrinkage-delinkage trade-off: an analysis of factorized Gaussian approximations for variational inference</a>, 2023.</li>
 <li id="m2">C. C. Margossian, L. Pillaud-Vivien, L. K. Saul, <a href="https://arxiv.org/abs/2403.13748">Variational inference for uncertainty quantification: an analysis of trade-offs</a>, 2024.</li>
 <li id="m3">D. Cai, C. Modi, L. Pillaud-Vivien, C. C. Margossian, R. M. Gower, D. M. Blei, L. K. Saul, <a href="https://arxiv.org/abs/2402.14758">Batch and match: black-box variational inference with a score-based divergence</a>, 2024.</li>
+<li id="mbmp">C. Modi, D. Cai, L. K. Saul, <a href="https://arxiv.org/abs/2410.22292">Batch, match, and patch: low-rank approximations for score-based variational inference</a>, 2024.</li>
+<li id="psr-mcdiarmid">T. A. McDiarmid, M. Belmadani, J. Liang, F. Meili, E. A. Mathews, G. P. Mullen, A. Hendi, W.-R. Wong, J. B. Rand, K. Mizumoto, K. Haas, P. Pavlidis, C. H. Rankin, <a href="https://doi.org/10.1073/pnas.1912049116">Systematic phenomics analysis of autism-associated genes reveals parallel networks underlying reversible impairments in habituation</a>, PNAS 117 (2020), 656-667. Data: <a href="https://doi.org/10.5683/SP2/FJWIL8">doi:10.5683/SP2/FJWIL8</a>.</li>
 </ol>
 
