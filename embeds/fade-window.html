@@ -52,18 +52,12 @@ const FASTSAME = { k: 5, f: 0.2 }, SLOW = { k: 20, f: 0.2 }, SLOWDEEP = { k: 23,
 let seed = 3, stop = 30, reveal = false;
 
 const STEPS = [
-  { say: `A worm gets tapped, again and again. At first it reacts strongly. With each tap it gets a little more used to it and reacts less, until it settles at a calm level (the dotted line).`,
-    worms: [[FASTSAME, 'blue']], stop: N },
-  { say: `Two worms. <span class="bl">Blue</span> gets used to the tap quickly, <span class="pk">pink</span> slowly. They settle to the <b>same</b> intensity of response, pink just takes longer.`,
+  { say: `Two worms get tapped, again and again. Each one reacts less with every tap, until it settles (the dotted lines). <span class="bl">Blue</span> gets used to the tap quickly, <span class="pk">pink</span> slowly. They settle to the <b>same</b> intensity of response, pink just takes longer.`,
     worms: [[FASTSAME, 'blue'], [SLOW, 'pink']], stop: N },
   { say: `Now the experiment stops at tap 30, like the worm screen. At the last tap, <span class="bl">blue</span> has lost ${pct(1 - react(30, FASTSAME.k, FASTSAME.f))} of its reaction and <span class="pk">pink</span> only ${pct(1 - react(30, SLOW.k, SLOW.f))}. If you stopped here, you’d think pink settles at a higher intensity of response. It doesn’t, it just hasn’t gotten there yet.`,
     worms: [[FASTSAME, 'blue'], [SLOW, 'pink']], stop: 30, mark: true },
-  { say: `It gets worse. Here <span class="pk">pink</span> is slow but would calm down almost completely, and <span class="bl">blue</span> is fast but stuck high. Two very different worms. At tap 30 both have lost ${pct(1 - react(30, STUCK.k, STUCK.f))}, so they look the same.`,
-    worms: [[STUCK, 'blue'], [SLOWDEEP, 'pink']], stop: 30, mark: true },
-  { say: `And real data are bumpy. Each dot is what was actually recorded: out of 15 worms on a plate, how many reacted to that tap. Can you tell which one is slow and which one is stuck?`,
-    worms: [[STUCK, 'blue'], [SLOWDEEP, 'pink']], stop: 30, noise: 15, guess: true },
-  { say: `The fix is simple: keep tapping until the reaction has stopped dropping. Drag the slider and watch the two worms come apart.`,
-    worms: [[STUCK, 'blue'], [SLOWDEEP, 'pink']], stop: 'slider', mark: true },
+  { say: `The fix: keep tapping until the response stops dropping. Drag the slider and watch pink catch up.`,
+    worms: [[FASTSAME, 'blue'], [SLOW, 'pink']], stop: 'slider', mark: true },
 ];
 let i = 0;
 
@@ -94,7 +88,7 @@ function draw(keepExtra) {
   if (st.guess) ex = `<button type="button" id="rev">${reveal ? 'hide the answer' : 'show the answer'}</button> <button type="button" id="roll">new data</button>`;
   if (st.stop === 'slider') {
     const [a, b] = st.worms.map(([w]) => 1 - react(stop, w.k, w.f));
-    const info = `stop at tap <b>${stop}</b>. At the last tap: <span class="bl">blue</span> lost ${pct(a)}, <span class="pk">pink</span> lost ${pct(b)}${stop >= 100 ? '. Now you can see they are different worms.' : '.'}`;
+    const info = `stop at tap <b>${stop}</b>. At the last tap: <span class="bl">blue</span> lost ${pct(a)}, <span class="pk">pink</span> lost ${pct(b)}${stop >= 100 ? '. Now you can see they settle at the same intensity of response.' : '.'}`;
     if (keepExtra) { $('slinfo').innerHTML = info; return; }
     ex = `<input id="sl" type="range" min="10" max="150" value="${stop}"><br><span id="slinfo">${info}</span>`;
   }
